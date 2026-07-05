@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="AI career app visual">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#312e81"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+  <rect width="1200" height="760" rx="48" fill="url(#bg)"/>
+  <rect x="135" y="115" width="930" height="530" rx="38" fill="#0f172a" opacity=".88" stroke="#fff" stroke-opacity=".18"/>
+  <circle cx="600" cy="330" r="120" fill="#22d3ee" opacity=".2"/>
+  <circle cx="600" cy="330" r="72" fill="#22d3ee"/>
+  <path d="M600 250v160M520 330h160M552 282l96 96M648 282l-96 96" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <rect x="215" y="205" width="210" height="72" rx="22" fill="#fff" opacity=".12"/><rect x="215" y="315" width="210" height="72" rx="22" fill="#fff" opacity=".12"/><rect x="775" y="205" width="210" height="72" rx="22" fill="#fff" opacity=".12"/><rect x="775" y="315" width="210" height="72" rx="22" fill="#fff" opacity=".12"/>
+  <path d="M425 242h95M425 350h95M680 242h95M680 350h95" stroke="#67e8f9" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+  <rect x="345" y="510" width="510" height="46" rx="23" fill="#fff" opacity=".18"/>
+</svg>

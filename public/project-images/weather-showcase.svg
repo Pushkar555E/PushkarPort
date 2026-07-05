@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Weather application visual">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0c4a6e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+  <rect width="1200" height="760" rx="48" fill="url(#bg)"/>
+  <circle cx="915" cy="185" r="88" fill="#fde68a"/>
+  <rect x="150" y="150" width="900" height="460" rx="42" fill="#082f49" opacity=".78" stroke="#fff" stroke-opacity=".2"/>
+  <path d="M405 430h345c68 0 122-43 122-103s-54-104-122-104c-20 0-39 4-56 11-38-59-105-97-181-97-111 0-203 82-216 188-62 9-110 51-110 102 0 58 59 103 132 103h86z" fill="#e0f2fe"/>
+  <path d="M390 560h420" stroke="#bae6fd" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+  <path d="M440 610h320" stroke="#bae6fd" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+  <path d="M420 270c-20 22-32 50-34 82" stroke="#0ea5e9" stroke-width="15" stroke-linecap="round" opacity=".5"/>
+</svg>

@@ -7,12 +7,7 @@ const __dirname = dirname(__filename);
 
 export default defineConfig({
   build: {
-    minify: 'terser',
-    terserOptions: {
-      compress: {
-        drop_console: true,
-      },
-    },
+    minify: false,
     rollupOptions: {
       input: {
         main:     resolve(__dirname, 'index.html'),

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Finance dashboard visual">
+  <defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#052e16"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
+  <rect width="1200" height="760" rx="48" fill="url(#bg)"/>
+  <rect x="120" y="110" width="960" height="540" rx="36" fill="#07130d" opacity=".9" stroke="#fff" stroke-opacity=".18"/>
+  <rect x="175" y="170" width="250" height="120" rx="26" fill="#bbf7d0" opacity=".18"/><rect x="465" y="170" width="250" height="120" rx="26" fill="#bbf7d0" opacity=".18"/><rect x="755" y="170" width="250" height="120" rx="26" fill="#bbf7d0" opacity=".18"/>
+  <rect x="175" y="360" width="830" height="225" rx="26" fill="#ffffff" opacity=".1"/>
+  <path d="M220 520c100-118 178-78 250-132 70-52 124-34 190 18 80 63 178 28 285-92" fill="none" stroke="#86efac" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="945" cy="314" r="18" fill="#fef08a"/>
+  <rect x="215" y="210" width="120" height="24" rx="12" fill="#fff" opacity=".8"/><rect x="505" y="210" width="95" height="24" rx="12" fill="#fff" opacity=".8"/><rect x="795" y="210" width="135" height="24" rx="12" fill="#fff" opacity=".8"/>
+</svg>

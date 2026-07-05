@@ -66,8 +66,8 @@ export function injectNav(activePage = '') {
   nav.innerHTML = `
     <div class="nav-inner">
       <a href="${isRoot ? './' : '../index.html'}" class="nav-logo">
-        <div class="google-dots"><span></span><span></span><span></span><span></span></div>
-        <span class="nav-logo-text">PUSHKAR.</span>
+        <img src="${rootPrefix}brand-logo.svg" alt="Pushkar logo" class="brand-mark" />
+        <span class="nav-logo-text">Pushkar</span>
       </a>
       <ul class="nav-links" id="navLinks">
         ${linksHTML}
@@ -120,21 +120,21 @@ export function injectFooter() {
   ecoSection.innerHTML = `
     <div class="container">
       <div class="ecosystem-card">
-        <h3>Looking for Technical Development or Marketing Solutions?</h3>
-        <p>Explore my other specialized portfolios and ventures built for modern scale.</p>
+        <h3>Explore My Other Services</h3>
+        <p>Need business marketing support or local e-service assistance? These two sites cover my client-facing services.</p>
         <div class="ecosystem-buttons">
           <a href="${marketingHref}" class="btn-ecosystem client-marketing-btn" target="_blank" rel="noopener">
             <span class="btn-icon">📈</span>
             <div class="btn-text">
-              <span class="btn-title">Pushkar Growth Digital</span>
-              <span class="btn-subtitle">Data-Driven Digital Marketing</span>
+              <span class="btn-title">Digital Marketing Services</span>
+              <span class="btn-subtitle">Starter-friendly websites, SEO and social media support</span>
             </div>
           </a>
           <a href="${cyberHref}" class="btn-ecosystem client-cyber-btn" target="_blank" rel="noopener">
             <span class="btn-icon">🖥️</span>
             <div class="btn-text">
-              <span class="btn-title">Pushkar Digital Point</span>
-              <span class="btn-subtitle">e-Services &amp; Cyber Cafe Desk</span>
+              <span class="btn-title">Cyber Cafe Services</span>
+              <span class="btn-subtitle">Forms, document services and local portal assistance</span>
             </div>
           </a>
         </div>
@@ -147,20 +147,20 @@ export function injectFooter() {
   const footer = document.createElement('footer');
   footer.innerHTML = `
     <div class="footer-inner">
-      <div class="footer-logo">PUSHKAR.</div>
+      <div class="footer-logo"><img src="/brand-logo.svg" alt="Pushkar logo" class="footer-brand-mark" /> Pushkar</div>
       <div class="google-dots" style="margin:.25rem 0">
         <span style="width:10px;height:10px"></span>
         <span style="width:10px;height:10px"></span>
         <span style="width:10px;height:10px"></span>
         <span style="width:10px;height:10px"></span>
       </div>
-      <p class="footer-tagline">Built with ❤️ &amp; a love for <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong></p>
-      <p class="footer-meta">© 2025 · Pushkar Biswas · Aspiring Google SWE</p>
+      <p class="footer-tagline">Code. Build. Solve. Repeat.</p>
+      <p class="footer-meta">© 2026 · Pushkar Biswas · Developer Portfolio</p>
       <div class="footer-links">
         <a href="https://github.com/Pushkar555E" target="_blank">GitHub</a>
         <a href="https://linkedin.com/in/pushkarbiswas" target="_blank">LinkedIn</a>
         <a href="https://www.facebook.com/pushkarbiswas79/" target="_blank">Facebook</a>
-        <a href="mailto:pushkar@example.com">Email</a>
+        <a href="mailto:pushkarbusiness05@gmail.com">Email</a>
       </div>
       <div class="footer-google-bar">
         <span></span><span></span><span></span><span></span>
@@ -247,7 +247,7 @@ export function injectPreloader(steps) {
   const loader = document.createElement('div');
   loader.id = 'preloader';
   loader.innerHTML = `
-    <div class="pre-logo">PUSHKAR.</div>
+    <div class="pre-logo">Pushkar</div>
     <div class="pre-google-bar">
       <span></span><span></span><span></span><span></span>
     </div>
