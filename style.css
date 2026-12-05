@@ -596,7 +596,10 @@ footer {
   pointer-events: none;
   z-index: 920;
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.45s ease;
 }
+.swarm-layer.is-fading { opacity: 0; }
 .swarm-layer.is-paused { display: none; }
 
 .swarm-cursor {

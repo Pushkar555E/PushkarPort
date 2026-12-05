@@ -241,6 +241,10 @@ export function initAgenticBuilder() {
   };
 
   let paused = false;
+  let bottomTriggered = false;
+  let bottomTimer = null;
+  let hideTimer = null;
+
   const moveCursor = (c, x, y, flocking = false) => {
     c.x = x;
     c.y = y;
@@ -273,14 +277,6 @@ export function initAgenticBuilder() {
     layer.querySelectorAll('.swarm-drag-box').forEach(b => b.remove());
   };
 
-  toggleBtn?.addEventListener('click', () => {
-    paused = !paused;
-    layer.classList.toggle('is-paused', paused);
-    toggleBtn.textContent = paused ? 'OFF' : 'ON';
-    toggleBtn.classList.toggle('is-off', paused);
-    if (paused) restoreAll();
-  });
-
   // Ambient flocking around the active viewport when idle
   const flockAroundViewport = () => {
     if (paused) return;
@@ -298,6 +294,34 @@ export function initAgenticBuilder() {
     });
   };
 
+  const setSwarmActive = (active, { fade = false } = {}) => {
+    clearTimeout(bottomTimer);
+    clearTimeout(hideTimer);
+    paused = !active;
+    if (!active) {
+      if (toggleBtn) { toggleBtn.textContent = 'OFF'; toggleBtn.classList.add('is-off'); }
+      restoreAll();
+      cursors.forEach(c => { c.busy = false; });
+      if (fade) {
+        layer.classList.add('is-fading');
+        hideTimer = setTimeout(() => {
+          if (paused) layer.classList.add('is-paused');
+        }, 460);
+      } else {
+        layer.classList.remove('is-fading');
+        layer.classList.add('is-paused');
+      }
+    } else {
+      layer.classList.remove('is-paused', 'is-fading');
+      if (toggleBtn) { toggleBtn.textContent = 'ON'; toggleBtn.classList.remove('is-off'); }
+      flockAroundViewport();
+    }
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    setSwarmActive(paused);
+  });
+
   setTimeout(flockAroundViewport, 380);
   setInterval(flockAroundViewport, 1900);
 
@@ -309,6 +333,21 @@ export function initAgenticBuilder() {
       if (sec.dataset.swarmDone) return;
       if (sec.getBoundingClientRect().bottom < -60) snapSectionImmediate(sec);
     });
+
+    // Auto-dismiss cursors once user scrolls to the bottom of the page
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (maxScroll > 30 && window.scrollY > 30 && window.scrollY >= maxScroll - 48) {
+      if (!bottomTriggered) {
+        bottomTriggered = true;
+        clearTimeout(bottomTimer);
+        bottomTimer = setTimeout(() => {
+          if (!paused) setSwarmActive(false, { fade: true });
+        }, 900);
+      }
+    } else if (window.scrollY < maxScroll - 180) {
+      bottomTriggered = false;
+    }
+
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(flockAroundViewport, 150);
   }, { passive: true });
@@ -536,11 +575,8 @@ export function initAgenticBuilder() {
 
     // Allow user to reset all layers into unbuilt blueprint state and watch them get rebuilt live
     replayBtn?.addEventListener('click', () => {
-      if (paused) {
-        paused = false;
-        layer.classList.remove('is-paused');
-        if (toggleBtn) { toggleBtn.textContent = 'ON'; toggleBtn.classList.remove('is-off'); }
-      }
+      bottomTriggered = false;
+      if (paused) setSwarmActive(true);
       builtCount = 0;
       if (counterEl) counterEl.textContent = '0';
       layer.querySelectorAll('.swarm-drag-box').forEach(b => b.remove());
