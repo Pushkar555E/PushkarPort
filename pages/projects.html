@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap" />
-  <meta name="description" content="Selected projects by Pushkar Biswas, including live web apps, JavaScript projects, TypeScript apps, and portfolio work." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <meta name="description" content="Selected software engineering projects by Pushkar Biswas, including TypeScript apps, interactive dashboards, API tools, and web builds." />
   <meta name="robots" content="index, follow" />
   <title>Projects | Pushkar Biswas</title>
   <link rel="canonical" href="https://pushkar-port.vercel.app/pages/projects.html" />
@@ -14,57 +14,156 @@
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <div class="page-orbs"><div class="orb orb-blue"></div><div class="orb orb-red"></div><div class="orb orb-yellow"></div><div class="orb orb-green"></div></div>
   <div class="page-wrap">
+
     <div class="page-hero">
       <div class="container">
-        <div class="page-hero-eyebrow fade-in" style="--d:.1s;color:var(--g-yellow)">selected.work</div>
-        <h1 class="page-hero-title fade-in" style="--d:.2s">Project <span class="grad-text">Showcase</span></h1>
-        <p class="fade-in" style="--d:.3s;font-size:1rem;color:var(--text-muted);margin-top:.75rem;text-align:center">A focused gallery of my strongest public repositories, selected for live demos, useful ideas, UI quality, and recruiter value.</p>
+        <div class="page-hero-eyebrow fade-in" style="color: var(--g-yellow)">Selected Work</div>
+        <h1 class="page-hero-title fade-in">Project Showcase</h1>
+        <p class="page-hero-sub fade-in">Nine public web applications and utilities with live Vercel deployments and inspectable GitHub repositories.</p>
       </div>
     </div>
 
     <section class="section">
       <div class="container">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem">
+        <div class="projects-toolbar">
           <div>
-            <div class="section-eyebrow reveal" style="--d:0s;color:var(--g-yellow)">featured.projects</div>
-            <h2 class="section-title reveal" style="--d:.1s">Best Portfolio Projects</h2>
+            <div class="section-eyebrow reveal" style="color: var(--g-blue)">Repositories</div>
+            <h2 class="section-title reveal">Shipped Projects</h2>
           </div>
-          <div style="display:flex;gap:.75rem;flex-wrap:wrap">
-            <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer" class="btn btn-ghost reveal" style="--d:.2s">GitHub: Pushkar555E</a>
-            <a href="https://github.com/Pushkar005-b" target="_blank" rel="noopener noreferrer" class="btn btn-ghost reveal" style="--d:.25s">GitHub: Pushkar005-b</a>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap">
+            <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer" class="btn btn-ghost reveal">GitHub: Pushkar555E</a>
+            <a href="https://github.com/Pushkar005-b" target="_blank" rel="noopener noreferrer" class="btn btn-ghost reveal">GitHub: Pushkar005-b</a>
           </div>
         </div>
 
-        <div class="project-filters reveal" style="--d:.15s; margin-bottom: 2.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <button class="btn btn-ghost filter-btn active" data-filter="all">All</button>
-          <button class="btn btn-ghost filter-btn" data-filter="frontend">Frontend</button>
-          <button class="btn btn-ghost filter-btn" data-filter="business">Business Sites</button>
-          <button class="btn btn-ghost filter-btn" data-filter="ai">AI / Tools</button>
+        <div class="project-filters reveal">
+          <button class="btn btn-ghost filter-btn active" data-filter="all">All (9)</button>
+          <button class="btn btn-ghost filter-btn" data-filter="frontend">Frontend (7)</button>
+          <button class="btn btn-ghost filter-btn" data-filter="ai">AI / Tools (1)</button>
+          <button class="btn btn-ghost filter-btn" data-filter="business">Brand Sites (1)</button>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card glass-card reveal featured-project" style="--d:0s" data-category="frontend">
-            <div class="project-visual project-image-wrap"><span class="project-num">01</span><img src="/project-images/portfolio-showcase.svg" alt="Visual preview for Pushkar Portfolio project" loading="lazy"></div>
-            <div class="project-body"><h3 class="project-title">Pushkar Portfolio</h3><p class="project-summary">Multi-page developer portfolio with animated sections, project filtering, tech blog, and GitHub profile links.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Vite</span><span class="ptag">SEO</span><span class="ptag">Featured</span></div><div class="project-links"><a href="https://pushkar-port.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/PushkarPort" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div>
+          <article class="project-card glass-card reveal featured-project" data-category="ai">
+            <div class="project-visual"><span class="project-num">01</span><img src="/project-images/ai-career-showcase.svg" alt="Career AI application preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Career AI</h3>
+              <p class="project-summary">TypeScript web application providing structured career path guidance, role matching, and interactive skill planning.</p>
+              <div class="project-tags"><span class="ptag">TypeScript</span><span class="ptag">AI Workflows</span><span class="ptag">Vercel</span></div>
+              <div class="project-links">
+                <a href="https://carrer-ai-virid.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/carrer_ai" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card glass-card reveal featured-project" style="--d:.08s" data-category="business">
-            <div class="project-visual project-image-wrap"><span class="project-num">02</span><img src="/project-images/marketing-showcase.svg" alt="Visual preview for Growth Marketing Project" loading="lazy" /></div>
-            <div class="project-body"><h3 class="project-title">Growth Marketing Project</h3><p class="project-summary">A separate agency-style website project with a live Vercel demo, selected because it shows polished brand presentation and client-facing web design.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Brand Website</span><span class="ptag">Responsive UI</span><span class="ptag">Featured</span></div><div class="project-links"><a href="https://growth-fawn-two.vercel.app" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/growth" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div>
+          <article class="project-card glass-card reveal featured-project" data-category="frontend">
+            <div class="project-visual"><span class="project-num">02</span><img src="/project-images/finance-showcase.svg" alt="Finance Tracker dashboard preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Finance Tracker</h3>
+              <p class="project-summary">Client-side personal finance dashboard for tracking income, categorized expenses, and real-time balance summaries.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Dashboard</span><span class="ptag">State Management</span></div>
+              <div class="project-links">
+                <a href="https://finance-amber-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/ft" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
           </article>
 
-          <article class="project-card glass-card reveal" style="--d:.15s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">03</span><img src="/project-images/webapp-showcase.svg" alt="Visual preview for Tube project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Tube</h3><p class="project-summary">A TypeScript web project with a deployed demo, selected for modern frontend structure and UI implementation.</p><div class="project-tags"><span class="ptag">TypeScript</span><span class="ptag">Web App</span><span class="ptag">Live Demo</span></div><div class="project-links"><a href="https://tube-silk.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/tube" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.2s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">04</span><img src="/project-images/webapp-showcase.svg" alt="Visual preview for Sike project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Sike</h3><p class="project-summary">A JavaScript project with a live deployment, included for frontend delivery and portfolio presentation value.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Frontend</span><span class="ptag">Vercel</span></div><div class="project-links"><a href="https://sike-hazel.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/sike" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.25s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">05</span><img src="/project-images/finance-showcase.svg" alt="Visual preview for Finance Tracker project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Finance Tracker</h3><p class="project-summary">A finance-themed JavaScript project with a deployed interface, useful for dashboard-style product thinking.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Dashboard</span><span class="ptag">Finance</span></div><div class="project-links"><a href="https://finance-amber-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/ft" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.3s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">06</span><img src="/project-images/weather-showcase.svg" alt="Visual preview for Weather Prototype project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Weather Prototype</h3><p class="project-summary">A weather app prototype with a live demo, showing API-driven UI and common real-world app patterns.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">API UI</span><span class="ptag">Weather</span></div><div class="project-links"><a href="https://weather-prototye.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/weather-prototye" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.35s" data-category="ai"><div class="project-visual project-image-wrap"><span class="project-num">07</span><img src="/project-images/ai-career-showcase.svg" alt="Visual preview for Career AI project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Career AI</h3><p class="project-summary">A TypeScript career-focused web app with a live demo, included for its useful idea and recruiter-friendly product angle.</p><div class="project-tags"><span class="ptag">TypeScript</span><span class="ptag">AI</span><span class="ptag">Career</span></div><div class="project-links"><a href="https://carrer-ai-virid.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/carrer_ai" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.4s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">08</span><img src="/project-images/movie-showcase.svg" alt="Visual preview for Movie App project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Movie App</h3><p class="project-summary">A JavaScript movie discovery project with a deployed demo, showing content browsing UI and frontend interaction patterns.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Media UI</span><span class="ptag">Frontend</span></div><div class="project-links"><a href="https://movie-cyan-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a><a href="https://github.com/Pushkar555E/movie" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a></div></div></article>
-          <article class="project-card glass-card reveal" style="--d:.45s" data-category="frontend"><div class="project-visual project-image-wrap"><span class="project-num">09</span><img src="/project-images/webapp-showcase.svg" alt="Visual preview for Nextgen Speed Test project" loading="lazy"></div><div class="project-body"><h3 class="project-title">Nextgen Speed Test</h3><p class="project-summary">A JavaScript utility project selected as an experiment. It is useful, but should stay lower priority until it has a stronger live demo.</p><div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Utility</span><span class="ptag">Experiment</span></div><div class="project-links"><a href="https://github.com/Pushkar555E/nextgen-speed-test" target="_blank" rel="noopener noreferrer" class="plink plink-primary">GitHub</a></div></div></article>
+          <article class="project-card glass-card reveal featured-project" data-category="business">
+            <div class="project-visual"><span class="project-num">03</span><img src="/project-images/growth-showcase.svg" alt="Growth Marketing website preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Growth Marketing Project</h3>
+              <p class="project-summary">Responsive agency landing site featuring service packages, conversion-focused layout, and modular JavaScript interactions.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Responsive UI</span><span class="ptag">Brand Site</span></div>
+              <div class="project-links">
+                <a href="https://growth-fawn-two.vercel.app" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/growth" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">04</span><img src="/project-images/portfolio-showcase.svg" alt="Pushkar Biswas Portfolio preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Pushkar Biswas Portfolio</h3>
+              <p class="project-summary">Multi-page developer portfolio built with Vite, semantic HTML, structured JSON-LD metadata, and a custom tech blog reader.</p>
+              <div class="project-tags"><span class="ptag">Vite</span><span class="ptag">JavaScript</span><span class="ptag">SEO</span></div>
+              <div class="project-links">
+                <a href="https://pushkar-port.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/PushkarPort" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">05</span><img src="/project-images/tube-showcase.svg" alt="Tube web app preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Tube</h3>
+              <p class="project-summary">TypeScript media-browsing web application implementing component-based layout, search filtering, and responsive grid playback UI.</p>
+              <div class="project-tags"><span class="ptag">TypeScript</span><span class="ptag">Media UI</span><span class="ptag">Vercel</span></div>
+              <div class="project-links">
+                <a href="https://tube-silk.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/tube" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">06</span><img src="/project-images/weather-showcase.svg" alt="Weather Prototype preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Weather Prototype</h3>
+              <p class="project-summary">Real-time weather forecast interface consuming live meteorological APIs with city lookup and dynamic condition states.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">REST API</span><span class="ptag">Async UI</span></div>
+              <div class="project-links">
+                <a href="https://weather-prototye.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/weather-prototye" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">07</span><img src="/project-images/movie-showcase.svg" alt="Movie discovery app preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Movie App</h3>
+              <p class="project-summary">Interactive film discovery interface with poster grid browsing, title search, and responsive card detail views.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Fetch API</span><span class="ptag">Media UI</span></div>
+              <div class="project-links">
+                <a href="https://movie-cyan-gamma.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/movie" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">08</span><img src="/project-images/sike-showcase.svg" alt="Sike frontend project preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Sike</h3>
+              <p class="project-summary">Interactive frontend web build exploring modern layout composition, responsive spacing, and lightweight DOM transitions.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">CSS Grid</span><span class="ptag">Frontend</span></div>
+              <div class="project-links">
+                <a href="https://sike-hazel.vercel.app/" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Live Demo</a>
+                <a href="https://github.com/Pushkar555E/sike" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card glass-card reveal" data-category="frontend">
+            <div class="project-visual"><span class="project-num">09</span><img src="/project-images/speedtest-showcase.svg" alt="Nextgen Speed Test preview" loading="lazy"></div>
+            <div class="project-body">
+              <h3 class="project-title">Nextgen Speed Test</h3>
+              <p class="project-summary">Browser-based network diagnostic utility measuring request latency, download throughput, and connection stability.</p>
+              <div class="project-tags"><span class="ptag">JavaScript</span><span class="ptag">Performance</span><span class="ptag">Network Utility</span></div>
+              <div class="project-links">
+                <a href="https://github.com/Pushkar555E/nextgen-speed-test" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">View Repository</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
+
   </div>
   <script type="module" src="../js/projects.js"></script>
 </body>

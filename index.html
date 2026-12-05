@@ -3,351 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Preconnect & Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap" />
-  
-  <meta name="description" content="Pushkar is the developer portfolio of Pushkar Biswas, showcasing web development projects, coding skills, education, GitHub work, and professional contact details." />
-  <title>Pushkar | Developer Portfolio of Pushkar Biswas</title>
-  
-  <!-- SEO & Canonical URL -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+
+  <meta name="description" content="Pushkar Biswas is a Computer Science student and software engineer building web applications, cloud solutions, and developer tools." />
+  <title>Pushkar Biswas | Software Engineer Portfolio</title>
+
   <link rel="canonical" href="https://pushkar-port.vercel.app/" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pushkar-port.vercel.app/" />
-  <meta property="og:title" content="Pushkar | Developer Portfolio" />
-  <meta property="og:description" content="Code. Build. Solve. Repeat. Explore Pushkar Biswas's developer portfolio, projects, skills, education, and GitHub work." />
+  <meta property="og:title" content="Pushkar Biswas | Software Engineer Portfolio" />
+  <meta property="og:description" content="Code. Build. Solve. Repeat. Explore Pushkar Biswas's software engineering projects, technical stack, coding profiles, and writings." />
   <meta property="og:image" content="https://pushkar-port.vercel.app/brand-logo.svg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://pushkar-port.vercel.app/" />
-  <meta name="twitter:title" content="Pushkar | Developer Portfolio" />
-  <meta name="twitter:description" content="Code. Build. Solve. Repeat. Explore Pushkar Biswas's developer portfolio, projects, skills, education, and GitHub work." />
+  <meta name="twitter:title" content="Pushkar Biswas | Software Engineer Portfolio" />
+  <meta name="twitter:description" content="Code. Build. Solve. Repeat. Explore Pushkar Biswas's software engineering projects, technical stack, coding profiles, and writings." />
   <meta name="twitter:image" content="https://pushkar-port.vercel.app/brand-logo.svg" />
 
-  <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="./style.css" />
-  
-  <!-- Machine Experience (MX) Metadata & Search Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pushkar Biswas",
-    "jobTitle": "Future Software Engineer",
-    "description": "CS student, AI enthusiast, Google Arcade champion, and future Google SWE.",
+    "jobTitle": "Software Engineer",
+    "description": "Computer Science student, Google Arcade Champion, and aspiring Software Engineer focused on accessible, scalable web systems.",
     "url": "https://pushkar-port.vercel.app/",
     "sameAs": [
       "https://github.com/Pushkar555E",
       "https://www.linkedin.com/in/pushkar-biswas-4246b42b2",
-      "https://www.facebook.com/pushkarbiswas79/"
+      "https://leetcode.com/u/Pushkar555E/"
     ],
-    "knowsAbout": ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Three.js", "C Programming", "System Design", "Vite", "Google Cloud", "AI Prompt Engineering"]
+    "knowsAbout": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Node.js", "C Programming", "System Design", "Vite", "Google Cloud", "AI Tools"]
   }
   </script>
 </head>
 <body>
 
-  <!-- Nav, cursor, scroll progress injected by JS -->
-
-  <!-- Hero Canvas -->
-  <canvas id="bg-canvas"></canvas>
-
-  <!-- Ambient Orbs -->
-  <div class="page-orbs">
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-red"></div>
-    <div class="orb orb-yellow"></div>
-    <div class="orb orb-green"></div>
-  </div>
-
-  <main style="position:relative;z-index:2;">
+  <main>
 
     <!-- ═══ HERO ══════════════════════════════════════════════════ -->
     <section id="home-hero">
       <div class="container">
         <div class="hero-content">
 
-          <div class="hero-badge fade-in" style="--d:.1s">
-            <img src="/brand-logo.svg" alt="Pushkar logo" class="hero-brand-mark" />
-            <div class="google-dots">
+          <div class="hero-badge fade-in">
+            <img src="/brand-logo.svg" alt="Pushkar Biswas mark" class="hero-brand-mark" />
+            <div class="google-dots" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
             </div>
-            Code. Build. Solve. Repeat.
+            <span>Code. Build. Solve. Repeat.</span>
           </div>
 
-          <h1 class="hero-name fade-in" style="--d:.2s">
-            Pushkar<br />
-            <span class="line2">Biswas</span>
-          </h1>
+          <h1 class="hero-name fade-in">Pushkar Biswas</h1>
 
-          <div class="hero-roles fade-in" style="--d:.35s">
-            Software Engineer focused on&nbsp;
-            <span class="typed-wrap">
-              <span id="typedText"></span><span class="typed-cursor">|</span>
-            </span>
-          </div>
-
-          <p class="hero-tagline fade-in" style="--d:.5s">
-            Code. Build. Solve. Repeat. Building fast, scalable applications that help businesses grow, solve complex problems, and deliver beautiful user experiences.
+          <p class="hero-role-line fade-in">
+            Software Engineer · Web Systems, Cloud &amp; Applied AI
           </p>
 
-          <div class="hero-actions fade-in" style="--d:.65s">
+          <p class="hero-tagline fade-in">
+            Building fast, accessible, and maintainable web applications with strong attention to performance, clean architecture, and reliable user experiences.
+          </p>
+
+          <div class="hero-actions fade-in">
             <a href="./pages/projects.html" class="btn btn-primary" id="hero-projects-btn">
-              <span>View My Work</span>
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>View Projects</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a href="https://github.com/Pushkar555E" class="btn btn-blue" id="hero-github-btn" target="_blank" rel="noopener noreferrer">
-              <span>View GitHub</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span>GitHub Profile</span>
             </a>
             <a href="./pages/contact.html" class="btn btn-ghost" id="hero-contact-btn">Get in Touch</a>
           </div>
 
-          <div class="hero-stats fade-in" style="--d:.8s; display:flex; gap:1.5rem; flex-wrap:wrap; margin-top:2rem;">
-            <div class="stat">
-              <span class="stat-num" data-count="15">0</span>
-              <span class="stat-label">Projects</span>
+          <div class="hero-stats fade-in">
+            <div class="stat" style="--stat-color: var(--g-blue)">
+              <span class="stat-num" data-count="9">9+</span>
+              <span class="stat-label">Public Projects</span>
             </div>
-            <div class="stat">
-              <span class="stat-num" data-count="300">0</span>
+            <div class="stat" style="--stat-color: var(--g-red)">
+              <span class="stat-num" data-count="300">300+</span>
               <span class="stat-label">Commits</span>
             </div>
-            <div class="stat">
-              <span class="stat-num" data-count="12">0</span>
-              <span class="stat-label">Certifications</span>
+            <div class="stat" style="--stat-color: var(--g-yellow)">
+              <span class="stat-num" data-count="50">50+</span>
+              <span class="stat-label">Cloud Badges</span>
             </div>
-            <div class="stat">
-              <span class="stat-num" data-count="4">0</span>
+            <div class="stat" style="--stat-color: var(--g-green)">
+              <span class="stat-num" data-count="4">4+</span>
               <span class="stat-label">Hackathons</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num" data-count="50">0</span>
-              <span class="stat-label">Badges</span>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="scroll-hint">
-        <span>Scroll</span>
-        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
-      </div>
     </section>
 
-    <!-- ═══ MARQUEE ════════════════════════════════════════════════ -->
-    <div class="marquee-wrap">
+    <!-- ═══ TECH MARQUEE ═══════════════════════════════════════════ -->
+    <div class="marquee-wrap" aria-label="Core technologies">
       <div class="marquee-track">
         <span class="marquee-item"><span class="m-dot blue"></span>HTML5</span>
         <span class="marquee-item"><span class="m-dot red"></span>CSS3</span>
         <span class="marquee-item"><span class="m-dot yellow"></span>JavaScript</span>
-        <span class="marquee-item"><span class="m-dot green"></span>React</span>
-        <span class="marquee-item"><span class="m-dot blue"></span>C Programming</span>
-        <span class="marquee-item"><span class="m-dot red"></span>Git &amp; GitHub</span>
-        <span class="marquee-item"><span class="m-dot yellow"></span>AI &amp; Prompt Eng.</span>
+        <span class="marquee-item"><span class="m-dot green"></span>TypeScript</span>
+        <span class="marquee-item"><span class="m-dot blue"></span>React</span>
+        <span class="marquee-item"><span class="m-dot red"></span>Node.js</span>
+        <span class="marquee-item"><span class="m-dot yellow"></span>C Programming</span>
         <span class="marquee-item"><span class="m-dot green"></span>Google Cloud</span>
-        <span class="marquee-item"><span class="m-dot blue"></span>Node.js</span>
-        <span class="marquee-item"><span class="m-dot red"></span>Three.js</span>
-        <span class="marquee-item"><span class="m-dot yellow"></span>System Design</span>
-        <span class="marquee-item"><span class="m-dot green"></span>Vite</span>
-        <!-- Duplicate -->
+        <span class="marquee-item"><span class="m-dot blue"></span>System Design</span>
+        <span class="marquee-item"><span class="m-dot red"></span>Git &amp; GitHub</span>
+        <span class="marquee-item"><span class="m-dot yellow"></span>Vite</span>
+        <span class="marquee-item"><span class="m-dot green"></span>REST APIs</span>
+        <!-- Duplicate for seamless loop -->
         <span class="marquee-item"><span class="m-dot blue"></span>HTML5</span>
         <span class="marquee-item"><span class="m-dot red"></span>CSS3</span>
         <span class="marquee-item"><span class="m-dot yellow"></span>JavaScript</span>
-        <span class="marquee-item"><span class="m-dot green"></span>React</span>
-        <span class="marquee-item"><span class="m-dot blue"></span>C Programming</span>
-        <span class="marquee-item"><span class="m-dot red"></span>Git &amp; GitHub</span>
-        <span class="marquee-item"><span class="m-dot yellow"></span>AI &amp; Prompt Eng.</span>
+        <span class="marquee-item"><span class="m-dot green"></span>TypeScript</span>
+        <span class="marquee-item"><span class="m-dot blue"></span>React</span>
+        <span class="marquee-item"><span class="m-dot red"></span>Node.js</span>
+        <span class="marquee-item"><span class="m-dot yellow"></span>C Programming</span>
         <span class="marquee-item"><span class="m-dot green"></span>Google Cloud</span>
-        <span class="marquee-item"><span class="m-dot blue"></span>Node.js</span>
-        <span class="marquee-item"><span class="m-dot red"></span>Three.js</span>
-        <span class="marquee-item"><span class="m-dot yellow"></span>System Design</span>
-        <span class="marquee-item"><span class="m-dot green"></span>Vite</span>
+        <span class="marquee-item"><span class="m-dot blue"></span>System Design</span>
+        <span class="marquee-item"><span class="m-dot red"></span>Git &amp; GitHub</span>
+        <span class="marquee-item"><span class="m-dot yellow"></span>Vite</span>
+        <span class="marquee-item"><span class="m-dot green"></span>REST APIs</span>
       </div>
     </div>
 
-    <!-- ═══ SOCIAL PROOF & TRUST ═══════════════════════════════════ -->
-    <section class="section" style="background:rgba(255,255,255,0.01); border-bottom:1px solid rgba(255,255,255,0.05);">
-      <div class="container" style="text-align:center">
-        <div class="section-eyebrow reveal" style="--d:0s; justify-content:center; color:var(--g-yellow)">proven.results</div>
-        <h2 class="section-title reveal" style="--d:.1s">Trusted by <span class="grad-text">Numbers</span></h2>
-        <p class="section-sub reveal" style="--d:.2s;margin:1rem auto;max-width:600px;">Actions speak louder than words. Here are the milestones that showcase my dedication to software engineering.</p>
+    <!-- ═══ PROVEN TRACK RECORD ════════════════════════════════════ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-eyebrow reveal" style="color: var(--g-yellow)">Track Record</div>
+        <h2 class="section-title reveal">Consistent Shipping &amp; Learning</h2>
+        <p class="section-sub reveal">Hands-on milestones across cloud engineering labs, competitive problem solving, and deployed web applications.</p>
 
-        <div style="display:flex; gap:2rem; justify-content:center; flex-wrap:wrap; margin-top:3rem;">
-          
-          <div class="reveal" style="--d:.15s; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-            <div style="font-size:2rem; color:var(--g-blue);">🏆</div>
-            <div style="font-weight:700; font-size:1.1rem; color:var(--text-bright);">Google Arcade</div>
-            <div style="font-size:0.85rem; color:var(--text-muted);">50+ Skill Badges Earned</div>
+        <div class="pillars-grid reveal">
+          <div class="pillar-card" style="--pillar-color: var(--g-blue)">
+            <div class="pillar-kicker">Cloud</div>
+            <div class="pillar-title">Google Arcade</div>
+            <p class="pillar-desc">50+ hands-on skill badges earned across GCP networking, compute, and serverless labs.</p>
           </div>
-
-          <div class="reveal" style="--d:.25s; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-            <div style="font-size:2rem; color:var(--g-red);">📜</div>
-            <div style="font-weight:700; font-size:1.1rem; color:var(--text-bright);">12 Certifications</div>
-            <div style="font-size:0.85rem; color:var(--text-muted);">Cloud, AI & Development</div>
+          <div class="pillar-card" style="--pillar-color: var(--g-red)">
+            <div class="pillar-kicker">Credentials</div>
+            <div class="pillar-title">12 Certifications</div>
+            <p class="pillar-desc">Verified coursework covering cloud fundamentals, AI APIs, and modern web engineering.</p>
           </div>
-
-          <div class="reveal" style="--d:.35s; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-            <div style="font-size:2rem; color:var(--g-yellow);">💻</div>
-            <div style="font-weight:700; font-size:1.1rem; color:var(--text-bright);">4 Hackathons</div>
-            <div style="font-size:0.85rem; color:var(--text-muted);">Built under pressure</div>
+          <div class="pillar-card" style="--pillar-color: var(--g-yellow)">
+            <div class="pillar-kicker">Rapid Builds</div>
+            <div class="pillar-title">4 Hackathons</div>
+            <p class="pillar-desc">Designed and shipped working prototypes end-to-end under strict 24–48 hour deadlines.</p>
           </div>
-
-          <div class="reveal" style="--d:.45s; display:flex; flex-direction:column; align-items:center; gap:.5rem;">
-            <div style="font-size:2rem; color:var(--g-green);">🌐</div>
-            <div style="font-weight:700; font-size:1.1rem; color:var(--text-bright);">Open Source</div>
-            <div style="font-size:0.85rem; color:var(--text-muted);">Active GitHub Contributor</div>
+          <div class="pillar-card" style="--pillar-color: var(--g-green)">
+            <div class="pillar-kicker">Codebase</div>
+            <div class="pillar-title">Open Source</div>
+            <p class="pillar-desc">Public repositories with live Vercel deployments, clean Git history, and modular JS.</p>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ═══ CODING PROFILES & GITHUB STATS ═════════════════════════ -->
-    <section class="section" style="background:rgba(66,133,244,0.02); border-bottom:1px solid rgba(255,255,255,0.05);">
-      <div class="container" style="text-align:center">
-        <div class="section-eyebrow reveal" style="--d:0s; justify-content:center; color:var(--g-blue)">recruiter.checklist</div>
-        <h2 class="section-title reveal" style="--d:.1s">Coding <span class="grad-text">Footprint</span></h2>
-        <p class="section-sub reveal" style="--d:.2s;margin:1rem auto;max-width:600px;">Data-driven proof of my problem solving skills and open source contributions.</p>
-
-        <div style="display:flex; flex-direction:column; align-items:center; gap:2.5rem; margin-top:3rem;">
-          
-          <!-- Coding Profiles Links -->
-          <div class="reveal" style="--d:.3s; display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center;">
-            <a href="https://leetcode.com/u/Pushkar555E/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="border:1px solid var(--border); display:flex; align-items:center; gap:0.5rem; color:#67E8F9;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125 2.536 5.311 5.311 0 0 0 2.213 3.639 5.385 5.385 0 0 0 5.485.498 5.351 5.351 0 0 0 2.454-2.585 5.311 5.311 0 0 0 .232-2.738c-.08-.431-.225-.845-.429-1.229l-3.232 3.46c.148.19.336.347.551.464a2.915 2.915 0 0 1 1.055 2.235 2.946 2.946 0 0 1-1.632 2.378 2.955 2.955 0 0 1-2.912-.132 2.911 2.911 0 0 1-1.218-1.996 2.954 2.954 0 0 1 .65-2.502l6.233-6.671 2.457-2.632a1.374 1.374 0 0 0-.142-2.072 1.374 1.374 0 0 0-2.071.142l-2.458 2.632-4.041 4.327c-.201.214-.265.516-.168.799a.837.837 0 0 0 .584.582c.28.09.584.02.795-.184l6.096-6.527a1.374 1.374 0 0 0-1.89-1.992zM16.924 10.37a1.374 1.374 0 0 0-1.261 1.956 2.923 2.923 0 0 1 .094 2.32 2.912 2.912 0 0 1-1.282 1.543 2.96 2.96 0 0 1-2.046.22 2.934 2.934 0 0 1-1.748-1.077c-.198-.252-.455-.453-.746-.583a1.374 1.374 0 0 0-1.874 1.765 5.258 5.258 0 0 0 3.123 1.936 5.3 5.3 0 0 0 3.666-.39 5.228 5.228 0 0 0 2.298-2.766 5.253 5.253 0 0 0-.17-4.168 1.374 1.374 0 0 0-1.054-.756zm-4.707 6.438a1.374 1.374 0 1 0 0 2.748h8.506a1.374 1.374 0 1 0 0-2.748h-8.506z"/></svg>
-              <span>LeetCode Profile</span>
-            </a>
-            
-            <a href="https://www.hackerrank.com/profile/pushkarbiswas" target="_blank" rel="noopener" class="btn btn-ghost" style="border:1px solid var(--border); display:flex; align-items:center; gap:0.5rem; color:#00EA64;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 1 0 12 12A12.013 12.013 0 0 0 12 0zm5.632 16.516H15.01V12.9H8.99v3.616H6.368V7.484H8.99v3.616h6.02V7.484h2.622v9.032z"/></svg>
-              <span>HackerRank Profile</span>
-            </a>
-          </div>
-
-          <!-- GitHub Graph -->
-          <div class="glass-card reveal" style="--d:.4s; padding:1.5rem; width:100%; max-width:900px; border-radius:var(--radius-lg); overflow-x:auto;">
-            <div style="font-weight:600; color:var(--text-bright); margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between;">
-              <span style="display:flex; align-items:center; gap:0.5rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--text)"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub Contributions</span>
-              <span style="font-size:0.85rem; color:var(--text-muted);">Real-time Activity</span>
-            </div>
-            <!-- GitHub chart from ghchart API. Filtered with a dark mode theme hex (e.g. 4285F4 for Google Blue) -->
-            <img src="https://ghchart.rshah.org/4285F4/Pushkar555E" alt="Pushkar's GitHub Contribution Graph" loading="lazy" style="width:100%; min-width:600px; border-radius:4px; filter: brightness(0.9) contrast(1.2) hue-rotate(5deg);" />
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ EXPLORE THE PORTFOLIO ══════════════════════════════════ -->
+    <!-- ═══ CODING PROFILES & GITHUB ACTIVITY ══════════════════════ -->
     <section class="section">
       <div class="container">
-        <div class="section-eyebrow reveal" style="--d:0s;color:var(--g-yellow)">featured.projects</div>
-        <h2 class="section-title reveal" style="--d:.1s">Selected <span class="grad-text">Work</span></h2>
-        <p class="section-sub reveal" style="--d:.2s">A recruiter-friendly snapshot of the strongest public projects from my GitHub.</p>
-        <div class="quick-nav-grid" style="margin-bottom:4rem">
-          <a href="./pages/projects.html" class="quick-card reveal" style="--d:.05s">
-            <div class="qc-icon qc-blue">01</div>
-            <div class="qc-body"><h3>Portfolio Website</h3><p>Vite, JavaScript, multi-page routing, tech blog, and project showcase.</p></div>
+        <div class="section-eyebrow reveal" style="color: var(--g-blue)">Coding Footprint</div>
+        <h2 class="section-title reveal">Algorithms &amp; Commit Activity</h2>
+        <p class="section-sub reveal">Public coding profiles and live contribution history across problem solving and web builds.</p>
+
+        <div class="footprint-actions reveal">
+          <a href="https://leetcode.com/u/Pushkar555E/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FBBC05" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125 2.536 5.311 5.311 0 0 0 2.213 3.639 5.385 5.385 0 0 0 5.485.498 5.351 5.351 0 0 0 2.454-2.585 5.311 5.311 0 0 0 .232-2.738c-.08-.431-.225-.845-.429-1.229l-3.232 3.46c.148.19.336.347.551.464a2.915 2.915 0 0 1 1.055 2.235 2.946 2.946 0 0 1-1.632 2.378 2.955 2.955 0 0 1-2.912-.132 2.911 2.911 0 0 1-1.218-1.996 2.954 2.954 0 0 1 .65-2.502l6.233-6.671 2.457-2.632a1.374 1.374 0 0 0-.142-2.072 1.374 1.374 0 0 0-2.071.142l-2.458 2.632-4.041 4.327c-.201.214-.265.516-.168.799a.837.837 0 0 0 .584.582c.28.09.584.02.795-.184l6.096-6.527a1.374 1.374 0 0 0-1.89-1.992zM16.924 10.37a1.374 1.374 0 0 0-1.261 1.956 2.923 2.923 0 0 1 .094 2.32 2.912 2.912 0 0 1-1.282 1.543 2.96 2.96 0 0 1-2.046.22 2.934 2.934 0 0 1-1.748-1.077c-.198-.252-.455-.453-.746-.583a1.374 1.374 0 0 0-1.874 1.765 5.258 5.258 0 0 0 3.123 1.936 5.3 5.3 0 0 0 3.666-.39 5.228 5.228 0 0 0 2.298-2.766 5.253 5.253 0 0 0-.17-4.168 1.374 1.374 0 0 0-1.054-.756zm-4.707 6.438a1.374 1.374 0 1 0 0 2.748h8.506a1.374 1.374 0 1 0 0-2.748h-8.506z"/></svg>
+            <span>LeetCode Profile</span>
           </a>
-          <a href="https://growth-fawn-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card reveal" style="--d:.10s">
-            <div class="qc-icon qc-red">02</div>
-            <div class="qc-body"><h3>Growth Marketing Project</h3><p>Separate agency-style website project with polished presentation and a live Vercel deployment.</p></div>
+
+          <a href="https://www.hackerrank.com/profile/pushkarbiswas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#34A853" aria-hidden="true"><path d="M12 0a12 12 0 1 0 12 12A12.013 12.013 0 0 0 12 0zm5.632 16.516H15.01V12.9H8.99v3.616H6.368V7.484H8.99v3.616h6.02V7.484h2.622v9.032z"/></svg>
+            <span>HackerRank Profile</span>
           </a>
-          <a href="https://carrer-ai-virid.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card reveal" style="--d:.12s">
-            <div class="qc-icon qc-yellow">03</div>
-            <div class="qc-body"><h3>Career AI</h3><p>TypeScript career-focused web app with AI-assisted workflows and a live deployment.</p></div>
-          </a>
-          <a href="https://finance-amber-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card reveal" style="--d:.15s">
-            <div class="qc-icon qc-green">04</div>
-            <div class="qc-body"><h3>Finance Tracker</h3><p>Interactive JavaScript personal finance dashboard with clean UI and deployed demo.</p></div>
+
+          <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#4285F4" aria-hidden="true"><path d="M12 0C5.37 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            <span>GitHub (@Pushkar555E)</span>
           </a>
         </div>
 
-        <div class="section-eyebrow reveal" style="--d:0s;color:var(--g-blue)">explore.portfolio</div>
-        <h2 class="section-title reveal" style="--d:.1s">Your Gateway to <span class="grad-text">Everything</span></h2>
-        <p class="section-sub reveal" style="--d:.2s">Navigate the pages of this portfolio — each crafted with purpose.</p>
+        <div class="glass-card github-graph-card reveal">
+          <div class="github-graph-head">
+            <span class="github-graph-title">GitHub Contributions</span>
+            <span style="font-size: 0.82rem; color: var(--text-dim);">Live activity feed · @Pushkar555E</span>
+          </div>
+          <div class="github-chart-surface">
+            <img src="https://ghchart.rshah.org/4285F4/Pushkar555E" alt="Pushkar Biswas GitHub contribution graph" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="quick-nav-grid">
-          <a href="./pages/about.html" class="quick-card reveal" style="--d:.05s">
-            <div class="qc-icon qc-blue">👨‍💻</div>
+    <!-- ═══ SELECTED WORK & PORTFOLIO DIRECTORY ════════════════════ -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-eyebrow reveal" style="color: var(--g-blue)">Selected Work</div>
+        <h2 class="section-title reveal">Featured Engineering Projects</h2>
+        <p class="section-sub reveal">Four live deployments highlighting product UI, TypeScript architecture, and client-side API workflows.</p>
+
+        <div class="selected-work-grid reveal" style="margin-bottom: 4.5rem;">
+          <a href="https://carrer-ai-virid.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card accent-top-blue">
+            <div class="qc-icon qc-blue">01</div>
+            <div class="qc-body">
+              <h3>Career AI</h3>
+              <p>TypeScript web application offering structured career guidance and AI-assisted planning workflows.</p>
+            </div>
+          </a>
+          <a href="https://finance-amber-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card accent-top-green">
+            <div class="qc-icon qc-green">02</div>
+            <div class="qc-body">
+              <h3>Finance Tracker</h3>
+              <p>Personal expense and cash-flow dashboard built in JavaScript with real-time balance visualization.</p>
+            </div>
+          </a>
+          <a href="https://growth-fawn-two.vercel.app/" target="_blank" rel="noopener noreferrer" class="quick-card accent-top-red">
+            <div class="qc-icon qc-red">03</div>
+            <div class="qc-body">
+              <h3>Growth Marketing Project</h3>
+              <p>Responsive agency storefront engineered with modular sections, service breakdowns, and fast static delivery.</p>
+            </div>
+          </a>
+          <a href="./pages/projects.html" class="quick-card accent-top-yellow">
+            <div class="qc-icon qc-yellow">04</div>
+            <div class="qc-body">
+              <h3>Developer Portfolio &amp; Archive</h3>
+              <p>Multi-page Vite build with structured SEO, technical blog reader, and 9 deployed repositories.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-eyebrow reveal" style="color: var(--g-green)">Directory</div>
+        <h2 class="section-title reveal">Explore the Portfolio</h2>
+        <p class="section-sub reveal">Jump directly to background, technical stack, full project catalog, or writing.</p>
+
+        <div class="quick-nav-grid reveal">
+          <a href="./pages/about.html" class="quick-card accent-top-blue">
+            <div class="qc-icon qc-blue">01</div>
             <div class="qc-body">
               <h3>About Me</h3>
-              <p>Who I am, where I come from, and why I build things.</p>
+              <p>Academic background, engineering values, and focus areas.</p>
             </div>
           </a>
-          <a href="./pages/skills.html" class="quick-card reveal" style="--d:.10s">
-            <div class="qc-icon qc-red">⚡</div>
+          <a href="./pages/skills.html" class="quick-card accent-top-red">
+            <div class="qc-icon qc-red">02</div>
             <div class="qc-body">
-              <h3>Skills</h3>
-              <p>My tech arsenal — from frontend and backend to cloud and AI.</p>
+              <h3>Technical Stack</h3>
+              <p>Languages, frameworks, databases, cloud, and daily dev tools.</p>
             </div>
           </a>
-          <a href="./pages/projects.html" class="quick-card reveal" style="--d:.15s">
-            <div class="qc-icon qc-yellow">🚀</div>
+          <a href="./pages/projects.html" class="quick-card accent-top-yellow">
+            <div class="qc-icon qc-yellow">03</div>
             <div class="qc-body">
-              <h3>Projects</h3>
-              <p>Real-world builds and experiments that push limits.</p>
+              <h3>All Projects</h3>
+              <p>Filterable gallery of 9 web apps with live demos and source code.</p>
             </div>
           </a>
-          <a href="./pages/blog.html" class="quick-card reveal" style="--d:.20s">
-            <div class="qc-icon qc-green">📝</div>
+          <a href="./pages/blog.html" class="quick-card accent-top-green">
+            <div class="qc-icon qc-green">04</div>
             <div class="qc-body">
               <h3>Tech Blog</h3>
-              <p>Deep-dives into system design, Google Cloud, and modern web engineering.</p>
+              <p>Engineering notes on system scale, GCP labs, and rendering performance.</p>
             </div>
           </a>
-          <a href="./pages/journey.html" class="quick-card reveal" style="--d:.25s">
-            <div class="qc-icon qc-blue">🗺️</div>
+          <a href="./pages/journey.html" class="quick-card accent-top-blue">
+            <div class="qc-icon qc-blue">05</div>
             <div class="qc-body">
               <h3>Journey</h3>
-              <p>My learning timeline — milestones on the road to Google.</p>
+              <p>Milestones from 2022 through VOCLET 2026 and SWE preparation.</p>
             </div>
           </a>
-          <a href="./pages/contact.html" class="quick-card reveal" style="--d:.30s">
-            <div class="qc-icon qc-red">📬</div>
+          <a href="./pages/contact.html" class="quick-card accent-top-red">
+            <div class="qc-icon qc-red">06</div>
             <div class="qc-body">
               <h3>Contact</h3>
-              <p>Let's build something great together. Say hi!</p>
+              <p>Direct email, GitHub, LinkedIn, and internship/SWE inquiries.</p>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ═══ GOOGLE LOVE SECTION ════════════════════════════════════ -->
-    <section class="section" style="background:rgba(66,133,244,0.02);border-top:1px solid rgba(66,133,244,0.08);border-bottom:1px solid rgba(66,133,244,0.08);">
-      <div class="container" style="text-align:center">
-        <div class="section-eyebrow reveal" style="--d:0s;justify-content:center;color:var(--g-blue)">google.love</div>
-        <h2 class="section-title reveal" style="--d:.1s">
-          Why&nbsp;
-          <strong style="color:#4285F4">G</strong><strong style="color:#EA4335">o</strong><strong style="color:#FBBC05">o</strong><strong style="color:#4285F4">g</strong><strong style="color:#34A853">l</strong><strong style="color:#EA4335">e</strong>
-          ?
+    <!-- ═══ ENGINEERING PHILOSOPHY & GOOGLE INSPIRATION ══════════ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-eyebrow reveal" style="color: var(--g-blue)">Engineering Standards</div>
+        <h2 class="section-title reveal">
+          Inspired by&nbsp;
+          <span style="color:#4285F4">G</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
+          &nbsp;Scale &amp; Craft
         </h2>
-        <p class="section-sub reveal" style="--d:.2s;margin:1rem auto 0;text-align:center;max-width:600px">
-          Google isn't just a company to me — it's a philosophy. Build things that work for everyone, at scale, with elegance. That's the standard I hold myself to every day.
+        <p class="section-sub reveal">
+          Google's engineering culture—building fast, accessible software that works reliably for everyone at scale—is the benchmark I apply to my own work every day.
         </p>
-        <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;">
-          <div class="reveal" style="--d:.15s;display:flex;flex-direction:column;align-items:center;gap:.4rem">
-            <div style="width:48px;height:48px;border-radius:50%;background:rgba(66,133,244,0.12);border:2px solid var(--g-blue);display:flex;align-items:center;justify-content:center;font-size:1.3rem">🏆</div>
-            <span style="font-size:.82rem;color:var(--text-muted);font-weight:600">Google Arcade<br/><small style="color:var(--g-blue)">Champion</small></span>
+
+        <div class="pillars-grid reveal">
+          <div class="pillar-card" style="--pillar-color: var(--g-blue)">
+            <div class="pillar-kicker">01 · Reach</div>
+            <div class="pillar-title">Build for Everyone</div>
+            <p class="pillar-desc">Prioritize semantic HTML, accessibility, and light asset payloads across all devices.</p>
           </div>
-          <div class="reveal" style="--d:.22s;display:flex;flex-direction:column;align-items:center;gap:.4rem">
-            <div style="width:48px;height:48px;border-radius:50%;background:rgba(234,67,53,0.12);border:2px solid var(--g-red);display:flex;align-items:center;justify-content:center;font-size:1.3rem">☁️</div>
-            <span style="font-size:.82rem;color:var(--text-muted);font-weight:600">Google Cloud<br/><small style="color:var(--g-red)">Learner</small></span>
+          <div class="pillar-card" style="--pillar-color: var(--g-red)">
+            <div class="pillar-kicker">02 · Speed</div>
+            <div class="pillar-title">Respect Latency</div>
+            <p class="pillar-desc">Keep critical rendering paths lean and eliminate unnecessary client-side overhead.</p>
           </div>
-          <div class="reveal" style="--d:.29s;display:flex;flex-direction:column;align-items:center;gap:.4rem">
-            <div style="width:48px;height:48px;border-radius:50%;background:rgba(251,188,5,0.12);border:2px solid var(--g-yellow);display:flex;align-items:center;justify-content:center;font-size:1.3rem">🤖</div>
-            <span style="font-size:.82rem;color:var(--text-muted);font-weight:600">Google AI<br/><small style="color:var(--g-yellow)">Explorer</small></span>
+          <div class="pillar-card" style="--pillar-color: var(--g-yellow)">
+            <div class="pillar-kicker">03 · Curiosity</div>
+            <div class="pillar-title">First-Principles Depth</div>
+            <p class="pillar-desc">Bridge low-level foundations in C and DSA with modern cloud and web tooling.</p>
           </div>
-          <div class="reveal" style="--d:.36s;display:flex;flex-direction:column;align-items:center;gap:.4rem">
-            <div style="width:48px;height:48px;border-radius:50%;background:rgba(52,168,83,0.12);border:2px solid var(--g-green);display:flex;align-items:center;justify-content:center;font-size:1.3rem">💼</div>
-            <span style="font-size:.82rem;color:var(--text-muted);font-weight:600">Future Google<br/><small style="color:var(--g-green)">SWE</small></span>
+          <div class="pillar-card" style="--pillar-color: var(--g-green)">
+            <div class="pillar-kicker">04 · Impact</div>
+            <div class="pillar-title">Ship &amp; Iterate</div>
+            <p class="pillar-desc">Put real software into users' hands, measure behavior, and refine relentlessly.</p>
           </div>
         </div>
       </div>

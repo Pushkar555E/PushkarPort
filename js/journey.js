@@ -1,16 +1,17 @@
 /* journey.js */
-import { injectNav, injectFooter, injectCursor, injectScrollProgress, initReveal, initGlassCardGlow, injectPreloader } from './shared.js';
-injectPreloader();
-injectCursor();
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectScrollProgress();
 injectNav('journey');
 injectFooter();
 initReveal();
-initGlassCardGlow();
 
-/* Goal bar animation */
 const bars = document.querySelectorAll('.goal-bar-fill');
 const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animated'); obs.unobserve(e.target); } });
-}, { threshold: 0.3 });
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('animated');
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.25 });
 bars.forEach(b => obs.observe(b));

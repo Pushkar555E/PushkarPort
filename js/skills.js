@@ -1,9 +1,6 @@
 /* skills.js */
-import { injectNav, injectFooter, injectCursor, injectScrollProgress, initReveal, initGlassCardGlow, injectPreloader } from './shared.js';
-injectPreloader();
-injectCursor();
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectScrollProgress();
 injectNav('skills');
 injectFooter();
 initReveal();
-initGlassCardGlow();

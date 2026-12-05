@@ -1,6 +1,5 @@
 /* =====================================================================
-   SHARED NAV + FOOTER INJECTOR
-   Import this in every page's JS to get the nav and footer
+   SHARED NAV + FOOTER + SCROLL UTILITIES
    ===================================================================== */
 
 export function injectNav(activePage = '') {
@@ -9,13 +8,13 @@ export function injectNav(activePage = '') {
   nav.id = 'nav';
 
   const pages = [
-    { href: '../index.html',          label: 'Home',     key: 'home' },
-    { href: '../pages/about.html',    label: 'About',    key: 'about' },
-    { href: '../pages/skills.html',   label: 'Skills',   key: 'skills' },
-    { href: '../pages/projects.html', label: 'Projects', key: 'projects' },
-    { href: '../pages/blog.html',     label: 'Blog',     key: 'blog' },
-    { href: '../pages/journey.html',  label: 'Journey',  key: 'journey' },
-    { href: '../pages/contact.html',  label: 'Contact',  key: 'contact', cta: true },
+    { key: 'home',     label: 'Home' },
+    { key: 'about',    label: 'About' },
+    { key: 'skills',   label: 'Skills' },
+    { key: 'projects', label: 'Projects' },
+    { key: 'blog',     label: 'Blog' },
+    { key: 'journey',  label: 'Journey' },
+    { key: 'contact',  label: 'Contact', cta: true },
   ];
 
   const isRoot = !window.location.pathname.includes('/pages/');
@@ -33,17 +32,13 @@ export function injectNav(activePage = '') {
   nav.innerHTML = `
     <div class="nav-inner">
       <a href="${isRoot ? './' : '../index.html'}" class="nav-logo">
-        <img src="${rootPrefix}brand-logo.svg" alt="Pushkar logo" class="brand-mark" />
-        <span class="nav-logo-text">Pushkar</span>
+        <img src="${rootPrefix}brand-logo.svg" alt="Pushkar Biswas logo" class="brand-mark" />
+        <span>Pushkar Biswas</span>
       </a>
       <ul class="nav-links" id="navLinks">
         ${linksHTML}
       </ul>
-      <div class="nav-time">
-        <div class="nav-time-dot"></div>
-        <span id="navTime">00:00:00</span>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -56,21 +51,10 @@ export function injectNav(activePage = '') {
 
   document.body.prepend(nav);
 
-  // Clock
-  const clockEl = document.getElementById('navTime');
-  const updateClock = () => {
-    const n = new Date();
-    if (clockEl) clockEl.textContent = [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, '0')).join(':');
-  };
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  // Scrolled state
-  const updateScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
+  const updateScroll = () => nav.classList.toggle('scrolled', scrollY > 24);
   window.addEventListener('scroll', updateScroll, { passive: true });
   updateScroll();
 
-  // Hamburger
   const ham = document.getElementById('hamburger');
   const mob = document.getElementById('mobileMenu');
   ham?.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
@@ -81,68 +65,30 @@ export function injectFooter() {
   const isRoot = !window.location.pathname.includes('/pages/');
   const rootPrefix = isRoot ? './' : '../';
 
-  // Create Footer
   const footer = document.createElement('footer');
   footer.innerHTML = `
     <div class="footer-inner">
-      <div class="footer-logo"><img src="${rootPrefix}brand-logo.svg" alt="Pushkar logo" class="footer-brand-mark" /> Pushkar</div>
-      <div class="google-dots" style="margin:.25rem 0">
-        <span style="width:10px;height:10px"></span>
-        <span style="width:10px;height:10px"></span>
-        <span style="width:10px;height:10px"></span>
-        <span style="width:10px;height:10px"></span>
+      <div class="footer-logo">
+        <img src="${rootPrefix}brand-logo.svg" alt="Pushkar Biswas logo" class="footer-brand-mark" />
+        <span>Pushkar Biswas</span>
+      </div>
+      <div class="google-dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
       </div>
       <p class="footer-tagline">Code. Build. Solve. Repeat.</p>
-      <p class="footer-meta">© 2026 · Pushkar Biswas · Developer Portfolio</p>
+      <p class="footer-meta">© 2026 Pushkar Biswas · Software Engineering Portfolio</p>
       <div class="footer-links">
         <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/pushkar-biswas-4246b42b2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://www.facebook.com/pushkarbiswas79/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://leetcode.com/u/Pushkar555E/" target="_blank" rel="noopener noreferrer">LeetCode</a>
         <a href="mailto:pushkarbusiness05@gmail.com">Email</a>
       </div>
-      <div class="footer-google-bar">
+      <div class="footer-google-bar" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
       </div>
     </div>
   `;
   document.body.appendChild(footer);
-}
-
-export function injectOrbBackground() {
-  const orbs = document.createElement('div');
-  orbs.className = 'page-orbs';
-  orbs.innerHTML = `
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-red"></div>
-    <div class="orb orb-yellow"></div>
-    <div class="orb orb-green"></div>
-  `;
-  document.body.insertBefore(orbs, document.body.firstChild);
-}
-
-export function injectCursor() {
-  const dot = document.createElement('div');
-  dot.className = 'cursor'; dot.id = 'cursorDot';
-  dot.innerHTML = '<div class="cursor-dot" id="cdot"></div>';
-  const ring = document.createElement('div');
-  ring.className = 'cursor'; ring.id = 'cursorRing';
-  ring.innerHTML = '<div class="cursor-ring" id="cring"></div>';
-  document.body.prepend(ring);
-  document.body.prepend(dot);
-
-  const dotEl = document.getElementById('cdot');
-  const ringEl = document.getElementById('cring');
-  const dotWrap = document.getElementById('cursorDot');
-  const ringWrap = document.getElementById('cursorRing');
-
-  let mx = -200, my = -200, rx = -200, ry = -200;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dotWrap.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; });
-  (function loop() { rx += (mx-rx)*.12; ry += (my-ry)*.12; ringWrap.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
-
-  document.querySelectorAll('a,button,[data-cursor]').forEach(el => {
-    el.addEventListener('mouseenter', () => { dotEl.classList.add('hovered'); ringEl.classList.add('hovered'); });
-    el.addEventListener('mouseleave', () => { dotEl.classList.remove('hovered'); ringEl.classList.remove('hovered'); });
-  });
 }
 
 export function injectScrollProgress() {
@@ -151,47 +97,20 @@ export function injectScrollProgress() {
   document.body.prepend(bar);
   window.addEventListener('scroll', () => {
     const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.width = (scrollY / max * 100) + '%';
+    bar.style.width = max > 0 ? (scrollY / max * 100) + '%' : '0%';
   }, { passive: true });
 }
 
 export function initReveal() {
-  const els = document.querySelectorAll('.reveal,.reveal-left');
+  const els = document.querySelectorAll('.reveal, .reveal-left');
   if (!els.length) return;
   const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
-  els.forEach(el => obs.observe(el));
-}
-
-export function initGlassCardGlow() {
-  document.querySelectorAll('.glass-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = ((e.clientX-r.left)/r.width)*100;
-      const y = ((e.clientY-r.top)/r.height)*100;
-      card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(66,133,244,0.06) 0%, rgba(255,255,255,0.03) 60%), linear-gradient(145deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))`;
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
     });
-    card.addEventListener('mouseleave', () => { card.style.background = ''; });
-  });
-}
-
-export function injectPreloader(steps) {
-  const loader = document.createElement('div');
-  loader.id = 'preloader';
-  loader.innerHTML = `
-    <div class="pre-logo">Pushkar</div>
-    <div class="pre-google-bar">
-      <span></span><span></span><span></span><span></span>
-    </div>
-    <div class="pre-loading-dots">
-      <span></span><span></span><span></span><span></span>
-    </div>
-  `;
-  document.body.prepend(loader);
-
-  setTimeout(() => {
-    loader.classList.add('hidden');
-    setTimeout(() => loader.remove(), 650);
-  }, 900);
+  }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => obs.observe(el));
 }

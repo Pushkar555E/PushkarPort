@@ -1,12 +1,9 @@
 /* contact.js */
-import { injectNav, injectFooter, injectCursor, injectScrollProgress, initReveal, initGlassCardGlow, injectPreloader } from './shared.js';
-injectPreloader();
-injectCursor();
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectScrollProgress();
 injectNav('contact');
 injectFooter();
 initReveal();
-initGlassCardGlow();
 
 const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
@@ -23,12 +20,10 @@ if (form) {
 
     const subject = subjectInput || `Portfolio inquiry from ${name}`;
     const body = `Name: ${name}\nEmail: ${email}\n\n${msg}`;
-    const mailtoUrl = `mailto:pushkarbusiness05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoUrl;
+    window.location.href = `mailto:pushkarbusiness05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
     if (success) {
-      success.innerHTML = '✅ Opening your email app to send to <a href="mailto:pushkarbusiness05@gmail.com" style="text-decoration:underline;color:inherit">pushkarbusiness05@gmail.com</a>.';
+      success.innerHTML = 'Opening your email client to send to <a href="mailto:pushkarbusiness05@gmail.com" style="text-decoration:underline;color:inherit">pushkarbusiness05@gmail.com</a>.';
       success.style.display = 'block';
       setTimeout(() => { success.style.display = 'none'; }, 6000);
     }
