@@ -1,9 +1,10 @@
 /* projects.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
 injectScrollProgress();
 injectNav('projects');
 injectFooter();
 initReveal();
+initAgenticBuilder();
 
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');

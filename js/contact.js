@@ -1,31 +1,36 @@
 /* contact.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
 injectScrollProgress();
 injectNav('contact');
 injectFooter();
 initReveal();
+initAgenticBuilder();
 
 const form = document.getElementById('contactForm');
 const success = document.getElementById('formSuccess');
 
 if (form) {
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
 
     const name = document.getElementById('cf-name')?.value.trim() || '';
-    const email = document.getElementById('cf-email')?.value.trim() || '';
-    const subjectInput = document.getElementById('cf-subject')?.value.trim() || '';
+    const subject = document.getElementById('cf-subject')?.value.trim() || '';
     const msg = document.getElementById('cf-msg')?.value.trim() || '';
+    const formatted = `Hi Pushkar,\n\nFrom: ${name}\nSubject: ${subject}\n\n${msg}`;
 
-    const subject = subjectInput || `Portfolio inquiry from ${name}`;
-    const body = `Name: ${name}\nEmail: ${email}\n\n${msg}`;
-    window.location.href = `mailto:pushkarbusiness05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(formatted);
+      }
+    } catch (_) {
+      // Clipboard optional; proceed gracefully
+    }
 
     if (success) {
-      success.innerHTML = 'Opening your email client to send to <a href="mailto:pushkarbusiness05@gmail.com" style="text-decoration:underline;color:inherit">pushkarbusiness05@gmail.com</a>.';
+      success.innerHTML = 'Message copied to clipboard! Connect directly on <a href="https://www.linkedin.com/in/pushkar-biswas-4246b42b2" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit">LinkedIn</a> or <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:inherit">GitHub</a>.';
       success.style.display = 'block';
-      setTimeout(() => { success.style.display = 'none'; }, 6000);
+      setTimeout(() => { success.style.display = 'none'; }, 7000);
     }
     form.reset();
   });

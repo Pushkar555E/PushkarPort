@@ -1,9 +1,10 @@
 /* journey.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
 injectScrollProgress();
 injectNav('journey');
 injectFooter();
 initReveal();
+initAgenticBuilder();
 
 const bars = document.querySelectorAll('.goal-bar-fill');
 const obs = new IntersectionObserver(entries => {

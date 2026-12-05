@@ -1,5 +1,5 @@
 /* =====================================================================
-   SHARED NAV + FOOTER + SCROLL UTILITIES
+   SHARED NAV + FOOTER + AGENTIC SCROLL BUILDER
    ===================================================================== */
 
 export function injectNav(activePage = '') {
@@ -64,6 +64,7 @@ export function injectNav(activePage = '') {
 export function injectFooter() {
   const isRoot = !window.location.pathname.includes('/pages/');
   const rootPrefix = isRoot ? './' : '../';
+  const contactHref = isRoot ? './pages/contact.html' : './contact.html';
 
   const footer = document.createElement('footer');
   footer.innerHTML = `
@@ -81,7 +82,7 @@ export function injectFooter() {
         <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/pushkar-biswas-4246b42b2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://leetcode.com/u/Pushkar555E/" target="_blank" rel="noopener noreferrer">LeetCode</a>
-        <a href="mailto:pushkarbusiness05@gmail.com">Email</a>
+        <a href="${contactHref}">Contact</a>
       </div>
       <div class="footer-google-bar" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
@@ -113,4 +114,111 @@ export function initReveal() {
     });
   }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
   els.forEach(el => obs.observe(el));
+}
+
+export function initAgenticBuilder() {
+  const steps = [...document.querySelectorAll('[data-agent-step]')];
+  if (!steps.length) return;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = steps.length;
+  let builtCount = 0;
+
+  // Inject floating Agent Runtime HUD
+  const hud = document.createElement('aside');
+  hud.className = window.innerWidth < 768 ? 'agent-hud collapsed' : 'agent-hud';
+  hud.id = 'agentHud';
+  hud.setAttribute('aria-label', 'Live portfolio build agent status');
+  hud.innerHTML = `
+    <div class="agent-hud-head" id="agentHudHead">
+      <div class="agent-hud-title">
+        <div class="google-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span>AGENT RUNTIME</span>
+      </div>
+      <div class="agent-hud-meta">
+        <span id="agentHudPct">0/${total}</span>
+        <button class="agent-hud-toggle" id="agentHudToggle" type="button" aria-label="Toggle agent console">${window.innerWidth < 768 ? '+' : '−'}</button>
+      </div>
+    </div>
+    <div class="agent-hud-progress"><div class="agent-hud-progress-fill" id="agentHudBar"></div></div>
+    <div class="agent-hud-body" id="agentHudLog">
+      <div class="agent-hud-log-item"><span>[init]</span><span>scroll watcher active — ${total} sections queued</span></div>
+    </div>
+  `;
+  document.body.appendChild(hud);
+
+  const hudHead = document.getElementById('agentHudHead');
+  const hudToggle = document.getElementById('agentHudToggle');
+  const hudPct = document.getElementById('agentHudPct');
+  const hudBar = document.getElementById('agentHudBar');
+  const hudLog = document.getElementById('agentHudLog');
+
+  hudHead?.addEventListener('click', () => {
+    hud.classList.toggle('collapsed');
+    if (hudToggle) hudToggle.textContent = hud.classList.contains('collapsed') ? '+' : '−';
+  });
+
+  const appendLog = (text, stateClass = '') => {
+    if (!hudLog) return;
+    const row = document.createElement('div');
+    row.className = `agent-hud-log-item ${stateClass}`.trim();
+    const ts = new Date().toTimeString().slice(0, 8);
+    row.innerHTML = `<span>[${ts}]</span><span>${text}</span>`;
+    hudLog.appendChild(row);
+    hudLog.scrollTop = hudLog.scrollHeight;
+    return row;
+  };
+
+  const markBuilt = (section, logRow, elapsedMs) => {
+    section.classList.remove('agent-queued', 'agent-building');
+    section.classList.add('agent-built');
+    const badge = section.querySelector('.agent-badge');
+    if (badge) badge.textContent = `VERIFIED · ${elapsedMs}ms`;
+
+    builtCount += 1;
+    if (hudPct) hudPct.textContent = `${builtCount}/${total}`;
+    if (hudBar) hudBar.style.width = `${Math.round((builtCount / total) * 100)}%`;
+
+    const label = section.getAttribute('data-agent-label') || section.getAttribute('data-agent-step');
+    if (logRow) {
+      logRow.className = 'agent-hud-log-item done';
+      logRow.lastElementChild.textContent = `✓ ${label} (${elapsedMs}ms)`;
+    }
+    window.dispatchEvent(new CustomEvent('agent:step', {
+      detail: { step: section.getAttribute('data-agent-step'), label, status: 'verified', elapsedMs, builtCount, total }
+    }));
+  };
+
+  if (reducedMotion) {
+    steps.forEach((sec, idx) => markBuilt(sec, null, 8 + idx * 3));
+    return;
+  }
+
+  steps.forEach(sec => sec.classList.add('agent-queued'));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const sec = entry.target;
+      if (sec.dataset.agentDone) return;
+      sec.dataset.agentDone = '1';
+      observer.unobserve(sec);
+
+      const label = sec.getAttribute('data-agent-label') || sec.getAttribute('data-agent-step');
+      sec.classList.remove('agent-queued');
+      sec.classList.add('agent-building');
+      const badge = sec.querySelector('.agent-badge');
+      if (badge) badge.textContent = 'COMPILING...';
+
+      const logRow = appendLog(`▶ ${label}`, 'active');
+      window.dispatchEvent(new CustomEvent('agent:step', {
+        detail: { step: sec.getAttribute('data-agent-step'), label, status: 'building', builtCount, total }
+      }));
+
+      const simulatedMs = Math.floor(11 + Math.random() * 14);
+      setTimeout(() => markBuilt(sec, logRow, simulatedMs), 360);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  steps.forEach(sec => observer.observe(sec));
 }

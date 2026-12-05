@@ -16,16 +16,18 @@
 <body>
   <div class="page-wrap">
 
-    <div class="page-hero">
+    <div class="page-hero" data-agent-step="projects-hero" data-agent-label="render('projects.header')">
       <div class="container">
+        <div class="agent-step-bar"><span class="agent-cmd">agent.mount("projects/header")</span><span class="agent-badge">QUEUED</span></div>
         <div class="page-hero-eyebrow fade-in" style="color: var(--g-yellow)">Selected Work</div>
         <h1 class="page-hero-title fade-in">Project Showcase</h1>
         <p class="page-hero-sub fade-in">Nine public web applications and utilities with live Vercel deployments and inspectable GitHub repositories.</p>
       </div>
     </div>
 
-    <section class="section">
+    <section class="section" data-agent-step="projects-grid" data-agent-label="compile('projects.catalog')">
       <div class="container">
+        <div class="agent-step-bar"><span class="agent-cmd">agent.compile("projects/catalog")</span><span class="agent-badge">QUEUED</span></div>
         <div class="projects-toolbar">
           <div>
             <div class="section-eyebrow reveal" style="color: var(--g-blue)">Repositories</div>
