@@ -45,12 +45,14 @@
 
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
+  position: relative;
   background: var(--bg);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(66, 133, 244, 0.10), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(66, 133, 244, 0.09), transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
     linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+  background-size: 100% 100%, 24px 24px, 120px 120px, 120px 120px;
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.65;
@@ -698,269 +700,211 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 
 /* ══════════════════════════════════════════════════════════════════
-   AGENTIC AI LIVE-BUILD UI (Scroll-Driven Portfolio Construction)
+   CANVAS ARTBOARD & MULTIPLAYER AI CURSORS (Drag-Create on Scroll)
 ══════════════════════════════════════════════════════════════════ */
-.hero-agent-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
-/* Hero Live Agent Terminal */
-.agent-terminal {
-  background: #0d111a;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-.agent-term-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.72rem 1rem;
-  background: #141a26;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-.agent-term-title {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-}
-.agent-live-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.16rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #81c995;
-  background: rgba(52, 168, 83, 0.12);
-  border: 1px solid rgba(52, 168, 83, 0.3);
-}
-.agent-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--g-green);
-  animation: agentPulse 1.6s ease-in-out infinite;
-}
-@keyframes agentPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
-}
-
-.agent-term-body {
-  padding: 1rem 1.15rem 1.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  line-height: 1.65;
-  min-height: 255px;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-.agent-term-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  color: var(--text-muted);
-  opacity: 0;
-  transform: translateY(4px);
-  animation: termLineIn 0.28s var(--ease-out) forwards;
-}
-@keyframes termLineIn {
-  to { opacity: 1; transform: translateY(0); }
-}
-.agent-tag-cmd  { color: #8ab4f8; flex-shrink: 0; }
-.agent-tag-add  { color: #81c995; flex-shrink: 0; }
-.agent-tag-warn { color: #fdd663; flex-shrink: 0; }
-.agent-tag-err  { color: #f28b82; flex-shrink: 0; }
-
-.agent-term-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.65rem 1rem;
-  background: rgba(20, 26, 38, 0.7);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
-.agent-cursor-block {
-  display: inline-block;
-  width: 7px;
-  height: 13px;
-  background: var(--g-blue);
-  vertical-align: middle;
-  margin-left: 4px;
-  animation: blinkCursor 1s step-end infinite;
-}
-@keyframes blinkCursor { 50% { opacity: 0; } }
-
-/* Section Live-Build Directive Header */
 [data-agent-step] {
   position: relative;
-  transition: opacity 0.35s var(--ease-out);
 }
-[data-agent-step].agent-queued {
-  opacity: 0.45;
-}
-[data-agent-step].agent-building::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40%;
-  height: 2px;
-  background: var(--grad-google);
-  z-index: 5;
-  animation: agentScan 0.55s var(--ease-out) forwards;
-}
-@keyframes agentScan {
-  0%   { left: 0; width: 15%; opacity: 1; }
-  65%  { left: 55%; width: 45%; opacity: 1; }
-  100% { left: 100%; width: 0%; opacity: 0; }
-}
-[data-agent-step].agent-building .glass-card,
-[data-agent-step].agent-building .quick-card,
-[data-agent-step].agent-building .pillar-card,
-[data-agent-step].agent-building .tl-card {
-  border-color: rgba(251, 188, 5, 0.4);
-}
-
-.agent-step-bar {
+.canvas-artboard-bar {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.28rem 0.7rem;
-  margin-bottom: 1.15rem;
+  gap: 0.55rem;
+  padding: 0.24rem 0.65rem;
+  margin-bottom: 1rem;
   border-radius: 6px;
   background: rgba(17, 22, 34, 0.85);
   border: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.71rem;
+  font-size: 0.7rem;
   color: var(--text-dim);
 }
-.agent-cmd { color: #8ab4f8; }
-.agent-badge {
-  padding: 0.1rem 0.45rem;
+.canvas-frame-hash {
+  color: var(--g-blue);
+  font-weight: 700;
+}
+.canvas-frame-state {
+  padding: 0.08rem 0.42rem;
   border-radius: 4px;
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
   background: rgba(148, 163, 184, 0.12);
   color: var(--text-dim);
 }
-[data-agent-step].agent-building .agent-badge {
+[data-agent-step].agent-building .canvas-frame-state {
   background: rgba(251, 188, 5, 0.16);
   color: #fdd663;
 }
-[data-agent-step].agent-built .agent-badge {
+[data-agent-step].agent-built .canvas-frame-state {
   background: rgba(52, 168, 83, 0.16);
   color: #81c995;
 }
 
-/* Floating Live Agent Runtime HUD (Bottom-Right) */
-.agent-hud {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  width: 332px;
-  max-width: calc(100vw - 28px);
-  background: rgba(13, 17, 26, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  z-index: 950;
+/* Blueprint pre-drawn state for canvas items before drag-create completes */
+.canvas-item-pending {
+  opacity: 0.14 !important;
+  transform: scale(0.97) !important;
+  transition: opacity 0.28s var(--ease-out), transform 0.32s var(--ease-out), border-color 0.25s !important;
+}
+.canvas-item-created {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  transition: opacity 0.28s var(--ease-out), transform 0.32s var(--ease-out), border-color 0.25s !important;
+}
+
+/* Document-space overlay for multiplayer cursors & drag boxes */
+.canvas-stage-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 940;
   overflow: hidden;
+}
+
+/* Individual AI Multiplayer Cursor */
+.ai-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+.ai-cursor.is-dragging {
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+.ai-cursor-svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.ai-cursor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  margin-left: 14px;
+  margin-top: -4px;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  border-top-left-radius: 2px;
   font-family: var(--font-mono);
-}
-.agent-hud-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.62rem 0.85rem;
-  background: #141a26;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  user-select: none;
-}
-.agent-hud.collapsed .agent-hud-head {
-  border-bottom: none;
-}
-.agent-hud-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 600;
+  color: #0b0e14;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.ai-cursor-tag[data-color="blue"]   { background: var(--g-blue); color: #ffffff; }
+.ai-cursor-tag[data-color="red"]    { background: var(--g-red); color: #ffffff; }
+.ai-cursor-tag[data-color="yellow"] { background: var(--g-yellow); color: #0b0e14; }
+.ai-cursor-tag[data-color="green"]  { background: var(--g-green); color: #ffffff; }
+
+/* Figma-style Drag Selection Box */
+.canvas-drag-box {
+  position: absolute;
+  border: 1.5px solid var(--drag-color, var(--g-blue));
+  background: color-mix(in srgb, var(--drag-color, #4285F4) 7%, transparent);
+  border-radius: 10px;
+  pointer-events: none;
+  will-change: width, height, opacity;
+  transition: width 0.34s cubic-bezier(0.16, 1, 0.3, 1), height 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+.canvas-drag-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  border: 1.5px solid var(--drag-color, var(--g-blue));
+  border-radius: 1.5px;
+}
+.canvas-drag-handle.tl { top: -4px; left: -4px; }
+.canvas-drag-handle.tr { top: -4px; right: -4px; }
+.canvas-drag-handle.bl { bottom: -4px; left: -4px; }
+.canvas-drag-handle.br { bottom: -4px; right: -4px; }
+.canvas-drag-dims {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: var(--drag-color, var(--g-blue));
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.canvas-drag-dims.dark-text { color: #0b0e14; }
+
+/* Bottom-Center Compact Multiplayer Canvas Dock */
+.canvas-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.48rem 0.75rem 0.48rem 0.85rem;
+  background: rgba(13, 17, 26, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  z-index: 960;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text);
+  max-width: calc(100vw - 24px);
+}
+.canvas-dock-avatars {
+  display: inline-flex;
+  align-items: center;
+}
+.canvas-dock-avatars span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #0d111a;
+  margin-left: -3px;
+}
+.canvas-dock-avatars span:first-child { margin-left: 0; }
+.canvas-dock-status {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 310px;
+  color: var(--text-muted);
+}
+.canvas-dock-toggle {
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.canvas-dock-toggle:hover {
+  border-color: var(--g-blue);
   color: var(--text-bright);
 }
-.agent-hud-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.68rem;
-  color: #8ab4f8;
-}
-.agent-hud-toggle {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.1rem 0.42rem;
-  font-size: 0.68rem;
-}
-.agent-hud-progress {
-  height: 2px;
-  background: rgba(148, 163, 184, 0.14);
-  width: 100%;
-}
-.agent-hud-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--grad-google);
-  transition: width 0.35s var(--ease-out);
-}
-.agent-hud-body {
-  padding: 0.65rem 0.85rem;
-  max-height: 145px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  font-size: 0.69rem;
-  line-height: 1.45;
-}
-.agent-hud.collapsed .agent-hud-body,
-.agent-hud.collapsed .agent-hud-progress {
+.canvas-stage-layer.is-paused {
   display: none;
 }
-.agent-hud-log-item {
-  display: flex;
-  gap: 0.45rem;
-  color: var(--text-muted);
-}
-.agent-hud-log-item.done { color: #81c995; }
-.agent-hud-log-item.active { color: #fdd663; }
 
-@media (max-width: 980px) {
-  .hero-agent-grid { grid-template-columns: 1fr; gap: 2rem; }
-}
 @media (max-width: 640px) {
-  .agent-hud { right: 12px; bottom: 12px; width: 290px; }
+  .canvas-dock-status { max-width: 155px; }
+  .ai-cursor-tag { font-size: 0.58rem; padding: 0.14rem 0.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-agent-step].agent-queued { opacity: 1; }
-  [data-agent-step].agent-building::before { animation: none; display: none; }
-  .agent-live-dot, .agent-cursor-block { animation: none; }
+  .canvas-stage-layer, .canvas-dock { display: none !important; }
+  .canvas-item-pending { opacity: 1 !important; transform: none !important; }
 }

@@ -5,7 +5,6 @@ injectScrollProgress();
 injectNav('blog');
 injectFooter();
 initReveal();
-initAgenticBuilder();
 
 const TECH_BLOGS_DATA = [
   {
@@ -154,4 +153,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initReveal();
+  initAgenticBuilder();
 });

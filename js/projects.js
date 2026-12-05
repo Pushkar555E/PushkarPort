@@ -19,7 +19,8 @@ filterBtns.forEach(btn => {
     projectCards.forEach(card => {
       if (filter === 'all' || card.getAttribute('data-category') === filter) {
         card.style.display = '';
-        card.classList.add('visible');
+        card.classList.remove('canvas-item-pending');
+        card.classList.add('visible', 'canvas-item-created');
       } else {
         card.style.display = 'none';
       }
