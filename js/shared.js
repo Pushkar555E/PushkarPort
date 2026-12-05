@@ -154,16 +154,302 @@ export function injectScrollProgress() {
 
 export function initReveal() {
   const els = document.querySelectorAll('.reveal, .reveal-left');
-  if (!els.length) return;
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
+  if (els.length) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -25px 0px' });
+    els.forEach(el => obs.observe(el));
+  }
+  initSpecularBorders();
+  initProjectQuickView();
+}
+
+const SPECULAR_SEL = '.work-bento-card, .project-card, .skill-category-card, .pillar-card, .currently-card, .stat, .goal-card, .tl-card, .github-graph-card, .avatar-card, .contact-item, .contact-form';
+let specularListenerBound = false;
+
+export function initSpecularBorders() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
+
+  document.querySelectorAll(SPECULAR_SEL).forEach(card => {
+    card.classList.add('specular-card');
+  });
+
+  if (specularListenerBound) return;
+  specularListenerBound = true;
+
+  let activeCard = null;
+  document.addEventListener('pointermove', e => {
+    const card = e.target?.closest?.('.specular-card');
+    if (!card) {
+      if (activeCard) {
+        activeCard.style.setProperty('--mx', '-999px');
+        activeCard.style.setProperty('--my', '-999px');
+        activeCard = null;
       }
+      return;
+    }
+    if (activeCard && activeCard !== card) {
+      activeCard.style.setProperty('--mx', '-999px');
+      activeCard.style.setProperty('--my', '-999px');
+    }
+    activeCard = card;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+    card.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+  }, { passive: true });
+}
+
+const PROJECT_DETAILS = {
+  'Career AI': {
+    accent: 'var(--g-blue)',
+    meta: '01 · TYPESCRIPT / AI · 2026',
+    goal: 'Help learners map ambiguous career interests into structured skill paths and role comparisons.',
+    architecture: 'Typed modular frontend built in TypeScript with deterministic role-matching filters and static Vercel edge delivery.',
+    highlights: [
+      'Predictable client-side state transitions for comparing roles and prerequisite skills.',
+      'Zero heavy UI framework bloat—fast interactive transitions even on modest devices.',
+      'Structured layout hierarchy with responsive card/detail views.'
+    ],
+    tags: ['TypeScript', 'AI Workflows', 'Role Matching', 'Vercel']
+  },
+  'Finance Tracker': {
+    accent: 'var(--g-green)',
+    meta: '02 · JAVASCRIPT / DASHBOARD · 2025',
+    goal: 'Track personal cash flow, categorized expenses, and real-time net balance updates without latency.',
+    architecture: 'Client-side ledger store computing aggregated totals and category breakdowns dynamically on every transaction.',
+    highlights: [
+      'Real-time filtering across income and expense categories with instant totals recalculation.',
+      'Clean separation between state mutation logic and DOM chart/summary rendering.',
+      'Lightweight responsive dashboard deployed on Vercel.'
+    ],
+    tags: ['JavaScript', 'State Management', 'Dashboard', 'Vercel']
+  },
+  'Tube': {
+    accent: 'var(--g-red)',
+    meta: '03 · TYPESCRIPT / MEDIA UI · 2025',
+    goal: 'Build a responsive video discovery and playback interface inspired by high-density media grids.',
+    architecture: 'Component-driven TypeScript views with adaptive CSS Grid tracks, live query filtering, and watch-view navigation.',
+    highlights: [
+      'Responsive multi-breakpoint grid that preserves clean thumbnail aspect ratios.',
+      'Instant search filtering and cleanly isolated playback/sidebar states.',
+      'Type-checked component props and static Vercel hosting.'
+    ],
+    tags: ['TypeScript', 'Media UI', 'CSS Grid', 'Vercel']
+  },
+  'Growth Marketing Project': {
+    accent: 'var(--g-yellow)',
+    meta: '04 · JAVASCRIPT / BRAND UI · 2025',
+    goal: 'Deliver a high-conversion responsive storefront explaining digital service packages with clarity.',
+    architecture: 'Modular vanilla JavaScript sections, accessible navigation, and zero-runtime-bloat static packaging.',
+    highlights: [
+      'Modular section architecture keeping typography hierarchy sharp across mobile and desktop.',
+      'Fast first paint with lightweight vanilla JS interaction handlers.',
+      'Production deployment configured for clean routing on Vercel.'
+    ],
+    tags: ['JavaScript', 'Responsive UI', 'Modular CSS', 'Vercel']
+  },
+  'Pushkar Biswas Portfolio': {
+    accent: 'var(--g-blue)',
+    meta: '04 · VITE / MULTI-PAGE · 2026',
+    goal: 'Showcase engineering depth with Google 4-color discipline, Figma wireframe swarm choreography, and dark/light parity.',
+    architecture: 'Multi-page Rollup/Vite build sharing one modular design-token stylesheet, shared UI injector, and zero external runtime frameworks.',
+    highlights: [
+      '60fps compositor-driven 16-cursor Figma build replay with mobile & reduced-motion safeguards.',
+      'Pre-paint dark/light theme sync across all 8 HTML routes and keyboard-accessible modals.',
+      'Automated GitHub Actions CI verifying clean npm/Vite builds on every push.'
+    ],
+    tags: ['Vite', 'Vanilla ES Modules', 'JSON-LD SEO', 'GitHub Actions']
+  },
+  'Weather Prototype': {
+    accent: 'var(--g-blue)',
+    meta: '06 · JAVASCRIPT / REST API · 2025',
+    goal: 'Surface live city weather conditions and multi-metric forecasts cleanly from meteorological APIs.',
+    architecture: 'Async fetch pipeline with defensive error states, city lookup normalization, and dynamic condition mapping.',
+    highlights: [
+      'Graceful loading and invalid-city error handling around live REST responses.',
+      'Dynamic visual indicators driven by API condition codes.',
+      'Clean responsive layout deployed on Vercel.'
+    ],
+    tags: ['JavaScript', 'REST API', 'Async UI', 'Vercel']
+  },
+  'Movie App': {
+    accent: 'var(--g-red)',
+    meta: '07 · JAVASCRIPT / FETCH API · 2025',
+    goal: 'Create a fast film-browsing interface with instant search and responsive poster detail exploration.',
+    architecture: 'Fetch-backed search controller paired with defensive empty/error states and modular card templates.',
+    highlights: [
+      'Responsive poster grid scaling seamlessly from mobile to wide viewports.',
+      'Search query handling with clear feedback when results are empty.',
+      'Clean dark-themed media hierarchy matching cinema posters.'
+    ],
+    tags: ['JavaScript', 'Fetch API', 'Media Grid', 'Vercel']
+  },
+  'Sike': {
+    accent: 'var(--g-yellow)',
+    meta: '08 · JAVASCRIPT / CSS GRID · 2025',
+    goal: 'Experiment with editorial CSS Grid rhythm, interactive DOM micro-states, and fast static layout shifts.',
+    architecture: 'Pure HTML/CSS/JavaScript layout composition tuned for zero framework overhead.',
+    highlights: [
+      'Deliberate CSS Grid proportions and lightweight transition choreography.',
+      'Clean separation of layout styles and interactive DOM handlers.',
+      'Live static Vercel deployment.'
+    ],
+    tags: ['JavaScript', 'CSS Grid', 'DOM Transitions', 'Vercel']
+  },
+  'Nextgen Speed Test': {
+    accent: 'var(--g-green)',
+    meta: '09 · JAVASCRIPT / NETWORK UTILITY · 2025',
+    goal: 'Measure browser latency, download throughput, and stability heuristics directly from client timing.',
+    architecture: 'Client-side request timing utility sampling fetch round-trips and throughput deltas without backend lock-in.',
+    highlights: [
+      'High-resolution performance timing sampling to estimate round-trip latency.',
+      'Clear metric readouts designed for readability across connection tiers.',
+      'Open-source JavaScript repository on GitHub.'
+    ],
+    tags: ['JavaScript', 'Performance API', 'Network Diagnostics', 'GitHub']
+  }
+};
+
+let projectModalReady = false;
+
+export function initProjectQuickView() {
+  const cards = document.querySelectorAll('.work-bento-card, .project-card');
+  if (!cards.length) return;
+
+  let modal = document.getElementById('projectQuickModal');
+  if (!modal && !projectModalReady) {
+    projectModalReady = true;
+    modal = document.createElement('div');
+    modal.id = 'projectQuickModal';
+    modal.className = 'blog-modal';
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="blog-modal-backdrop" id="projModalBg"></div>
+      <div class="blog-modal-content" id="projModalContent">
+        <button type="button" class="blog-modal-close" id="projModalClose" aria-label="Close project details">&times;</button>
+        <div class="blog-modal-body" id="projModalBody"></div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const closeBtn = document.getElementById('projModalClose');
+    const bg = document.getElementById('projModalBg');
+    let lastFocusEl = null;
+
+    const closeModal = () => {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      lastFocusEl?.focus?.();
+    };
+
+    modal._openProject = (data, triggerEl) => {
+      lastFocusEl = triggerEl || document.activeElement;
+      const body = document.getElementById('projModalBody');
+      const contentBox = document.getElementById('projModalContent');
+      if (!body || !contentBox) return;
+
+      contentBox.style.borderTop = `3px solid ${data.accent}`;
+      contentBox.style.setProperty('--proj-accent', data.accent);
+
+      const tagsHTML = data.tags.map(t => `<span class="ptag">${t}</span>`).join('');
+      const highlightsHTML = data.highlights.map(h => `<li>${h}</li>`).join('');
+      const demoBtn = data.demoUrl
+        ? `<a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" class="plink plink-primary">Open Live Demo ↗</a>`
+        : '';
+      const repoBtn = data.repoUrl
+        ? `<a href="${data.repoUrl}" target="_blank" rel="noopener noreferrer" class="plink plink-ghost">GitHub Repository ↗</a>`
+        : '';
+
+      body.innerHTML = `
+        <div class="proj-modal-banner"><img src="${data.imgSrc}" alt="${data.imgAlt}" /></div>
+        <div class="blog-article-meta" style="color: ${data.accent}">${data.meta}</div>
+        <h3 class="blog-article-title" style="margin-bottom: 0.75rem">${data.title}</h3>
+        <p style="font-size: 0.96rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.5rem">${data.summary}</p>
+        <div class="proj-modal-grid">
+          <div class="proj-modal-box">
+            <div class="proj-modal-kicker" style="color: ${data.accent}">Problem &amp; Goal</div>
+            <p>${data.goal}</p>
+          </div>
+          <div class="proj-modal-box">
+            <div class="proj-modal-kicker" style="color: ${data.accent}">Architecture</div>
+            <p>${data.architecture}</p>
+          </div>
+        </div>
+        <div class="proj-modal-kicker" style="color: var(--text-dim)">Key Engineering Notes</div>
+        <ul class="proj-modal-list">${highlightsHTML}</ul>
+        <div class="project-tags" style="margin-bottom: 0">${tagsHTML}</div>
+        <div class="proj-modal-actions">${demoBtn}${repoBtn}</div>
+      `;
+      body.scrollTop = 0;
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    bg?.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
     });
-  }, { threshold: 0.05, rootMargin: '0px 0px -25px 0px' });
-  els.forEach(el => obs.observe(el));
+  }
+
+  cards.forEach(card => {
+    if (card.dataset.qvBound) return;
+    card.dataset.qvBound = '1';
+
+    const title = card.querySelector('.work-bento-title, .project-title')?.textContent?.trim() || 'Project';
+    const summary = card.querySelector('.work-bento-desc, .project-summary')?.textContent?.trim() || '';
+    const img = card.querySelector('img');
+    const linksWrap = card.querySelector('.work-bento-links, .project-links');
+    const demoUrl = card.querySelector('a.plink-primary')?.href || '';
+    const repoUrl = [...card.querySelectorAll('a')].find(a => a !== card.querySelector('a.plink-primary'))?.href || '';
+    const domMeta = card.querySelector('.work-bento-meta')?.textContent?.replace(/\s+/g, ' ')?.trim() || 'PROJECT';
+    const domTags = [...card.querySelectorAll('.ptag')].map(t => t.textContent.trim());
+    const preset = PROJECT_DETAILS[title] || {};
+
+    const payload = {
+      title,
+      summary,
+      imgSrc: img?.getAttribute('src') || '',
+      imgAlt: img?.getAttribute('alt') || `${title} preview`,
+      demoUrl,
+      repoUrl,
+      accent: preset.accent || card.style.getPropertyValue('--card-accent') || 'var(--g-blue)',
+      meta: preset.meta || domMeta,
+      goal: preset.goal || summary,
+      architecture: preset.architecture || 'Responsive HTML/CSS/JavaScript web application deployed with clean asset separation.',
+      highlights: preset.highlights || ['Clean responsive component structure.', 'Fast static delivery on Vercel.', 'Public repository on GitHub.'],
+      tags: preset.tags || (domTags.length ? domTags : ['JavaScript', 'Vercel'])
+    };
+
+    let quickBtn = null;
+    if (linksWrap && !linksWrap.querySelector('.plink-quick')) {
+      quickBtn = document.createElement('button');
+      quickBtn.type = 'button';
+      quickBtn.className = 'plink plink-ghost plink-quick';
+      quickBtn.textContent = 'Details';
+      quickBtn.setAttribute('aria-label', `Inspect architecture details for ${title}`);
+      linksWrap.appendChild(quickBtn);
+      quickBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        modal?._openProject?.(payload, quickBtn);
+      });
+    }
+
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      modal?._openProject?.(payload, quickBtn || card);
+    });
+  });
 }
 
 export function initAgenticBuilder() {
