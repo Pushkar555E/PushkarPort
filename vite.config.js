@@ -7,7 +7,6 @@ const __dirname = dirname(__filename);
 
 export default defineConfig({
   build: {
-    minify: false,
     rollupOptions: {
       input: {
         main:     resolve(__dirname, 'index.html'),
@@ -15,17 +14,10 @@ export default defineConfig({
         skills:   resolve(__dirname, 'pages/skills.html'),
         projects: resolve(__dirname, 'pages/projects.html'),
         blog:     resolve(__dirname, 'pages/blog.html'),
-        lab:      resolve(__dirname, 'pages/lab.html'),
         journey:  resolve(__dirname, 'pages/journey.html'),
         contact:  resolve(__dirname, 'pages/contact.html'),
+        notFound: resolve(__dirname, 'pages/404.html'),
       },
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return 'vendor';
-          }
-        }
-      }
     },
   },
 });

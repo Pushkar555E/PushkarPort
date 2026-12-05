@@ -3,52 +3,19 @@
    Import this in every page's JS to get the nav and footer
    ===================================================================== */
 
-export function getLink(target) {
-  const isRoot = !window.location.pathname.includes('/pages/');
-  const isLocalServer = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-  const isFileProtocol = window.location.protocol === 'file:';
-
-  const PRODUCTION_DOMAINS = {
-    dev: 'https://pushkar-port.vercel.app',
-    mkt: 'https://dmsite-sooty.vercel.app',
-    cafe: 'https://esite-two.vercel.app'
-  };
-
-  const DEV_PORTS = {
-    dev: 'http://localhost:5173',
-    mkt: 'http://localhost:5174',
-    cafe: 'http://localhost:5175'
-  };
-
-  const RELATIVE_PATHS = {
-    dev: isRoot ? './index.html' : '../index.html',
-    mkt: isRoot ? '../dmsite/index.html' : '../../dmsite/index.html',
-    cafe: isRoot ? '../esite/index.html' : '../../esite/index.html'
-  };
-
-  if (isFileProtocol) {
-    return RELATIVE_PATHS[target];
-  } else if (isLocalServer) {
-    return DEV_PORTS[target];
-  } else {
-    return PRODUCTION_DOMAINS[target];
-  }
-}
-
 export function injectNav(activePage = '') {
   const nav = document.createElement('nav');
   nav.className = 'nav';
   nav.id = 'nav';
 
   const pages = [
-    { href: '../index.html',         label: 'Home',     key: 'home' },
-    { href: '../pages/about.html',   label: 'About',    key: 'about' },
-    { href: '../pages/skills.html',  label: 'Skills',   key: 'skills' },
-    { href: '../pages/projects.html',label: 'Projects', key: 'projects' },
-    { href: '../pages/blog.html',    label: 'Blog',     key: 'blog' },
-    { href: '../pages/lab.html',     label: '3D Lab',   key: 'lab' },
-    { href: '../pages/journey.html', label: 'Journey',  key: 'journey' },
-    { href: '../pages/contact.html', label: 'Contact',  key: 'contact', cta: true },
+    { href: '../index.html',          label: 'Home',     key: 'home' },
+    { href: '../pages/about.html',    label: 'About',    key: 'about' },
+    { href: '../pages/skills.html',   label: 'Skills',   key: 'skills' },
+    { href: '../pages/projects.html', label: 'Projects', key: 'projects' },
+    { href: '../pages/blog.html',     label: 'Blog',     key: 'blog' },
+    { href: '../pages/journey.html',  label: 'Journey',  key: 'journey' },
+    { href: '../pages/contact.html',  label: 'Contact',  key: 'contact', cta: true },
   ];
 
   const isRoot = !window.location.pathname.includes('/pages/');
@@ -111,43 +78,14 @@ export function injectNav(activePage = '') {
 }
 
 export function injectFooter() {
-  const marketingHref = getLink('mkt');
-  const cyberHref = getLink('cafe');
-
-  // Create Ecosystem Gateway Banner
-  const ecoSection = document.createElement('section');
-  ecoSection.className = 'ecosystem-section reveal';
-  ecoSection.innerHTML = `
-    <div class="container">
-      <div class="ecosystem-card">
-        <h3>Explore My Other Services</h3>
-        <p>Need business marketing support or local e-service assistance? These two sites cover my client-facing services.</p>
-        <div class="ecosystem-buttons">
-          <a href="${marketingHref}" class="btn-ecosystem client-marketing-btn" target="_blank" rel="noopener">
-            <span class="btn-icon">📈</span>
-            <div class="btn-text">
-              <span class="btn-title">Digital Marketing Services</span>
-              <span class="btn-subtitle">Starter-friendly websites, SEO and social media support</span>
-            </div>
-          </a>
-          <a href="${cyberHref}" class="btn-ecosystem client-cyber-btn" target="_blank" rel="noopener">
-            <span class="btn-icon">🖥️</span>
-            <div class="btn-text">
-              <span class="btn-title">Cyber Cafe Services</span>
-              <span class="btn-subtitle">Forms, document services and local portal assistance</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(ecoSection);
+  const isRoot = !window.location.pathname.includes('/pages/');
+  const rootPrefix = isRoot ? './' : '../';
 
   // Create Footer
   const footer = document.createElement('footer');
   footer.innerHTML = `
     <div class="footer-inner">
-      <div class="footer-logo"><img src="/brand-logo.svg" alt="Pushkar logo" class="footer-brand-mark" /> Pushkar</div>
+      <div class="footer-logo"><img src="${rootPrefix}brand-logo.svg" alt="Pushkar logo" class="footer-brand-mark" /> Pushkar</div>
       <div class="google-dots" style="margin:.25rem 0">
         <span style="width:10px;height:10px"></span>
         <span style="width:10px;height:10px"></span>
@@ -157,9 +95,9 @@ export function injectFooter() {
       <p class="footer-tagline">Code. Build. Solve. Repeat.</p>
       <p class="footer-meta">© 2026 · Pushkar Biswas · Developer Portfolio</p>
       <div class="footer-links">
-        <a href="https://github.com/Pushkar555E" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/pushkarbiswas" target="_blank">LinkedIn</a>
-        <a href="https://www.facebook.com/pushkarbiswas79/" target="_blank">Facebook</a>
+        <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/pushkarbiswas" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.facebook.com/pushkarbiswas79/" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="mailto:pushkarbusiness05@gmail.com">Email</a>
       </div>
       <div class="footer-google-bar">
@@ -168,11 +106,6 @@ export function injectFooter() {
     </div>
   `;
   document.body.appendChild(footer);
-  
-  // Re-initialize reveals for the ecosystem section
-  if (typeof initReveal === 'function') {
-    initReveal();
-  }
 }
 
 export function injectOrbBackground() {

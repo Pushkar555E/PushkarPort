@@ -70,15 +70,15 @@ const TECH_BLOGS_DATA = [
     category: "WebGL & Three.js",
     date: "June 2026",
     title: "My Three.js Journey: Generating Interactive 3D Particles",
-    excerpt: "Behind the scenes of building the Quantum Mirror — utilizing custom vertex shaders, particle systems, and rendering 10,000 nodes at 60fps.",
+    excerpt: "Behind the scenes of interactive 3D particle systems — utilizing custom vertex buffers, kinematics, and rendering 10,000 nodes at 60fps.",
     content: `
-      <div class="blog-article-meta">WebGL & Three.js · June 2026</div>
+      <div class="blog-article-meta">WebGL &amp; Three.js · June 2026</div>
       <h3 class="blog-article-title">My Three.js Journey: Generating Interactive 3D Particles</h3>
       <div class="blog-article-content">
-        <p>Three.js allows developers to escape the flat plane of 2D layouts and construct interactive 3D universes directly inside the web page canvas. Building my 'Quantum Mirror' particle simulator pushed my understanding of WebGL limits and mathematical animation loops.</p>
+        <p>Three.js allows developers to escape the flat plane of 2D layouts and construct interactive 3D universes directly inside the web page canvas. Building real-time particle simulators pushed my understanding of WebGL limits and mathematical animation loops.</p>
 
-        <h4>1. Particle Buffers & Memory Footprint</h4>
-        <p>In standard DOM nodes, rendering 10,000 elements causes severe layout thrashing. In WebGL, we create a single \`THREE.Points\` geometry and supply coordinates via flat float arrays (\`BufferAttribute\`). This keeps memory allocation light and passes particle updates directly to GPU threads.</p>
+        <h4>1. Particle Buffers &amp; Memory Footprint</h4>
+        <p>In standard DOM nodes, rendering 10,000 elements causes severe layout thrashing. In WebGL, we create a single <code>THREE.Points</code> geometry and supply coordinates via flat float arrays (<code>BufferAttribute</code>). This keeps memory allocation light and passes particle updates directly to GPU threads.</p>
 
         <h4>2. Math-Driven Particle Kinematics</h4>
         <p>Moving particles programmatically requires trigonometric wave forms and noise algorithms. Inside the animation loop, we update each particle's position using coordinate offsets derived from cosine, sine, and mouse-interaction vectors, producing a responsive vortex flow.</p>
@@ -131,11 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       card.addEventListener('click', () => {
-        // Render detailed content
+        // Render detailed content inside the scrollable modal body (close button stays in parent .blog-modal-content)
         blogModalContent.innerHTML = post.content;
-        
-        // Re-inject close button
-        blogModalContent.appendChild(blogModalCloseBtn);
+        blogModalContent.scrollTop = 0;
 
         // Open modal
         blogModal.classList.add('active');

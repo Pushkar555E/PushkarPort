@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pushkar-port-chyx.vercel.app/sitemap.xml
+Sitemap: https://pushkar-port.vercel.app/sitemap.xml
