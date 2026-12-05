@@ -190,9 +190,33 @@ export function initAgenticBuilder() {
     return { el, agent, busy: false, x: ix, y: iy };
   });
 
-  const BLOCK_SEL = '.currently-card, .stat, .pillar-card, .work-bento-card, .timeline-row, .callout-quote-card, .github-graph-card, .skill-category-card, .project-card, .tl-card, .goal-card, .avatar-card, .contact-item, .contact-form, .glass-card';
-  const HEADING_SEL = '.hero-name, .page-hero-title, .section-title, .callout-quote-text';
-  const totalLayers = Math.max(1, document.querySelectorAll(`${BLOCK_SEL}, ${HEADING_SEL}`).length);
+  const BLOCK_SEL = '.currently-card, .stat, .sidebar-specs, .editorial-lead, .pillar-card, .work-bento-card, .timeline-row, .callout-quote-card, .skill-category-card, .github-graph-card, .constellation-stage, .project-card, .tl-card, .goal-card, .avatar-card, .contact-item, .contact-form, .glass-card';
+  const HEADING_SEL = '.hero-name, .page-hero-title, .editorial-h2, .section-title, .callout-quote-text';
+
+  const sections = [...document.querySelectorAll('[data-agent-step]')];
+  const uniqueBlocks = [];
+  const seenBlocks = new Set();
+  const uniqueHeadings = [];
+  const seenHeadings = new Set();
+
+  sections.forEach(sec => {
+    sec.querySelectorAll('.fade-in').forEach(f => f.classList.remove('fade-in'));
+    sec.querySelectorAll(BLOCK_SEL).forEach(el => {
+      if (seenBlocks.has(el)) return;
+      // Avoid nested block collisions (e.g. only pick leaf/card level unless distinct)
+      seenBlocks.add(el);
+      el.classList.add('canvas-unbuilt');
+      uniqueBlocks.push(el);
+    });
+    sec.querySelectorAll(HEADING_SEL).forEach(el => {
+      if (seenHeadings.has(el)) return;
+      seenHeadings.add(el);
+      el.classList.add('canvas-text-pending');
+      uniqueHeadings.push(el);
+    });
+  });
+
+  const totalLayers = Math.max(1, uniqueBlocks.length + uniqueHeadings.length);
   let builtCount = 0;
 
   // Compact bottom Swarm Telemetry HUD pill
@@ -224,11 +248,28 @@ export function initAgenticBuilder() {
     c.el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   };
 
-  const restoreDrafts = () => {
-    document.querySelectorAll('.canvas-drafting').forEach(el => el.classList.remove('canvas-drafting'));
-    document.querySelectorAll('[data-orig-text]').forEach(el => {
+  const materializeElement = (el) => {
+    if (el.classList.contains('canvas-unbuilt') || el.classList.contains('canvas-drafting')) {
+      el.classList.remove('canvas-unbuilt', 'canvas-drafting');
+      el.classList.add('canvas-built');
+      bumpLayers();
+    }
+    if (el.classList.contains('canvas-text-pending')) {
+      el.classList.remove('canvas-text-pending');
+      bumpLayers();
+    }
+    if (el.dataset.origText) {
       el.textContent = el.dataset.origText;
-    });
+    }
+  };
+
+  const snapSectionImmediate = (sec) => {
+    sec.dataset.swarmDone = '1';
+    sec.querySelectorAll('.canvas-unbuilt, .canvas-drafting, .canvas-text-pending').forEach(materializeElement);
+  };
+
+  const restoreAll = () => {
+    sections.forEach(snapSectionImmediate);
     layer.querySelectorAll('.swarm-drag-box').forEach(b => b.remove());
   };
 
@@ -237,7 +278,7 @@ export function initAgenticBuilder() {
     layer.classList.toggle('is-paused', paused);
     toggleBtn.textContent = paused ? 'OFF' : 'ON';
     toggleBtn.classList.toggle('is-off', paused);
-    if (paused) restoreDrafts();
+    if (paused) restoreAll();
   });
 
   // Ambient flocking around the active viewport when idle
@@ -250,21 +291,26 @@ export function initAgenticBuilder() {
       if (c.busy) return;
       const edgeLeft = i % 2 === 0;
       const tx = edgeLeft
-        ? vw * (0.04 + Math.random() * 0.30)
-        : vw * (0.62 + Math.random() * 0.30);
-      const ty = sy + vh * (0.12 + Math.random() * 0.74);
+        ? vw * (0.04 + Math.random() * 0.28)
+        : vw * (0.64 + Math.random() * 0.28);
+      const ty = sy + vh * (0.14 + Math.random() * 0.72);
       moveCursor(c, tx, ty, true);
     });
   };
 
-  setTimeout(flockAroundViewport, 350);
+  setTimeout(flockAroundViewport, 380);
   setInterval(flockAroundViewport, 1900);
 
   let scrollTimer = null;
   window.addEventListener('scroll', () => {
     if (paused) return;
+    // Catch-up: any section scrolled past above viewport completes immediately
+    sections.forEach(sec => {
+      if (sec.dataset.swarmDone) return;
+      if (sec.getBoundingClientRect().bottom < -60) snapSectionImmediate(sec);
+    });
     clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(flockAroundViewport, 160);
+    scrollTimer = setTimeout(flockAroundViewport, 150);
   }, { passive: true });
 
   const pickCursor = (preferredIdx, matcher) => {
@@ -275,8 +321,8 @@ export function initAgenticBuilder() {
 
   const buildLabel = (el) => {
     const tag = el.tagName.toLowerCase();
-    const cls = [...el.classList].find(c => !['reveal', 'reveal-left', 'visible', 'fade-in', 'canvas-drafting'].includes(c));
-    return cls ? `${tag}.${cls}` : tag;
+    const cls = [...el.classList].find(c => !['reveal', 'reveal-left', 'visible', 'fade-in', 'canvas-unbuilt', 'canvas-drafting', 'canvas-built', 'glass-card'].includes(c));
+    return cls ? `${tag}.${cls}` : `${tag}.glass-card`;
   };
 
   const HANDLES_HTML = `
@@ -285,12 +331,16 @@ export function initAgenticBuilder() {
     <span class="swarm-handle bl"></span><span class="swarm-handle lc"></span>
   `;
 
-  // Figma-style wireframe box drag + dual-cursor resize + WxH badge
+  // Figma-style wireframe drag -> live WxH resize -> real UI card materialization
   const dragWireframeBlock = (item, cursorIdx, delayMs) => {
     setTimeout(() => {
-      if (paused) return;
+      if (paused) { materializeElement(item); return; }
+
       const rect = item.getBoundingClientRect();
-      if (rect.width < 24 || rect.height < 20) return;
+      if (rect.width < 20 || rect.height < 16) {
+        materializeElement(item);
+        return;
+      }
 
       const lead = pickCursor(cursorIdx);
       const helper = pickCursor(cursorIdx + 2, c => c !== lead);
@@ -304,15 +354,17 @@ export function initAgenticBuilder() {
       const w = Math.round(rect.width);
       const h = Math.round(rect.height);
 
+      // Step 1: Cursors arrive on the top-left of the ghost wireframe slot
       moveCursor(lead, left - 2, top - 2, false);
-      moveCursor(helper, left + Math.min(w, 60), top - 2, false);
+      moveCursor(helper, left + Math.min(w, 48), top - 2, false);
 
       setTimeout(() => {
         if (paused) {
-          item.classList.remove('canvas-drafting');
+          materializeElement(item);
           lead.busy = false; helper.busy = false;
           return;
         }
+
         const box = document.createElement('div');
         box.className = 'swarm-drag-box';
         box.dataset.color = lead.agent.key;
@@ -323,11 +375,22 @@ export function initAgenticBuilder() {
         box.style.height = '14px';
         box.innerHTML = `
           <span class="swarm-box-label">${buildLabel(item)}</span>
-          <span class="swarm-box-dims">${w} × ${h}</span>
+          <span class="swarm-box-dims">14 × 14</span>
           ${HANDLES_HTML}
         `;
         layer.appendChild(box);
+        const dimsEl = box.querySelector('.swarm-box-dims');
 
+        // Animate dimension counter up as the bounding box expands
+        let step = 0;
+        const dimTicker = setInterval(() => {
+          step++;
+          const p = Math.min(1, step / 7);
+          if (dimsEl) dimsEl.textContent = `${Math.max(14, Math.round(w * p))} × ${Math.max(14, Math.round(h * p))}`;
+          if (p >= 1) clearInterval(dimTicker);
+        }, 42);
+
+        // Step 2: Expand wireframe box + drag bottom-right resize handle
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             box.style.width = `${w}px`;
@@ -337,24 +400,43 @@ export function initAgenticBuilder() {
           });
         });
 
+        // Step 3: Materialize the REAL card right as cursor completes drag
         setTimeout(() => {
-          item.classList.remove('canvas-drafting');
-          box.style.opacity = '0';
-          bumpLayers();
-          lead.busy = false;
-          helper.busy = false;
-          setTimeout(() => box.remove(), 300);
-        }, 560);
-      }, 190);
+          clearInterval(dimTicker);
+          if (dimsEl) dimsEl.textContent = `${w} × ${h}`;
+          materializeElement(item);
+
+          // Flash a quick yellow QUILL typing caret on the card's title if plain text
+          const cardTitle = item.querySelector('.work-bento-title, .pillar-title, .tl-row-title, h3');
+          if (cardTitle && cardTitle.children.length === 0) {
+            const caret = document.createElement('span');
+            caret.className = 'canvas-caret';
+            cardTitle.appendChild(caret);
+            setTimeout(() => caret.remove(), 260);
+          }
+
+          setTimeout(() => {
+            box.style.opacity = '0';
+            lead.busy = false;
+            helper.busy = false;
+            setTimeout(() => box.remove(), 280);
+          }, 220);
+        }, 360);
+      }, 150);
     }, delayMs);
   };
 
   // QUILL agent types/sweeps headings with a glowing caret inside a Figma text frame
   const buildHeadingWithCaret = (el, delayMs) => {
     setTimeout(() => {
-      if (paused) return;
+      if (paused) { materializeElement(el); return; }
+
+      el.classList.remove('canvas-text-pending');
       const rect = el.getBoundingClientRect();
-      if (rect.width < 20 || rect.height < 12) return;
+      if (rect.width < 20 || rect.height < 12) {
+        bumpLayers();
+        return;
+      }
 
       const quill = pickCursor(1, c => c.agent.name.startsWith('QUILL')) || pickCursor(1);
       quill.busy = true;
@@ -386,7 +468,7 @@ export function initAgenticBuilder() {
         el.dataset.origText = full;
         const caret = document.createElement('span');
         caret.className = 'canvas-caret';
-        let i = Math.max(2, Math.floor(full.length * 0.25));
+        let i = Math.max(1, Math.floor(full.length * 0.15));
         const step = Math.max(1, Math.ceil(full.length / 16));
         const timer = setInterval(() => {
           if (paused) {
@@ -408,8 +490,8 @@ export function initAgenticBuilder() {
               box.style.opacity = '0';
               bumpLayers();
               quill.busy = false;
-              setTimeout(() => box.remove(), 280);
-            }, 220);
+              setTimeout(() => box.remove(), 260);
+            }, 200);
           }
         }, 28);
       } else {
@@ -420,22 +502,25 @@ export function initAgenticBuilder() {
           box.style.opacity = '0';
           bumpLayers();
           quill.busy = false;
-          setTimeout(() => box.remove(), 280);
-        }, 560);
+          setTimeout(() => box.remove(), 260);
+        }, 500);
       }
     }, delayMs);
   };
 
   const runSectionBuild = (sec) => {
-    if (paused) return;
-    const headings = [...sec.querySelectorAll(HEADING_SEL)].slice(0, 2);
-    headings.forEach((hEl, idx) => buildHeadingWithCaret(hEl, idx * 90));
+    if (paused) { snapSectionImmediate(sec); return; }
 
-    const targets = [...sec.querySelectorAll(BLOCK_SEL)].slice(0, 8);
-    targets.forEach((item, idx) => dragWireframeBlock(item, idx * 2, idx * 70));
+    // Ensure reveal wrappers are visible so children inside card containers can appear cleanly on materialize
+    sec.querySelectorAll('.reveal, .reveal-left').forEach(r => r.classList.add('visible'));
+
+    const headings = [...sec.querySelectorAll(HEADING_SEL)].filter(el => el.closest('[data-agent-step]') === sec);
+    headings.forEach((hEl, idx) => buildHeadingWithCaret(hEl, 40 + idx * 110));
+
+    const targets = [...sec.querySelectorAll(BLOCK_SEL)].filter(el => el.closest('[data-agent-step]') === sec);
+    targets.forEach((item, idx) => dragWireframeBlock(item, idx * 2, 80 + idx * 140));
   };
 
-  const sections = [...document.querySelectorAll('[data-agent-step]')];
   if (sections.length) {
     const obs = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -446,10 +531,10 @@ export function initAgenticBuilder() {
         obs.unobserve(sec);
         runSectionBuild(sec);
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.04 });
     sections.forEach(s => obs.observe(s));
 
-    // Allow user to replay the live wireframe construction on demand
+    // Allow user to reset all layers into unbuilt blueprint state and watch them get rebuilt live
     replayBtn?.addEventListener('click', () => {
       if (paused) {
         paused = false;
@@ -458,15 +543,25 @@ export function initAgenticBuilder() {
       }
       builtCount = 0;
       if (counterEl) counterEl.textContent = '0';
-      restoreDrafts();
+      layer.querySelectorAll('.swarm-drag-box').forEach(b => b.remove());
+
+      uniqueBlocks.forEach(el => {
+        el.classList.remove('canvas-built', 'canvas-drafting');
+        el.classList.add('canvas-unbuilt');
+      });
+      uniqueHeadings.forEach(el => {
+        if (el.dataset.origText) el.textContent = el.dataset.origText;
+        el.classList.add('canvas-text-pending');
+      });
+
       sections.forEach(s => {
         delete s.dataset.swarmDone;
-        obs.observe(s);
         const r = s.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) {
           s.dataset.swarmDone = '1';
-          obs.unobserve(s);
           runSectionBuild(s);
+        } else {
+          obs.observe(s);
         }
       });
     });
