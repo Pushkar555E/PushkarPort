@@ -143,6 +143,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
 }
 .theme-toggle:hover { background: rgba(66, 133, 244, 0.18); border-color: var(--g-blue); transform: translateY(-1px); }
+.theme-toggle svg { transition: transform 0.36s var(--ease-out); }
+.theme-toggle:active { transform: scale(0.92); }
 .theme-toggle .icon-sun { display: none; }
 .theme-toggle .icon-moon { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
@@ -1050,6 +1052,26 @@ footer {
 a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--g-blue); outline-offset: 2px;
 }
+
+/* Smooth Dark / Light Mode Switcher Transition */
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 0.38s var(--ease-out),
+    color 0.32s var(--ease-out),
+    border-color 0.34s var(--ease-out),
+    box-shadow 0.34s var(--ease-out),
+    -webkit-text-stroke-color 0.38s var(--ease-out) !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
 
 /* ══════════════════════════════════════════════════════════════════
    LIGHT THEME OVERRIDES (:root[data-theme="light"])

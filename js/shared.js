@@ -74,11 +74,48 @@ export function injectNav(activePage = '') {
   document.body.prepend(skip);
 
   const themeBtn = document.getElementById('themeToggle');
+  let themeTimer = null;
   themeBtn?.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    applyTheme(next);
     themeBtn.setAttribute('aria-pressed', next === 'light' ? 'true' : 'false');
     try { localStorage.setItem(THEME_KEY, next); } catch {}
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      applyTheme(next);
+      return;
+    }
+
+    const activeIcon = themeBtn.querySelector(next === 'light' ? '.icon-sun' : '.icon-moon');
+    activeIcon?.animate?.(
+      [{ transform: 'rotate(-90deg) scale(0.7)' }, { transform: 'rotate(0deg) scale(1)' }],
+      { duration: 360, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+
+    if (typeof document.startViewTransition === 'function') {
+      const r = themeBtn.getBoundingClientRect();
+      const x = Math.round(r.left + r.width * 0.5);
+      const y = Math.round(r.top + r.height * 0.5);
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+      const vt = document.startViewTransition(() => applyTheme(next));
+      vt.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${Math.ceil(endRadius)}px at ${x}px ${y}px)`] },
+          { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(() => {});
+      return;
+    }
+
+    clearTimeout(themeTimer);
+    document.documentElement.classList.add('theme-transitioning');
+    applyTheme(next);
+    themeTimer = setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    }, 420);
   });
 
   const ham = document.getElementById('hamburger');
