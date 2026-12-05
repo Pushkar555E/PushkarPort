@@ -96,7 +96,7 @@ export function injectFooter() {
       <p class="footer-meta">© 2026 · Pushkar Biswas · Developer Portfolio</p>
       <div class="footer-links">
         <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/pushkarbiswas" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/pushkar-biswas-4246b42b2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.facebook.com/pushkarbiswas79/" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="mailto:pushkarbusiness05@gmail.com">Email</a>
       </div>
