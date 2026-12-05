@@ -1,6 +1,14 @@
 /* =====================================================================
-   SHARED NAV + WATERMARK FOOTER + 16-CURSOR GOOGLE SWARM ENGINE
+   SHARED NAV + THEME SWITCHER + FOOTER + 16-CURSOR GOOGLE SWARM ENGINE
    ===================================================================== */
+
+const THEME_KEY = 'pushkar-theme';
+const applyTheme = (theme) => {
+  const next = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  return next;
+};
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 
 export function injectNav(activePage = '') {
   const nav = document.createElement('nav');
@@ -38,9 +46,15 @@ export function injectNav(activePage = '') {
       <ul class="nav-links" id="navLinks">
         ${linksHTML}
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-controls">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch light and dark theme" title="Switch light / dark theme">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
       <ul>
@@ -50,6 +64,13 @@ export function injectNav(activePage = '') {
   `;
 
   document.body.prepend(nav);
+
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+  });
 
   const ham = document.getElementById('hamburger');
   const mob = document.getElementById('mobileMenu');
@@ -322,8 +343,8 @@ export function initAgenticBuilder() {
     setSwarmActive(paused);
   });
 
-  setTimeout(flockAroundViewport, 380);
-  setInterval(flockAroundViewport, 1900);
+  setTimeout(flockAroundViewport, 420);
+  setInterval(flockAroundViewport, 2110);
 
   let scrollTimer = null;
   window.addEventListener('scroll', () => {
@@ -342,14 +363,14 @@ export function initAgenticBuilder() {
         clearTimeout(bottomTimer);
         bottomTimer = setTimeout(() => {
           if (!paused) setSwarmActive(false, { fade: true });
-        }, 900);
+        }, 1000);
       }
     } else if (window.scrollY < maxScroll - 180) {
       bottomTriggered = false;
     }
 
     clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(flockAroundViewport, 150);
+    scrollTimer = setTimeout(flockAroundViewport, 165);
   }, { passive: true });
 
   const pickCursor = (preferredIdx, matcher) => {
@@ -427,7 +448,7 @@ export function initAgenticBuilder() {
           const p = Math.min(1, step / 7);
           if (dimsEl) dimsEl.textContent = `${Math.max(14, Math.round(w * p))} × ${Math.max(14, Math.round(h * p))}`;
           if (p >= 1) clearInterval(dimTicker);
-        }, 42);
+        }, 47);
 
         // Step 2: Expand wireframe box + drag bottom-right resize handle
         requestAnimationFrame(() => {
@@ -451,17 +472,17 @@ export function initAgenticBuilder() {
             const caret = document.createElement('span');
             caret.className = 'canvas-caret';
             cardTitle.appendChild(caret);
-            setTimeout(() => caret.remove(), 260);
+            setTimeout(() => caret.remove(), 290);
           }
 
           setTimeout(() => {
             box.style.opacity = '0';
             lead.busy = false;
             helper.busy = false;
-            setTimeout(() => box.remove(), 280);
-          }, 220);
-        }, 360);
-      }, 150);
+            setTimeout(() => box.remove(), 300);
+          }, 245);
+        }, 400);
+      }, 170);
     }, delayMs);
   };
 
@@ -529,20 +550,20 @@ export function initAgenticBuilder() {
               box.style.opacity = '0';
               bumpLayers();
               quill.busy = false;
-              setTimeout(() => box.remove(), 260);
-            }, 200);
+              setTimeout(() => box.remove(), 280);
+            }, 220);
           }
-        }, 28);
+        }, 31);
       } else {
         setTimeout(() => {
           moveCursor(quill, left + Math.min(w - 8, 220), top + h * 0.65, false);
-        }, 120);
+        }, 135);
         setTimeout(() => {
           box.style.opacity = '0';
           bumpLayers();
           quill.busy = false;
-          setTimeout(() => box.remove(), 260);
-        }, 500);
+          setTimeout(() => box.remove(), 280);
+        }, 555);
       }
     }, delayMs);
   };
@@ -554,10 +575,10 @@ export function initAgenticBuilder() {
     sec.querySelectorAll('.reveal, .reveal-left').forEach(r => r.classList.add('visible'));
 
     const headings = [...sec.querySelectorAll(HEADING_SEL)].filter(el => el.closest('[data-agent-step]') === sec);
-    headings.forEach((hEl, idx) => buildHeadingWithCaret(hEl, 40 + idx * 110));
+    headings.forEach((hEl, idx) => buildHeadingWithCaret(hEl, 45 + idx * 122));
 
     const targets = [...sec.querySelectorAll(BLOCK_SEL)].filter(el => el.closest('[data-agent-step]') === sec);
-    targets.forEach((item, idx) => dragWireframeBlock(item, idx * 2, 80 + idx * 140));
+    targets.forEach((item, idx) => dragWireframeBlock(item, idx * 2, 90 + idx * 155));
   };
 
   if (sections.length) {

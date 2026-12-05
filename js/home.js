@@ -15,10 +15,10 @@ initAgenticBuilder();
   const colors = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];
   const nodes = [];
 
-  // Two concentric rings of Google-colored cursor arrows forming a sphere
+  // Two concentric rings of Google-colored cursor arrows forming a sphere (-10% speed)
   const rings = [
-    { count: 14, rx: 108, ry: 108, speed: 0.00045 },
-    { count: 8,  rx: 56,  ry: 56,  speed: -0.00065 },
+    { count: 14, rx: 108, ry: 108, speed: 0.000405 },
+    { count: 8,  rx: 56,  ry: 56,  speed: -0.000585 },
   ];
 
   rings.forEach((cfg, rIdx) => {
