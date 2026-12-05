@@ -34,6 +34,9 @@ initAgenticBuilder();
         rx: cfg.rx,
         ry: cfg.ry,
         speed: cfg.speed,
+        ox: 0,
+        oy: 0,
+        rot: 0,
       });
     }
   });
@@ -48,14 +51,40 @@ initAgenticBuilder();
     return;
   }
 
+  // #5: Interactive "Tap to Scatter" touch/click pulse
+  const stage = ring.closest('.constellation-stage') || ring;
+  stage.addEventListener('pointerdown', e => {
+    const r = ring.getBoundingClientRect();
+    const tapX = e.clientX - (r.left + r.width * 0.5);
+    const tapY = e.clientY - (r.top + r.height * 0.5);
+    const now = performance.now();
+    const dt = now - start;
+
+    nodes.forEach(n => {
+      const a = n.baseAngle + dt * n.speed;
+      const curX = Math.cos(a) * n.rx;
+      const curY = Math.sin(a) * n.ry;
+      const dx = curX - tapX;
+      const dy = curY - tapY;
+      const len = Math.hypot(dx, dy) || 1;
+      const impulse = 48 + Math.random() * 28;
+      n.ox += (dx / len) * impulse;
+      n.oy += (dy / len) * impulse;
+      n.rot += (Math.random() - 0.5) * 90;
+    });
+  });
+
   let start = performance.now();
   const animate = now => {
     const dt = now - start;
     nodes.forEach(n => {
+      n.ox *= 0.91;
+      n.oy *= 0.91;
+      n.rot *= 0.91;
       const a = n.baseAngle + dt * n.speed;
-      const x = Math.cos(a) * n.rx - 8;
-      const y = Math.sin(a) * n.ry - 8;
-      const deg = (a * 180) / Math.PI + 135;
+      const x = Math.cos(a) * n.rx - 8 + n.ox;
+      const y = Math.sin(a) * n.ry - 8 + n.oy;
+      const deg = (a * 180) / Math.PI + 135 + n.rot;
       n.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`;
     });
     requestAnimationFrame(animate);

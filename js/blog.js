@@ -1,5 +1,5 @@
 /* blog.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder, bindMobileSheetGesture } from './shared.js';
 
 injectScrollProgress();
 injectNav('blog');
@@ -162,6 +162,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     blogModalCloseBtn?.addEventListener('click', closeBlogModal);
     blogModalCloseBg?.addEventListener('click', closeBlogModal);
+    bindMobileSheetGesture(blogModal, blogModal.querySelector('.blog-modal-content'), blogModalContent, closeBlogModal);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && blogModal.classList.contains('active')) closeBlogModal();
     });

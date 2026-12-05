@@ -167,6 +167,102 @@ export function initReveal() {
   }
   initSpecularBorders();
   initProjectQuickView();
+  initMobileCarousels();
+}
+
+export function bindMobileSheetGesture(modal, contentEl, bodyEl, closeFn) {
+  if (!modal || !contentEl || contentEl.dataset.sheetBound) return;
+  contentEl.dataset.sheetBound = '1';
+
+  if (!contentEl.querySelector('.sheet-drag-handle')) {
+    const handle = document.createElement('div');
+    handle.className = 'sheet-drag-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    contentEl.prepend(handle);
+  }
+
+  let startY = 0;
+  let currentDy = 0;
+  let tracking = false;
+
+  contentEl.addEventListener('touchstart', e => {
+    if (window.innerWidth > 640 || !modal.classList.contains('active')) return;
+    const onHandle = Boolean(e.target.closest('.sheet-drag-handle'));
+    const atTop = !bodyEl || bodyEl.scrollTop <= 0;
+    if (!onHandle && !atTop) return;
+    startY = e.touches[0].clientY;
+    currentDy = 0;
+    tracking = true;
+  }, { passive: true });
+
+  contentEl.addEventListener('touchmove', e => {
+    if (!tracking) return;
+    const dy = e.touches[0].clientY - startY;
+    if (dy > 0 && (!bodyEl || bodyEl.scrollTop <= 0 || e.target.closest('.sheet-drag-handle'))) {
+      currentDy = dy;
+      contentEl.style.transition = 'none';
+      contentEl.style.transform = `translateY(${Math.round(dy)}px)`;
+    } else if (dy < -8) {
+      tracking = false;
+      currentDy = 0;
+      contentEl.style.transition = '';
+      contentEl.style.transform = '';
+    }
+  }, { passive: true });
+
+  const endSwipe = () => {
+    if (!tracking) return;
+    tracking = false;
+    contentEl.style.transition = '';
+    contentEl.style.transform = '';
+    if (currentDy > 80) closeFn();
+    currentDy = 0;
+  };
+  contentEl.addEventListener('touchend', endSwipe, { passive: true });
+  contentEl.addEventListener('touchcancel', endSwipe, { passive: true });
+}
+
+export function initMobileCarousels() {
+  const DOT_COLORS = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];
+  document.querySelectorAll('#work-section .selected-work-grid, .skill-category-grid').forEach(grid => {
+    if (grid.dataset.dotsReady) return;
+    const cards = [...grid.children];
+    if (cards.length < 2) return;
+    grid.dataset.dotsReady = '1';
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'mobile-carousel-dots';
+    dotsWrap.setAttribute('aria-label', 'Carousel slide selector');
+
+    const dots = cards.map((card, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `mobile-dot${i === 0 ? ' active' : ''}`;
+      btn.style.setProperty('--dot-color', DOT_COLORS[i % DOT_COLORS.length]);
+      btn.setAttribute('aria-label', `Show slide ${i + 1} of ${cards.length}`);
+      btn.addEventListener('click', () => {
+        grid.scrollTo({ left: card.offsetLeft - grid.offsetLeft, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+
+    grid.after(dotsWrap);
+
+    let tick = false;
+    const syncDots = () => {
+      tick = false;
+      const step = (cards[1]?.offsetLeft - cards[0]?.offsetLeft) || cards[0].offsetWidth || 1;
+      const idx = Math.max(0, Math.min(cards.length - 1, Math.round(grid.scrollLeft / step)));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+
+    grid.addEventListener('scroll', () => {
+      if (tick) return;
+      tick = true;
+      requestAnimationFrame(syncDots);
+    }, { passive: true });
+  });
 }
 
 const SPECULAR_SEL = '.work-bento-card, .project-card, .skill-category-card, .pillar-card, .currently-card, .stat, .goal-card, .tl-card, .github-graph-card, .avatar-card, .contact-item, .contact-form';
@@ -397,6 +493,7 @@ export function initProjectQuickView() {
 
     closeBtn?.addEventListener('click', closeModal);
     bg?.addEventListener('click', closeModal);
+    bindMobileSheetGesture(modal, document.getElementById('projModalContent'), document.getElementById('projModalBody'), closeModal);
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
     });
