@@ -135,22 +135,22 @@ export function initAgenticBuilder() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const AGENTS = [
-    { name: 'Architect', key: 'blue',   hex: '#4285F4' },
-    { name: 'UI Agent',  key: 'red',    hex: '#EA4335' },
-    { name: 'Builder',   key: 'yellow', hex: '#FBBC05' },
-    { name: 'Verifier',  key: 'green',  hex: '#34A853' },
-    { name: 'Layout',    key: 'blue',   hex: '#4285F4' },
-    { name: 'Motion',    key: 'red',    hex: '#EA4335' },
-    { name: 'Perf',      key: 'yellow', hex: '#FBBC05' },
-    { name: 'A11y',      key: 'green',  hex: '#34A853' },
-    { name: 'API',       key: 'blue',   hex: '#4285F4' },
-    { name: 'Types',     key: 'red',    hex: '#EA4335' },
-    { name: 'State',     key: 'yellow', hex: '#FBBC05' },
-    { name: 'Tests',     key: 'green',  hex: '#34A853' },
-    { name: 'Cloud',     key: 'blue',   hex: '#4285F4' },
-    { name: 'Grid',      key: 'red',    hex: '#EA4335' },
-    { name: 'SEO',       key: 'yellow', hex: '#FBBC05' },
-    { name: 'Ship',      key: 'green',  hex: '#34A853' },
+    { name: 'FORGE',    key: 'blue',   hex: '#4285F4' },
+    { name: 'QUILL',    key: 'yellow', hex: '#FBBC05' },
+    { name: 'PIXEL',    key: 'red',    hex: '#EA4335' },
+    { name: 'STAGE',    key: 'green',  hex: '#34A853' },
+    { name: 'HERALD',   key: 'blue',   hex: '#4285F4' },
+    { name: 'QUILL-2',  key: 'yellow', hex: '#FBBC05' },
+    { name: 'ATLAS',    key: 'red',    hex: '#EA4335' },
+    { name: 'VIGIL',    key: 'green',  hex: '#34A853' },
+    { name: 'FORGE-2',  key: 'blue',   hex: '#4285F4' },
+    { name: 'QUILL-3',  key: 'yellow', hex: '#FBBC05' },
+    { name: 'PIXEL-2',  key: 'red',    hex: '#EA4335' },
+    { name: 'STAGE-2',  key: 'green',  hex: '#34A853' },
+    { name: 'HERALD-2', key: 'blue',   hex: '#4285F4' },
+    { name: 'QUILL-4',  key: 'yellow', hex: '#FBBC05' },
+    { name: 'ATLAS-2',  key: 'red',    hex: '#EA4335' },
+    { name: 'SHIP',     key: 'green',  hex: '#34A853' },
   ];
 
   const activeAgents = window.innerWidth < 768 ? AGENTS.slice(0, 8) : AGENTS;
@@ -161,48 +161,86 @@ export function initAgenticBuilder() {
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
 
-  // Spawn cursors in an initial hero ring that fans out
+  const syncLayerHeight = () => {
+    layer.style.height = `${Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)}px`;
+  };
+  syncLayerHeight();
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncLayerHeight).observe(document.body);
+  }
+  window.addEventListener('resize', syncLayerHeight, { passive: true });
+
+  // Spawn cursors fanning out over the hero canvas
   const cx = window.innerWidth * 0.5;
-  const cy = window.innerHeight * 0.45;
+  const cy = window.innerHeight * 0.42;
   const cursors = activeAgents.map((agent, i) => {
     const el = document.createElement('div');
-    el.className = 'swarm-cursor';
+    el.className = 'swarm-cursor is-flocking';
     el.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none">
-        <path d="M4.5 2.5L20 11.2L12.6 13.4L9.8 20.5L4.5 2.5Z" fill="${agent.hex}" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M4.5 2.5L20 11.2L12.6 13.4L9.8 20.5L4.5 2.5Z" fill="${agent.hex}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
       </svg>
       <div class="swarm-tag" data-color="${agent.key}">${agent.name}</div>
     `;
     const angle = (i / activeAgents.length) * Math.PI * 2;
-    const ix = cx + Math.cos(angle) * 140;
-    const iy = cy + Math.sin(angle) * 90;
+    const ix = cx + Math.cos(angle) * (window.innerWidth < 768 ? 95 : 175);
+    const iy = cy + Math.sin(angle) * 105;
     el.style.transform = `translate3d(${Math.round(ix)}px, ${Math.round(iy)}px, 0)`;
     layer.appendChild(el);
     return { el, agent, busy: false, x: ix, y: iy };
   });
 
-  // Compact bottom-right Swarm toggle pill
-  const pill = document.createElement('button');
-  pill.type = 'button';
-  pill.className = 'swarm-toggle-pill';
-  pill.id = 'swarmTogglePill';
-  pill.innerHTML = `<span class="google-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>AI Swarm: ON</span>`;
-  document.body.appendChild(pill);
+  const BLOCK_SEL = '.currently-card, .stat, .pillar-card, .work-bento-card, .timeline-row, .callout-quote-card, .github-graph-card, .skill-category-card, .project-card, .tl-card, .goal-card, .avatar-card, .contact-item, .contact-form, .glass-card';
+  const HEADING_SEL = '.hero-name, .page-hero-title, .section-title, .callout-quote-text';
+  const totalLayers = Math.max(1, document.querySelectorAll(`${BLOCK_SEL}, ${HEADING_SEL}`).length);
+  let builtCount = 0;
+
+  // Compact bottom Swarm Telemetry HUD pill
+  const hud = document.createElement('div');
+  hud.className = 'swarm-hud';
+  hud.id = 'swarmHud';
+  hud.innerHTML = `
+    <span class="google-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span class="swarm-hud-meta"><strong>pushkar.swarm</strong><span class="swarm-hud-hide-sm"> · ${activeAgents.length} cursors</span> · <strong id="swarmLayerCounter">0</strong>/${totalLayers} layers</span>
+    <button type="button" class="swarm-hud-btn" id="swarmReplayBtn" title="Replay canvas build">↻</button>
+    <button type="button" class="swarm-hud-btn" id="swarmToggleBtn">ON</button>
+  `;
+  document.body.appendChild(hud);
+
+  const counterEl = document.getElementById('swarmLayerCounter');
+  const toggleBtn = document.getElementById('swarmToggleBtn');
+  const replayBtn = document.getElementById('swarmReplayBtn');
+
+  const bumpLayers = () => {
+    builtCount = Math.min(totalLayers, builtCount + 1);
+    if (counterEl) counterEl.textContent = String(builtCount);
+  };
 
   let paused = false;
-  pill.addEventListener('click', () => {
-    paused = !paused;
-    layer.classList.toggle('is-paused', paused);
-    pill.querySelector('span:last-child').textContent = paused ? 'AI Swarm: OFF' : 'AI Swarm: ON';
-  });
-
-  const moveCursor = (c, x, y) => {
+  const moveCursor = (c, x, y, flocking = false) => {
     c.x = x;
     c.y = y;
+    c.el.classList.toggle('is-flocking', flocking);
     c.el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   };
 
-  // Continuous gentle flocking around the visible viewport
+  const restoreDrafts = () => {
+    document.querySelectorAll('.canvas-drafting').forEach(el => el.classList.remove('canvas-drafting'));
+    document.querySelectorAll('[data-orig-text]').forEach(el => {
+      el.textContent = el.dataset.origText;
+    });
+    layer.querySelectorAll('.swarm-drag-box').forEach(b => b.remove());
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    paused = !paused;
+    layer.classList.toggle('is-paused', paused);
+    toggleBtn.textContent = paused ? 'OFF' : 'ON';
+    toggleBtn.classList.toggle('is-off', paused);
+    if (paused) restoreDrafts();
+  });
+
+  // Ambient flocking around the active viewport when idle
   const flockAroundViewport = () => {
     if (paused) return;
     const vw = window.innerWidth;
@@ -212,66 +250,189 @@ export function initAgenticBuilder() {
       if (c.busy) return;
       const edgeLeft = i % 2 === 0;
       const tx = edgeLeft
-        ? vw * (0.04 + Math.random() * 0.28)
-        : vw * (0.64 + Math.random() * 0.28);
-      const ty = sy + vh * (0.14 + Math.random() * 0.72);
-      moveCursor(c, tx, ty);
+        ? vw * (0.04 + Math.random() * 0.30)
+        : vw * (0.62 + Math.random() * 0.30);
+      const ty = sy + vh * (0.12 + Math.random() * 0.74);
+      moveCursor(c, tx, ty, true);
     });
   };
 
-  setTimeout(flockAroundViewport, 280);
-  setInterval(flockAroundViewport, 1750);
+  setTimeout(flockAroundViewport, 350);
+  setInterval(flockAroundViewport, 1900);
 
   let scrollTimer = null;
   window.addEventListener('scroll', () => {
     if (paused) return;
     clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(flockAroundViewport, 140);
+    scrollTimer = setTimeout(flockAroundViewport, 160);
   }, { passive: true });
 
-  // When sections scroll into view, cursors swoop onto their cards and drag-highlight them
-  const ITEM_SEL = '.stat, .currently-card, .pillar-card, .work-bento-card, .timeline-row, .callout-quote-card, .github-graph-card, .skill-category-card, .project-card, .tl-card, .goal-card, .avatar-card, .contact-item, .contact-form, .glass-card';
+  const pickCursor = (preferredIdx, matcher) => {
+    const idleMatch = cursors.find(c => !c.busy && (!matcher || matcher(c)));
+    if (idleMatch) return idleMatch;
+    return cursors[preferredIdx % cursors.length];
+  };
 
-  const dragCard = (item, cursorIdx, delayMs) => {
+  const buildLabel = (el) => {
+    const tag = el.tagName.toLowerCase();
+    const cls = [...el.classList].find(c => !['reveal', 'reveal-left', 'visible', 'fade-in', 'canvas-drafting'].includes(c));
+    return cls ? `${tag}.${cls}` : tag;
+  };
+
+  const HANDLES_HTML = `
+    <span class="swarm-handle tl"></span><span class="swarm-handle tc"></span><span class="swarm-handle tr"></span>
+    <span class="swarm-handle rc"></span><span class="swarm-handle br"></span><span class="swarm-handle bc"></span>
+    <span class="swarm-handle bl"></span><span class="swarm-handle lc"></span>
+  `;
+
+  // Figma-style wireframe box drag + dual-cursor resize + WxH badge
+  const dragWireframeBlock = (item, cursorIdx, delayMs) => {
     setTimeout(() => {
       if (paused) return;
-      const c = cursors[cursorIdx % cursors.length];
-      c.busy = true;
       const rect = item.getBoundingClientRect();
-      if (rect.width < 20 || rect.height < 20) { c.busy = false; return; }
+      if (rect.width < 24 || rect.height < 20) return;
 
-      const left = rect.left + window.scrollX;
-      const top = rect.top + window.scrollY;
+      const lead = pickCursor(cursorIdx);
+      const helper = pickCursor(cursorIdx + 2, c => c !== lead);
+      lead.busy = true;
+      helper.busy = true;
+
+      item.classList.add('canvas-drafting');
+
+      const left = Math.round(rect.left + window.scrollX);
+      const top = Math.round(rect.top + window.scrollY);
       const w = Math.round(rect.width);
       const h = Math.round(rect.height);
 
-      moveCursor(c, left - 2, top - 2);
+      moveCursor(lead, left - 2, top - 2, false);
+      moveCursor(helper, left + Math.min(w, 60), top - 2, false);
 
       setTimeout(() => {
+        if (paused) {
+          item.classList.remove('canvas-drafting');
+          lead.busy = false; helper.busy = false;
+          return;
+        }
         const box = document.createElement('div');
         box.className = 'swarm-drag-box';
-        box.style.setProperty('--drag-color', c.agent.hex);
-        box.style.left = `${Math.round(left)}px`;
-        box.style.top = `${Math.round(top)}px`;
-        box.style.width = '10px';
-        box.style.height = '10px';
+        box.dataset.color = lead.agent.key;
+        box.style.setProperty('--drag-color', lead.agent.hex);
+        box.style.left = `${left}px`;
+        box.style.top = `${top}px`;
+        box.style.width = '14px';
+        box.style.height = '14px';
+        box.innerHTML = `
+          <span class="swarm-box-label">${buildLabel(item)}</span>
+          <span class="swarm-box-dims">${w} × ${h}</span>
+          ${HANDLES_HTML}
+        `;
         layer.appendChild(box);
 
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             box.style.width = `${w}px`;
             box.style.height = `${h}px`;
-            moveCursor(c, left + w - 8, top + h - 8);
+            moveCursor(lead, left + w - 4, top + h - 4, false);
+            moveCursor(helper, left + w - 4, top - 2, false);
           });
         });
 
         setTimeout(() => {
+          item.classList.remove('canvas-drafting');
           box.style.opacity = '0';
-          c.busy = false;
+          bumpLayers();
+          lead.busy = false;
+          helper.busy = false;
           setTimeout(() => box.remove(), 300);
-        }, 420);
-      }, 220);
+        }, 560);
+      }, 190);
     }, delayMs);
+  };
+
+  // QUILL agent types/sweeps headings with a glowing caret inside a Figma text frame
+  const buildHeadingWithCaret = (el, delayMs) => {
+    setTimeout(() => {
+      if (paused) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 12) return;
+
+      const quill = pickCursor(1, c => c.agent.name.startsWith('QUILL')) || pickCursor(1);
+      quill.busy = true;
+
+      const left = Math.round(rect.left + window.scrollX);
+      const top = Math.round(rect.top + window.scrollY);
+      const w = Math.round(rect.width);
+      const h = Math.round(rect.height);
+
+      const box = document.createElement('div');
+      box.className = 'swarm-drag-box';
+      box.dataset.color = quill.agent.key;
+      box.style.setProperty('--drag-color', quill.agent.hex);
+      box.style.left = `${left}px`;
+      box.style.top = `${top}px`;
+      box.style.width = `${w}px`;
+      box.style.height = `${h}px`;
+      box.innerHTML = `
+        <span class="swarm-box-label">${buildLabel(el)}</span>
+        <span class="swarm-box-dims">${w} × ${h}</span>
+        ${HANDLES_HTML}
+      `;
+      layer.appendChild(box);
+      moveCursor(quill, left + 12, top + h * 0.55, false);
+
+      // Safe character typing ONLY on single-text-node elements so child tags never break
+      if (el.children.length === 0 && !el.dataset.origText && el.textContent.trim().length <= 90) {
+        const full = el.textContent;
+        el.dataset.origText = full;
+        const caret = document.createElement('span');
+        caret.className = 'canvas-caret';
+        let i = Math.max(2, Math.floor(full.length * 0.25));
+        const step = Math.max(1, Math.ceil(full.length / 16));
+        const timer = setInterval(() => {
+          if (paused) {
+            clearInterval(timer);
+            el.textContent = full;
+            quill.busy = false;
+            box.remove();
+            return;
+          }
+          i = Math.min(full.length, i + step);
+          el.textContent = full.slice(0, i);
+          el.appendChild(caret);
+          const progress = i / full.length;
+          moveCursor(quill, left + Math.min(w - 10, Math.round(w * progress) + 6), top + h * 0.55, false);
+          if (i >= full.length) {
+            clearInterval(timer);
+            setTimeout(() => {
+              el.textContent = full;
+              box.style.opacity = '0';
+              bumpLayers();
+              quill.busy = false;
+              setTimeout(() => box.remove(), 280);
+            }, 220);
+          }
+        }, 28);
+      } else {
+        setTimeout(() => {
+          moveCursor(quill, left + Math.min(w - 8, 220), top + h * 0.65, false);
+        }, 120);
+        setTimeout(() => {
+          box.style.opacity = '0';
+          bumpLayers();
+          quill.busy = false;
+          setTimeout(() => box.remove(), 280);
+        }, 560);
+      }
+    }, delayMs);
+  };
+
+  const runSectionBuild = (sec) => {
+    if (paused) return;
+    const headings = [...sec.querySelectorAll(HEADING_SEL)].slice(0, 2);
+    headings.forEach((hEl, idx) => buildHeadingWithCaret(hEl, idx * 90));
+
+    const targets = [...sec.querySelectorAll(BLOCK_SEL)].slice(0, 8);
+    targets.forEach((item, idx) => dragWireframeBlock(item, idx * 2, idx * 70));
   };
 
   const sections = [...document.querySelectorAll('[data-agent-step]')];
@@ -283,11 +444,31 @@ export function initAgenticBuilder() {
         if (sec.dataset.swarmDone) return;
         sec.dataset.swarmDone = '1';
         obs.unobserve(sec);
-
-        const targets = [...sec.querySelectorAll(ITEM_SEL)].slice(0, 6);
-        targets.forEach((item, idx) => dragCard(item, idx * 2, idx * 75));
+        runSectionBuild(sec);
       });
     }, { threshold: 0.08 });
     sections.forEach(s => obs.observe(s));
+
+    // Allow user to replay the live wireframe construction on demand
+    replayBtn?.addEventListener('click', () => {
+      if (paused) {
+        paused = false;
+        layer.classList.remove('is-paused');
+        if (toggleBtn) { toggleBtn.textContent = 'ON'; toggleBtn.classList.remove('is-off'); }
+      }
+      builtCount = 0;
+      if (counterEl) counterEl.textContent = '0';
+      restoreDrafts();
+      sections.forEach(s => {
+        delete s.dataset.swarmDone;
+        obs.observe(s);
+        const r = s.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          s.dataset.swarmDone = '1';
+          obs.unobserve(s);
+          runSectionBuild(s);
+        }
+      });
+    });
   }
 }
