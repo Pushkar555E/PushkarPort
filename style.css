@@ -37,13 +37,14 @@
   --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html { scroll-behavior: smooth; font-size: 16px; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; }
 body {
   position: relative;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
+  max-width: 100%;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -470,10 +471,13 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 
 /* ── Coding Footprint & GitHub Heatmap ── */
 .footprint-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; margin: 1.5rem 0; }
-.github-graph-card { padding: 1.4rem; overflow-x: auto; }
+.github-graph-card { padding: 1.4rem; }
 .github-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .github-graph-title { font-weight: 600; color: var(--text-bright); }
-.github-chart-surface { background: #f8fafc; padding: 14px 16px; border-radius: 10px; }
+.github-chart-surface {
+  background: #f8fafc; padding: 14px 16px; border-radius: 10px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
 .github-chart-surface img { width: 100%; min-width: 620px; }
 
 /* ── Skills 3x2 Bento Grid ── */
@@ -541,7 +545,7 @@ footer {
 .footer-giant-name {
   margin-top: 1.5rem; width: 100%; text-align: center;
   font-family: var(--font-condensed);
-  font-size: clamp(3.4rem, 11.5vw, 9.8rem);
+  font-size: clamp(2.15rem, 11.2vw, 9.8rem);
   font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 0.82;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
@@ -668,6 +672,8 @@ footer {
 .contact-p { font-size: 0.96rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem; }
 .contact-items { display: flex; flex-direction: column; gap: 0.75rem; }
 .contact-item { display: flex; align-items: center; gap: 1rem; padding: 0.95rem 1.2rem; border-radius: 10px; }
+.contact-item > div { min-width: 0; }
+.contact-item a { overflow-wrap: anywhere; word-break: break-word; }
 .contact-item-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(255,255,255,0.04); border: 1px solid var(--border); }
 .contact-form { padding: 2rem; border-top: 2px solid var(--g-blue); }
 .contact-form form { display: flex; flex-direction: column; gap: 1.1rem; }
@@ -914,20 +920,61 @@ footer {
   }
 }
 @media (max-width: 768px) {
+  .nav { padding: 0 12px; top: 12px; }
   .nav-links { display: none; }
-  .nav-inner { width: 100%; justify-content: space-between; }
-  .hamburger { display: flex; }
-  .mobile-menu { display: block; }
-  .hero-bento-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav-inner { width: 100%; justify-content: space-between; padding: 0.42rem 0.55rem 0.42rem 0.65rem; }
+  .theme-toggle { width: 38px; height: 38px; }
+  .hamburger { display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; }
+  .mobile-menu { display: block; top: 70px; left: 12px; right: 12px; max-height: calc(100dvh - 86px); overflow-y: auto; }
+  .mobile-menu a { padding: 0.9rem 1.25rem; }
+
+  #home-hero { min-height: auto; padding: 92px 0 48px; }
+  .hero-bento { gap: 2rem; }
+  .hero-watermark { font-size: clamp(3.6rem, 18vw, 7rem); }
+  .hero-badge { font-size: 0.66rem; max-width: 100%; }
+  .hero-bento-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
+
+  .section { padding: 52px 0; }
+  .section-head-split, .projects-toolbar { align-items: flex-start; gap: 1rem; }
   .selected-work-grid, .skill-category-grid, .projects-grid, .portfolio-blog-grid, .pillars-3-grid, .pillars-grid {
     grid-template-columns: 1fr;
   }
+  .timeline-wrap { padding-left: 1.5rem; }
+  .tl-dot { left: -1.86rem; }
   .timeline-row { grid-template-columns: 64px 1fr; }
   .tl-row-badge { display: none; }
-  .blog-modal-body { padding: 28px 20px; }
+  .constellation-stage { height: 270px; }
+
+  .blog-modal { padding: 12px; }
+  .blog-modal-content { max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .blog-modal-close { top: 12px; right: 12px; width: 38px; height: 38px; }
+  .blog-modal-body { padding: 24px 18px; }
+  .plink { min-height: 38px; padding: 0.48rem 0.95rem; }
+
   .swarm-layer, .swarm-hud { display: none !important; }
   .canvas-unbuilt > *, .canvas-text-pending { opacity: 1 !important; transform: none !important; color: inherit !important; }
   .canvas-unbuilt::before, .canvas-unbuilt::after { display: none !important; }
+}
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  #home-hero { padding: 84px 0 40px; }
+  .hero-name { font-size: clamp(2.85rem, 13vw, 3.6rem); }
+  .hero-actions { gap: 0.65rem; }
+  .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .hero-bento-stats { gap: 0.5rem; }
+  .stat { padding: 0.78rem 0.62rem; }
+  .stat-num { font-size: 1.65rem; }
+  .stat-label { font-size: 0.68rem; }
+  .work-bento-media, .project-visual { height: 175px; }
+  .timeline-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .callout-quote-card { padding: 1.75rem 1.35rem; border-radius: 14px; }
+  .github-graph-card, .contact-form { padding: 1.15rem; }
+  .filter-btn { padding: 0.55rem 0.95rem; font-size: 0.82rem; }
+  .footer-giant-name { font-size: clamp(2rem, 10.6vw, 3.2rem); -webkit-text-stroke-width: 1px; }
+}
+@media (max-width: 360px) {
+  .hero-bento-stats { grid-template-columns: 1fr; }
+  .constellation-ring { transform: scale(0.88); }
 }
 @media (pointer: coarse) {
   .swarm-layer, .swarm-hud { display: none !important; }
