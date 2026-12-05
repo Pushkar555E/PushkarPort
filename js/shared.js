@@ -153,7 +153,9 @@ export function initReveal() {
 }
 
 export function initAgenticBuilder() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const mobileMq = window.matchMedia('(max-width: 768px)');
+  const isBlockedEnv = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)').matches;
+  if (isBlockedEnv) return;
 
   const AGENTS = [
     { name: 'FORGE',    key: 'blue',   hex: '#4285F4' },
@@ -174,7 +176,7 @@ export function initAgenticBuilder() {
     { name: 'SHIP',     key: 'green',  hex: '#34A853' },
   ];
 
-  const activeAgents = window.innerWidth < 768 ? AGENTS.slice(0, 8) : AGENTS;
+  const activeAgents = AGENTS;
 
   const layer = document.createElement('div');
   layer.className = 'swarm-layer';
@@ -204,7 +206,7 @@ export function initAgenticBuilder() {
       <div class="swarm-tag" data-color="${agent.key}">${agent.name}</div>
     `;
     const angle = (i / activeAgents.length) * Math.PI * 2;
-    const ix = cx + Math.cos(angle) * (window.innerWidth < 768 ? 95 : 175);
+    const ix = cx + Math.cos(angle) * 175;
     const iy = cy + Math.sin(angle) * 105;
     el.style.transform = `translate3d(${Math.round(ix)}px, ${Math.round(iy)}px, 0)`;
     layer.appendChild(el);
@@ -341,6 +343,15 @@ export function initAgenticBuilder() {
 
   toggleBtn?.addEventListener('click', () => {
     setSwarmActive(paused);
+  });
+
+  mobileMq.addEventListener?.('change', e => {
+    if (e.matches) {
+      setSwarmActive(false);
+      hud.style.display = 'none';
+    } else {
+      hud.style.display = '';
+    }
   });
 
   setTimeout(flockAroundViewport, 420);

@@ -850,13 +850,12 @@ footer {
   .timeline-row { grid-template-columns: 64px 1fr; }
   .tl-row-badge { display: none; }
   .blog-modal-body { padding: 28px 20px; }
-  .swarm-cursor svg { width: 14px; height: 14px; }
-  .swarm-tag { font-size: 0.52rem; padding: 0.1rem 0.36rem; margin-left: 10px; }
-  .swarm-hud {
-    right: 50%; transform: translateX(50%);
-    bottom: 12px; padding: 0.34rem 0.62rem; font-size: 0.62rem; gap: 0.42rem;
-  }
-  .swarm-hud-hide-sm { display: none; }
+  .swarm-layer, .swarm-hud { display: none !important; }
+  .canvas-unbuilt > *, .canvas-text-pending { opacity: 1 !important; transform: none !important; color: inherit !important; }
+  .canvas-unbuilt::before, .canvas-unbuilt::after { display: none !important; }
+}
+@media (pointer: coarse) {
+  .swarm-layer, .swarm-hud { display: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .swarm-layer, .swarm-hud { display: none !important; }
