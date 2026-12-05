@@ -66,28 +66,28 @@ const TECH_BLOGS_DATA = [
   {
     id: 3,
     color: 'var(--g-red)',
-    category: 'Web Graphics',
+    category: 'UI Architecture',
     date: 'June 2026',
-    title: 'Rendering 10,000 Interactive Nodes at 60fps in WebGL',
-    excerpt: 'Notes on escaping DOM layout bottlenecks by moving particle kinematics from HTML elements into GPU buffer attributes.',
+    title: 'Zero-Dependency Canvas Swarm: 60fps Wireframe Choreography',
+    excerpt: 'Engineering a multi-cursor Figma-style build replay using IntersectionObserver, GPU translate3d transforms, and mobile safeguards.',
     content: `
-      <div class="blog-article-meta">Web Graphics · June 2026</div>
-      <h3 class="blog-article-title">Rendering 10,000 Interactive Nodes at 60fps in WebGL</h3>
+      <div class="blog-article-meta">UI Architecture · June 2026</div>
+      <h3 class="blog-article-title">Zero-Dependency Canvas Swarm: 60fps Wireframe Choreography</h3>
       <div class="blog-article-content">
-        <p>Animating thousands of independent elements in standard DOM nodes triggers severe layout recalculation and paint overhead. Moving that workload to WebGL unlocks smooth 60fps browser graphics.</p>
+        <p>Multiplayer build effects often ship heavy animation libraries that stall scrolling on modest hardware. By sticking to native browser APIs, the swarm engine stays lightweight and responsive.</p>
 
-        <h4>1. Typed Arrays &amp; BufferGeometry</h4>
-        <p>Instead of thousands of DOM nodes, a single <code>THREE.Points</code> geometry backed by flat <code>Float32Array</code> position and color buffers (<code>BufferAttribute</code>) keeps memory compact and minimizes draw calls.</p>
+        <h4>1. Compositor-Only Cursor Kinematics</h4>
+        <p>Moving 16 vector cursor elements via <code>transform: translate3d()</code> keeps motion off the layout phase. Bounding boxes expand inside a <code>ResizeObserver</code>-synced overlay layer so lower sections never clip during scroll.</p>
 
-        <h4>2. Frame-Time Kinematics</h4>
-        <p>Using normalized delta timing inside <code>requestAnimationFrame</code> ensures particle motion stays consistent across 60Hz and 120Hz displays without CPU spikes.</p>
+        <h4>2. Viewport-Gated Construction</h4>
+        <p><code>IntersectionObserver</code> ensures wireframe bounding boxes, resize handles, and dimension readouts run only as each section enters view—plus scroll catch-up guards snap passed sections cleanly so fast scrolling never leaves gaps.</p>
 
         <blockquote>
-          "Performance in interactive graphics comes down to minimizing draw calls and keeping per-frame allocations near zero."
+          "Playful motion belongs on desktop where pointers shine—touch devices and reduced-motion preferences deserve clean, immediate content."
         </blockquote>
 
-        <h4>3. Custom Shaders</h4>
-        <p>Offloading per-vertex math and color interpolation into GLSL vertex and fragment shaders frees the JavaScript main thread for UI responsiveness.</p>
+        <h4>3. Progressive &amp; Mobile Guards</h4>
+        <p>Using <code>window.matchMedia</code> for <code>prefers-reduced-motion</code>, coarse pointers, and narrow viewports skips spawning cursor overlays altogether on phones while preserving instant accessibility.</p>
       </div>
     `
   }
@@ -99,11 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const blogModalContent = document.getElementById('portfolio-blog-reader-content');
   const blogModalCloseBtn = document.getElementById('portfolio-blog-modal-close-btn');
   const blogModalCloseBg = document.getElementById('portfolio-blog-modal-close-bg');
+  let lastTriggerCard = null;
 
   if (blogGrid && blogModal && blogModalContent) {
     TECH_BLOGS_DATA.forEach(post => {
       const card = document.createElement('article');
       card.className = 'glass-card reveal';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Read article: ${post.title}`);
       card.style.padding = '1.65rem';
       card.style.cursor = 'pointer';
       card.style.display = 'flex';
@@ -123,17 +127,27 @@ document.addEventListener('DOMContentLoaded', () => {
             ${post.excerpt}
           </p>
         </div>
-        <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #8ab4f8; font-weight: 600;">
+        <span class="link-blue" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;">
           Read Article →
         </span>
       `;
 
-      card.addEventListener('click', () => {
+      const openPost = () => {
+        lastTriggerCard = card;
         blogModalContent.innerHTML = post.content;
         blogModalContent.scrollTop = 0;
         blogModal.classList.add('active');
         blogModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        blogModalCloseBtn?.focus();
+      };
+
+      card.addEventListener('click', openPost);
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPost();
+        }
       });
 
       blogGrid.appendChild(card);
@@ -143,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
       blogModal.classList.remove('active');
       blogModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      lastTriggerCard?.focus();
     };
 
     blogModalCloseBtn?.addEventListener('click', closeBlogModal);

@@ -33,6 +33,7 @@
   --font-mono:      'JetBrains Mono', ui-monospace, monospace;
 
   --container:    1200px;
+  --radius-md:    12px;
   --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -62,7 +63,23 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 .google-dots span:nth-child(3) { background: var(--g-yellow); }
 .google-dots span:nth-child(4) { background: var(--g-green); }
 
-/* ── Top Scroll Progress ── */
+/* ── Top Scroll Progress & Skip Link ── */
+.skip-link {
+  position: fixed; top: -100px; left: 16px; z-index: 2000;
+  padding: 0.55rem 1rem; border-radius: 999px;
+  background: var(--g-blue); color: #ffffff;
+  font-size: 0.84rem; font-weight: 600;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 16px; }
+.link-blue   { color: #8ab4f8; }
+.link-yellow { color: #fdd663; }
+.link-green  { color: #81c995; }
+.github-chart-fallback {
+  display: none; padding: 1.25rem; text-align: center;
+  font-size: 0.88rem; color: #334155;
+}
+.github-chart-fallback a { color: var(--g-blue); font-weight: 600; text-decoration: underline; }
 #scroll-progress {
   position: fixed; top: 0; left: 0; height: 2px; width: 0%;
   background: var(--grad-google); z-index: 1000; transition: width 0.08s linear;
@@ -966,3 +983,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: rgba(15, 23, 42, 0.06);
   border-color: rgba(15, 23, 42, 0.12);
 }
+:root[data-theme="light"] .link-blue   { color: #1a73e8; }
+:root[data-theme="light"] .link-yellow { color: #b06000; }
+:root[data-theme="light"] .link-green  { color: #137333; }

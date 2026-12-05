@@ -13,6 +13,7 @@
   <link rel="canonical" href="https://pushkar-port.vercel.app/" />
   <meta name="robots" content="index, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>try{var t=localStorage.getItem('pushkar-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="./style.css" />
 
   <!-- Open Graph / Facebook -->
@@ -48,7 +49,7 @@
 </head>
 <body>
 
-  <main>
+  <main id="main-content">
 
     <!-- ═══ 1. HERO (PORTFOLIO WATERMARK + PERSPECTIVE FLOOR + BENTO) ══ -->
     <section id="home-hero" data-agent-step="hero">
@@ -372,7 +373,8 @@
               <span style="font-size: 0.8rem; color: var(--text-dim);">Live activity feed</span>
             </div>
             <div class="github-chart-surface">
-              <img src="https://ghchart.rshah.org/4285F4/Pushkar555E" alt="Pushkar Biswas GitHub contribution graph" loading="lazy" />
+              <img src="https://ghchart.rshah.org/4285F4/Pushkar555E" alt="Pushkar Biswas GitHub contribution graph" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <div class="github-chart-fallback">GitHub contribution chart unavailable offline — <a href="https://github.com/Pushkar555E" target="_blank" rel="noopener noreferrer">inspect activity on GitHub ↗</a></div>
             </div>
           </div>
         </div>

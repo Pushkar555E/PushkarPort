@@ -4,19 +4,25 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
   <meta name="robots" content="noindex, follow" />
   <title>404 — Page Not Found | Pushkar Biswas</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>try{var t=localStorage.getItem('pushkar-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <div class="page-wrap" style="display:flex; flex-direction:column; min-height:100vh; align-items:center; justify-content:center; text-align:center; padding: 24px;">
+  <div class="page-wrap" style="display:flex; flex-direction:column; min-height:calc(100vh - 120px); align-items:center; justify-content:center; text-align:center; padding: 24px;">
     <div class="google-dots" style="margin-bottom: 1.25rem;" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <h1 style="font-family: var(--font-display); font-size: clamp(4rem, 12vw, 6.5rem); font-weight: 800; color: var(--text-bright); line-height: 1;">404</h1>
+    <h1 style="font-family: var(--font-condensed); font-size: clamp(4.5rem, 12vw, 7rem); font-weight: 800; font-style: italic; color: var(--text-bright); line-height: 0.9;">404</h1>
     <h2 style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0.75rem 0;">Page Not Found</h2>
     <p style="color: var(--text-muted); max-width: 420px; margin-bottom: 1.75rem;">The page you requested does not exist or may have moved.</p>
     <a href="../index.html" class="btn btn-primary">Return Home</a>
   </div>
+  <script type="module">
+    import { injectNav, injectFooter } from '../js/shared.js';
+    injectNav('');
+    injectFooter();
+  </script>
 </body>
 </html>
