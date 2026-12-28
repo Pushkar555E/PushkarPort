@@ -1,5 +1,5 @@
 /* blog.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder, bindMobileSheetGesture } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal, bindMobileSheetGesture } from './shared.js';
 
 injectScrollProgress();
 injectNav('blog');
@@ -136,6 +136,8 @@ document.addEventListener('DOMContentLoaded', () => {
         lastTriggerCard = card;
         blogModalContent.innerHTML = post.content;
         blogModalContent.scrollTop = 0;
+        blogModal.inert=false;
+        document.querySelectorAll('main,.mast,.end').forEach(el=>el.inert=true);
         blogModal.classList.add('active');
         blogModal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -154,6 +156,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const closeBlogModal = () => {
+      blogModal.inert=true;
+      document.querySelectorAll('main,.mast,.end').forEach(el=>el.inert=false);
       blogModal.classList.remove('active');
       blogModal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
@@ -169,5 +173,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initReveal();
-  initAgenticBuilder();
+
 });

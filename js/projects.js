@@ -1,17 +1,16 @@
 /* projects.js */
-import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectScrollProgress();
 injectNav('projects');
 injectFooter();
 initReveal();
-initAgenticBuilder();
 
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projectCards = document.querySelectorAll('.project-card');
 
-filterBtns.forEach(btn => {
+filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach(b => {
+    filterBtns.forEach((b) => {
       b.classList.remove('active');
       b.setAttribute('aria-pressed', 'false');
     });
@@ -20,11 +19,10 @@ filterBtns.forEach(btn => {
 
     const filter = btn.getAttribute('data-filter');
 
-    projectCards.forEach(card => {
+    projectCards.forEach((card) => {
       if (filter === 'all' || card.getAttribute('data-category') === filter) {
         card.style.display = '';
-        card.classList.remove('canvas-unbuilt', 'canvas-drafting', 'canvas-text-pending');
-        card.classList.add('visible', 'canvas-built');
+        card.classList.add('visible');
       } else {
         card.style.display = 'none';
       }

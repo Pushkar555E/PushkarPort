@@ -1,115 +1,114 @@
-/* home.js — Home page logic + Cursor Constellation Sphere */
-import { injectNav, injectFooter, injectScrollProgress, initReveal, initAgenticBuilder } from './shared.js';
-
-injectScrollProgress();
+import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectNav('home');
 injectFooter();
+injectScrollProgress();
 initReveal();
-initAgenticBuilder();
 
-/* ── Cursor Constellation Sphere ("THE WHOLE TEAM IS ALREADY HERE") ── */
-(function initCursorConstellation() {
-  const ring = document.getElementById('cursorConstellation');
-  if (!ring) return;
-
-  const colors = ['#4285F4', '#EA4335', '#FBBC05', '#34A853'];
-  const nodes = [];
-
-  // Two concentric rings of Google-colored cursor arrows forming a sphere (-10% speed)
-  const rings = [
-    { count: 14, rx: 108, ry: 108, speed: 0.000405 },
-    { count: 8,  rx: 56,  ry: 56,  speed: -0.000585 },
-  ];
-
-  rings.forEach((cfg, rIdx) => {
-    for (let i = 0; i < cfg.count; i++) {
-      const color = colors[(i + rIdx) % colors.length];
-      const el = document.createElement('div');
-      el.className = 'constellation-cursor';
-      el.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4.5 2.5L20 11.2L12.6 13.4L9.8 20.5L4.5 2.5Z" fill="${color}" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
-      ring.appendChild(el);
-      nodes.push({
-        el,
-        baseAngle: (i / cfg.count) * Math.PI * 2,
-        rx: cfg.rx,
-        ry: cfg.ry,
-        speed: cfg.speed,
-        ox: 0,
-        oy: 0,
-        rot: 0,
-      });
-    }
-  });
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    nodes.forEach(n => {
-      const x = Math.cos(n.baseAngle) * n.rx - 8;
-      const y = Math.sin(n.baseAngle) * n.ry - 8;
-      const deg = (n.baseAngle * 180) / Math.PI + 135;
-      n.el.style.transform = `translate(${x}px, ${y}px) rotate(${deg}deg)`;
-    });
-    return;
+const $ = (id) => document.getElementById(id);
+const editor = document.querySelector('.editor');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const lines = [
+  'M0 82 L24 75 39 77 68 65 84 67 104 57 125 60 141 46 165 53 180 51 196 35 215 38 230 30 253 42 270 39 292 27 310 31 329 18 346 23 358 14 381 18 396 9 420 6',
+  'M0 82 L19 80 43 64 68 70 93 58 121 66 150 47 172 49 204 43 230 51 266 31 283 34 321 14 350 21 376 16 390 22 420 8',
+];
+let period = 0;
+function plot() {
+  $('trace').setAttribute('d', lines[period]);
+  $('area').setAttribute('d', lines[period] + 'V94H0Z');
+  $('total').textContent = period ? '48,320' : '12,840';
+  $('range').textContent = period ? '30 days ⇄' : '7 days ⇄';
+}
+plot();
+$('range').onclick = () => {
+  period = 1 - period;
+  plot();
+  if (!reduced.matches) $('area').animate([{ opacity: 0 }, { opacity: 1 }], 400);
+};
+let timers = [];
+function build(expanded = false) {
+  timers.forEach(clearTimeout);
+  editor.classList.remove('building', 'extended');
+  $('stage').textContent = '✓ Deployed';
+  if (reduced.matches) return;
+  void editor.offsetWidth;
+  editor.classList.add('building');
+  editor.classList.toggle('extended', expanded);
+  timers = ['Compiling…', 'Testing…', 'Deploying…', '✓ Deployed'].map((text, i) =>
+    setTimeout(() => {
+      $('stage').textContent = text;
+    }, i * 760),
+  );
+}
+build();
+$('rebuild').onclick = () => build();
+$('experience').onclick = () => build(true);
+reduced.addEventListener('change', () => build());
+$('terminalBtn').onclick = () => {
+  const open = $('console').hidden;
+  $('console').hidden = !open;
+  $('terminalBtn').setAttribute('aria-expanded', String(open));
+  if (open) $('command').focus();
+};
+$('console').onsubmit = (e) => {
+  e.preventDefault();
+  const cmd = $('command').value.toLowerCase().trim();
+  if (['projects', 'skills', 'contact', 'about', 'blog', 'journey'].includes(cmd))
+    location.assign('/pages/' + cmd + '.html');
+  else
+    $('console').querySelector('output').textContent =
+      'Commands: projects, skills, contact, blog, journey, about';
+};
+$('command').onkeydown = (e) => {
+  if (e.key === 'Escape') {
+    $('terminalBtn').click();
+    $('terminalBtn').focus();
   }
-
-  // #5: Interactive "Tap to Scatter" touch/click pulse
-  const stage = ring.closest('.constellation-stage') || ring;
-  stage.addEventListener('pointerdown', e => {
-    const r = ring.getBoundingClientRect();
-    const tapX = e.clientX - (r.left + r.width * 0.5);
-    const tapY = e.clientY - (r.top + r.height * 0.5);
-    const now = performance.now();
-    const dt = now - start;
-
-    nodes.forEach(n => {
-      const a = n.baseAngle + dt * n.speed;
-      const curX = Math.cos(a) * n.rx;
-      const curY = Math.sin(a) * n.ry;
-      const dx = curX - tapX;
-      const dy = curY - tapY;
-      const len = Math.hypot(dx, dy) || 1;
-      const impulse = 48 + Math.random() * 28;
-      n.ox += (dx / len) * impulse;
-      n.oy += (dy / len) * impulse;
-      n.rot += (Math.random() - 0.5) * 90;
-    });
+};
+if (matchMedia('(pointer:fine)').matches)
+  document.querySelectorAll('.main-action').forEach((button) => {
+    button.onpointermove = (e) => {
+      if (reduced.matches) return;
+      const r = button.getBoundingClientRect();
+      button.style.translate =
+        (e.clientX - r.left - r.width / 2) * 0.06 + 'px ' + (e.clientY - r.top - r.height / 2) * 0.12 + 'px';
+    };
+    button.onpointerleave = () => (button.style.translate = '');
   });
 
-  let start = performance.now();
-  const animate = now => {
-    const dt = now - start;
-    nodes.forEach(n => {
-      n.ox *= 0.91;
-      n.oy *= 0.91;
-      n.rot *= 0.91;
-      const a = n.baseAngle + dt * n.speed;
-      const x = Math.cos(a) * n.rx - 8 + n.ox;
-      const y = Math.sin(a) * n.ry - 8 + n.oy;
-      const deg = (a * 180) / Math.PI + 135 + n.rot;
-      n.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg)`;
+const activity = $('github');
+document.querySelector('a[href="#github"]').onclick = () => (activity.open = true);
+activity.ontoggle = async () => {
+  if (!activity.open || activity.dataset.state) return;
+  activity.dataset.state = 'loading';
+  const detail = $('eventDetail');
+  detail.textContent = 'Loading public activity…';
+  try {
+    const res = await fetch('https://api.github.com/users/Pushkar555E/events/public?per_page=100', {
+      signal: AbortSignal.timeout(7000),
     });
-    requestAnimationFrame(animate);
-  };
-  requestAnimationFrame(animate);
-})();
-
-/* ── Counter animation ──────────────────────────────────────────── */
-(function initCounters() {
-  const els = document.querySelectorAll('[data-count]');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const target = parseInt(el.dataset.count, 10);
-      const start = performance.now();
-      const step = now => {
-        const p = Math.min((now - start) / 700, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(eased * target) + '+';
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-      obs.unobserve(el);
+    if (!res.ok) throw Error();
+    const events = await res.json();
+    const bars = $('events');
+    const days = Array.from({ length: 14 }, (_, i) => {
+      const date = new Date(Date.now() - (13 - i) * 86400000).toISOString().slice(0, 10);
+      return { date, count: events.filter((e) => e.created_at.startsWith(date)).length };
     });
-  }, { threshold: 0.35 });
-  els.forEach(el => obs.observe(el));
-})();
+    const max = Math.max(1, ...days.map((d) => d.count));
+    bars.replaceChildren(
+      ...days.map(({ date, count }) => {
+        const button = document.createElement('button');
+        const label = date + ' UTC · ' + count + ' public events';
+        button.setAttribute('aria-label', label);
+        button.style.setProperty('--height', (100 * count) / max + '%');
+        button.onfocus = button.onmouseenter = button.onclick = () => (detail.textContent = label);
+        return button;
+      }),
+    );
+    bars.hidden = false;
+    detail.textContent = 'Select a day for details.';
+    activity.dataset.state = 'loaded';
+  } catch {
+    detail.textContent = 'Activity unavailable. Open the profile below or reopen this section to retry.';
+    delete activity.dataset.state;
+  }
+};
