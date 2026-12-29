@@ -1,3 +1,4 @@
+import { motion } from './motion.js';
 const lazy = new IntersectionObserver(entries => {
   if (entries.some(entry => entry.isIntersecting)) {
     lazy.disconnect();
@@ -13,7 +14,7 @@ initReveal();
 
 const $ = (id) => document.getElementById(id);
 const editor = document.querySelector('.editor');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const reduced = motion;
 const lines = [
   'M0 82 L24 75 39 77 68 65 84 67 104 57 125 60 141 46 165 53 180 51 196 35 215 38 230 30 253 42 270 39 292 27 310 31 329 18 346 23 358 14 381 18 396 9 420 6',
   'M0 82 L19 80 43 64 68 70 93 58 121 66 150 47 172 49 204 43 230 51 266 31 283 34 321 14 350 21 376 16 390 22 420 8',
@@ -34,10 +35,11 @@ $('range').onclick = () => {
 let timers = [];
 function build(expanded = false) {
   timers.forEach(clearTimeout);
+  const replay = editor.classList.contains('building');
   editor.classList.remove('building', 'extended');
   $('stage').textContent = '✓ Deployed';
   if (reduced.matches) return;
-  void editor.offsetWidth;
+  if (replay) void editor.offsetWidth;
   editor.classList.add('building');
   editor.classList.toggle('extended', expanded);
   timers = ['Compiling…', 'Testing…', 'Deploying…', '✓ Deployed'].map((text, i) =>
@@ -190,7 +192,7 @@ function initRoute() {
   const stops = [...route.querySelectorAll('button')];
   const caption = route.querySelector('.caption');
   const hint = caption.textContent;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const still = motion;
   const length = path.getTotalLength();
   const samples = Array.from({ length: 301 }, (_, n) => path.getPointAtLength(length * n / 300));
   const stroke = route.querySelector('use');

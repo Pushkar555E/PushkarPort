@@ -1,0 +1,308 @@
+.workspace {
+  padding-top: 124px;
+}
+.workspace .worktop,
+.workspace .desklabel,
+.workspace .w-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.workspace .module {
+  scroll-margin-top: 90px;
+}
+.workspace .panel {
+  margin-block: 15px;
+}
+.workspace button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.workspace button,
+.workspace a {
+  touch-action: manipulation;
+}
+.workspace .chip-link[aria-pressed='true'],
+.workspace #analyze,
+.workspace #query,
+.workspace #send {
+  background: var(--solid);
+  color: white;
+}
+.workspace :is(select, code) {
+  display: block;
+  max-width: 100%;
+  border-radius: 10px;
+  padding: 12px;
+  font: 500 16px var(--font-body);
+  background: var(--bg);
+  color: var(--text-bright);
+  border: 1px solid var(--border);
+  margin: 14px 0;
+}
+.workspace :is(.desktop, .space) {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  padding: clamp(12px, 3vw, 40px);
+  background-color: #0c1835;
+  color: white;
+  border: 1px solid #779fff70;
+  overflow: hidden;
+}
+.workspace .journal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+}
+.workspace .journal article {
+  margin: 0;
+}
+.workspace .journal h3 {
+  margin-top: 12px;
+}
+.workspace #response,
+.workspace #thread {
+  max-height: 360px;
+  overflow: auto;
+}
+.workspace #thread .turn {
+  margin: 14px 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--tint);
+}
+.workspace #thread .chip-link {
+  margin: 3px;
+}
+.workspace #conversation button {
+  min-width: 90px;
+}
+.workspace details {
+  padding: 12px 0;
+}
+.workspace details summary {
+  padding-block: 12px;
+}
+.workspace #voice {
+  font-size: 14px;
+}
+.workspace #matches {
+  padding: 10px 0;
+}
+.workspace #tailored a {
+  margin-bottom: 24px;
+}
+html[data-motion='minimal'] *,
+html[data-motion='minimal'] *::after,
+html[data-motion='minimal'] *::before {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+.lost {
+  font: 500 18px var(--font-mono);
+  color: var(--g-blue);
+  padding: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost {
+    animation: lost 2s ease-in-out infinite alternate;
+  }
+  html[data-motion='cinematic'] :is(.desktop, .space)::before {
+    content: '';
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(ellipse at 30% 35%, #62abfc4a, transparent 40%);
+    z-index: -1;
+    animation: atmosphere 9s ease-in-out infinite alternate;
+  }
+  html[data-motion='cinematic'] .tile:hover img,
+  html[data-motion='cinematic'] .study:hover img {
+    scale: 1.04;
+    transition: scale 0.45s;
+  }
+}
+@keyframes atmosphere {
+  to {
+    transform: translate3d(30%, 8%, 0) rotate(25deg);
+  }
+}
+@keyframes lost {
+  to {
+    opacity: 0.6;
+    transform: translateY(-6px);
+  }
+}
+@media print {
+  body:has(.workspace)
+    :is(
+      header,
+      footer,
+      .worktop,
+      .read-progress,
+      .workspace > h1,
+      #scene,
+      #scene + .rail,
+      #windows,
+      #panels > section:not(#match),
+      #match > *:not(#tailored)
+    ) {
+    display: none !important;
+  }
+  .workspace #match,
+  .workspace #tailored {
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+  .workspace #tailored p {
+    font-size: 11pt;
+  }
+  .workspace #tailored a {
+    padding: 0;
+    border: none;
+    min-height: 0;
+  }
+}
+.workspace .desktop {
+  background-image:
+    linear-gradient(#73a2ff12 1px, transparent 1px),
+    linear-gradient(90deg, #73a2ff12 1px, transparent 1px),
+    radial-gradient(ellipse at right top, #244daf, #07142e 70%);
+  background-size:
+    28px 28px,
+    28px 28px,
+    100% 100%;
+}
+.desklabel {
+  font: 500 12px var(--font-mono);
+  color: #c8e0ff;
+  letter-spacing: 0.05em;
+}
+.desklabel span + span {
+  color: #82f1c7;
+}
+.tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 36px 0 8px;
+}
+.app {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+  min-width: 0;
+  font: 500 14px var(--font-body);
+}
+.app span {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  font: 500 31px var(--font-mono);
+  box-shadow:
+    inset 0 1px #ffffff80,
+    0 9px 24px #070f364d;
+  background: linear-gradient(135deg, #729fff, #194cc4);
+  transition: transform 0.25s;
+}
+.app:nth-child(2n) span {
+  background: linear-gradient(145deg, #2f4872, #09152e);
+}
+.app:nth-child(3n) span {
+  background: linear-gradient(145deg, #46beac, #095f86);
+}
+.app:nth-child(5n) span {
+  background: linear-gradient(145deg, #d09fff, #6e36b8);
+}
+.app:hover span,
+.app:focus-visible span {
+  transform: translateY(-5px) rotate(-4deg);
+}
+.os-window {
+  position: absolute;
+  top: 12%;
+  left: 25%;
+  width: min(50%, 430px);
+  box-shadow: 0 24px 70px #01072188;
+  border: 1px solid #99b9f9;
+  border-radius: 18px;
+  background: var(--bg-card);
+  overflow: hidden;
+  color: var(--text-bright);
+  max-height: 85%;
+  overflow-y: auto;
+}
+.w-bar {
+  cursor: move;
+  touch-action: none;
+  background: var(--tint);
+  padding: 6px 14px;
+}
+.w-bar button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.w-body {
+  padding: 20px;
+}
+.w-body .chip-link {
+  margin: 3px;
+}
+#bars {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+  height: 140px;
+  max-width: 660px;
+  margin: 12px auto;
+}
+#bars span {
+  flex: 1;
+  border-radius: 8px 8px 2px 2px;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--text-bright);
+  transition: height 0.28s;
+}
+#bars .hot {
+  background: var(--solid);
+  color: white;
+}
+@media (max-width: 740px) {
+  .tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .app span {
+    height: 50px;
+    width: 50px;
+    font-size: 22px;
+    border-radius: 14px;
+  }
+  .os-window {
+    inset: auto 8px 8px !important;
+    width: auto;
+    max-height: 96%;
+  }
+  .w-bar {
+    cursor: default;
+    touch-action: auto;
+  }
+}

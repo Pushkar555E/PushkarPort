@@ -1,9 +1,10 @@
+import { motion } from './motion.js';
 import { mountTools } from './tools.js';
 export const PROFILE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/pushkar-biswas-4246b42b2',
   github: 'https://github.com/Pushkar555E',
 };
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const reduce = motion;
 
 const sections = [
   ['home', 'Home'],
@@ -14,6 +15,7 @@ const sections = [
   ['contact', 'Contact'],
 ];
 const extra = [
+  ['workspace', 'Developer OS'], ['recruiter','Recruiter'],
   ['skills', 'Skills'],
   ['blog', 'Blog'],
   ['journey', 'Experience'],

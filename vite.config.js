@@ -6,10 +6,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 export default defineConfig({
+  preview: { open: false },
   worker: { format: 'es' },
   build: {
     rollupOptions: {
       input: {
+        future: resolve(__dirname, 'pages/workspace.html'),
         'lab': resolve(__dirname, 'pages/lab.html'),
         'recruiter': resolve(__dirname, 'pages/recruiter.html'),
         'case-career': resolve(__dirname, 'pages/case-career.html'),
