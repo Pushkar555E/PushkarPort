@@ -49,7 +49,7 @@
               <h2 class="contact-sub reveal">Connect Online</h2>
               <p class="contact-p reveal">
                 For internship opportunities, engineering collaborations, or technical questions, connect via
-                the developer profiles below or prepare an email using the form.
+                the developer profiles below or send a message using the form.
               </p>
               <div class="contact-items reveal">
                 <div class="contact-item glass-card">
@@ -188,25 +188,25 @@
                 </div>
                 <span>Contact form</span>
               </div>
-              <p id="contactHint">Prepare a draft, then send it from your email app.</p>
+              <p id="contactHint">Send a message directly from this page via Formspree.</p>
               <a data-email href="mailto:pushkarbusiness05@gmail.com">pushkarbusiness05@gmail.com</a>
-              <form id="contactForm">
-                <input type="text" name="website" tabindex="-1" autocomplete="off" hidden />
+              <form id="contactForm" method="post" action="https://formspree.io/f/xeaknrdw">
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden />
                 <div class="form-group">
                   <label for="cf-name">Your Name</label>
-                  <input type="text" id="cf-name" placeholder="Jane Doe" required />
+                  <input type="text" id="cf-name" name="name" placeholder="Jane Doe" required />
                 </div>
                 <div class="form-group">
-                  <label for="cf-email">Email</label><input type="email" id="cf-email" required />
+                  <label for="cf-email">Email</label><input type="email" id="cf-email" name="email" required />
                 </div>
                 <div class="form-group">
                   <label for="cf-subject">Subject</label>
-                  <input type="text" id="cf-subject" placeholder="SWE internship or collaboration" required />
+                  <input type="text" id="cf-subject" name="subject" placeholder="SWE internship or collaboration" required />
                 </div>
                 <div class="form-group">
                   <label for="cf-msg">Message</label>
                   <textarea
-                    id="cf-msg"
+                    id="cf-msg" name="message"
                     rows="5"
                     placeholder="Share details about the opportunity or project..."
                     required
@@ -214,7 +214,7 @@
                 </div>
                 <div id="formSuccess" class="form-success" role="status"></div>
                 <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
-                  Open email app
+                  Send message
                 </button>
                 <a id="networkLink" class="btn btn-ghost btn-full" target="_blank" rel="noopener"
                   >Open LinkedIn ↗</a
