@@ -482,3 +482,166 @@
   .intent { gap: 4px; }
   .intent .availability { font-size: 10px; }
 }
+
+/* Highlights and edge lighting, with opaque fallbacks for older browsers. */
+:root {
+  --frost: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  --lip: #ffffffb5;
+  --rim: #ffffffd9;
+  --shine: #ffffff73;
+  --shadow-glass: 0 15px 42px #37376112;
+}
+:root[data-theme='dark'] {
+  --lip: #ffffff24;
+  --rim: #c7dcff38;
+  --shine: #afccff13;
+  --shadow-glass: 0 16px 44px #02051833;
+}
+body {
+  background-image:
+    radial-gradient(ellipse 46% 52% at 94% 23%, var(--aura), transparent),
+    radial-gradient(ellipse 38% 48% at 3% 84%, var(--aura-alt), transparent);
+  background-attachment: fixed;
+}
+body :is(.mast, .study, .glass-card, .invitation, .outline, .node svg, .explain button, .editor, .lab, .main-action) {
+  --reflection: radial-gradient(245px circle at var(--gleam-x, 8%) var(--gleam-y, 0%), var(--shine), transparent);
+}
+body :is(.mast, .study, .glass-card, .invitation, .outline, .explain button) {
+  background: var(--reflection), linear-gradient(125deg, var(--tint), transparent 40%, var(--tint)), var(--bg-card);
+  border: 1px solid color-mix(in srgb, var(--rim) 65%, var(--border));
+  box-shadow: inset 0 1px 0 var(--lip), inset 0 -2px 4px #829ef016, var(--shadow-glass);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body :is(.mast, .study, .glass-card, .invitation, .outline, .explain button) {
+    background-color: var(--frost);
+    -webkit-backdrop-filter: saturate(155%) blur(18px);
+    backdrop-filter: saturate(155%) blur(18px);
+  }
+  body .mast {
+    background-color: color-mix(in srgb, var(--bg) 79%, transparent);
+    -webkit-backdrop-filter: saturate(175%) blur(24px);
+    backdrop-filter: saturate(175%) blur(24px);
+  }
+}
+body .mast { top: 12px; margin-inline: auto; width: min(95%, 1250px); }
+.mast .mast-row { width: calc(100% - 48px); height: 66px; }
+body .main-action {
+  --shine: #ffffff24;
+  background: var(--reflection), linear-gradient(160deg, #ffffff12, transparent 46%, #08063c25), var(--solid);
+  box-shadow: inset 0 1px 1px #ffffff8c, inset 0 -2px 5px #15258255, 0 7px 17px var(--aura);
+}
+body .main-action:hover { background-color: var(--hover); }
+.boot { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .boot:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    z-index: 2000;
+    pointer-events: none;
+    font: 700 25px var(--font-display);
+    letter-spacing: -.05em;
+    background: radial-gradient(ellipse at center, var(--aura), transparent 59%), var(--bg);
+  }
+  .boot strong { animation: rise .45s .15s backwards; }
+}
+@media (max-width: 850px) {
+  body { background-attachment: scroll; background-size: 100% 100vh; }
+  body .mast { top: 8px; width: 96%; }
+  .mast .mast-row { height: 58px; width: calc(100% - 24px); }
+  .mast.expanded nav {
+    top: calc(100% + 7px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-height: calc(100dvh - 90px);
+  }
+}
+@media (forced-colors: active) {
+  body .boot { display: none !important; }
+}
+
+/* Cobalt glass and a split-shutter boot sequence. */
+:root { --aura: #316cff29; --aura-alt: #8059ff1c; }
+body .mast { border-radius: 19px; }
+body .editor {
+  --shine: #a4d6ff27;
+  border: 1px solid #a4cfff63;
+  border-radius: 24px;
+  background:
+    var(--reflection),
+    linear-gradient(119deg, #3d79da36, transparent 30%, #7486fd10 70%, #9365ed26),
+    #071024de;
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 1px 1px 1px #def3ff50, inset -1px -2px 3px #91b8ff21,
+    0 27px 58px #03092644, 0 0 48px #4083ff1a;
+}
+.editor .window, .editor .console-line { background: #b0cbff0c; }
+.editor .app-window {
+  background: linear-gradient(135deg, #518bdb29, #13213d87);
+  border-color: #a5c5ff33;
+  box-shadow: inset 0 1px 1px #ffffff17;
+}
+.workbench { position: relative; isolation: isolate; }
+.workbench::before, .workbench::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  width: 43%;
+  aspect-ratio: 1;
+  top: -9%;
+  right: -7%;
+  background: radial-gradient(closest-side, #3c86ffad, #346cff47 65%, transparent);
+  pointer-events: none;
+}
+.workbench::after {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: -8%;
+  background: radial-gradient(closest-side, #8254ff85, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .boot:not([hidden]) { animation: shutter .48s .72s cubic-bezier(.76,0,.24,1) forwards; }
+  .boot-chip {
+    width: 112px;
+    height: 112px;
+    padding: 20px;
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #b9d9ff61;
+    background: linear-gradient(145deg, #344f81, #091328 70%);
+    box-shadow: inset 1px 1px 1px #fff5, 0 15px 54px #346cff40;
+    animation: chipOn .62s var(--ease-out);
+  }
+  .boot-chip svg { width: 100%; }
+  .boot-chip path { stroke-dasharray: 80; animation: traceCode .5s .06s backwards; }
+  .boot-chip path:nth-child(2) { animation-delay: .15s; }
+  .boot-chip path:nth-child(3) { animation-delay: .24s; }
+  .boot-chip path:last-child { animation-delay: .31s; }
+  .boot-track { height: 3px; width: 168px; background: var(--border); overflow: hidden; }
+  .boot-track i { display: block; height: 100%; background: var(--grad-google); transform-origin: left; animation: compile .8s both; }
+  body main.page-wrap { animation: slidePane .4s var(--ease-out); }
+  body .pitch h1 { animation: unmask .72s var(--ease-out) backwards; }
+  body.introducing main .pitch h1 { animation-delay: .78s; }
+  body.introducing main .workbench { animation: slidePane .46s .8s var(--ease-out) backwards; }
+  body .blog-modal.active .blog-modal-content { animation: slidePane .33s var(--ease-out); }
+  html[style*='--origin']::view-transition-new(root) { animation: diagonal .51s var(--ease-out); }
+  .workbench::before { animation: lightPass 4s ease-in-out alternate 2; }
+}
+@keyframes chipOn { from { transform: perspective(450px) rotateX(52deg) scale(.6); opacity: 0; } }
+@keyframes traceCode { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+@keyframes compile { from { transform: scaleX(0); } 65% { transform: scaleX(.79); } to { transform: scaleX(1); } }
+@keyframes shutter { from { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
+@keyframes diagonal {
+  from { clip-path: polygon(110% 0, 140% 0, 110% 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, 140% 0, 110% 100%, -30% 100%); }
+}
+@keyframes lightPass { to { transform: translate(-57%, 55%); } }
+@keyframes slidePane { from { opacity: .12; translate: 18px 0; } to { opacity: 1; translate: 0 0; } }

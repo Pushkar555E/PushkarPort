@@ -81,6 +81,46 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
   </head>
   <body>
+    <div class="boot" aria-hidden="true" hidden>
+      <div class="boot-chip">
+        <svg viewBox="0 0 120 88" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M34 22 11 44 34 66" stroke="#65a4ff" />
+          <path d="M70 10 60 44" stroke="#ff7067" />
+          <path d="M60 44 50 78" stroke="#ffcc54" />
+          <path d="M86 22 109 44 86 66" stroke="#53dca4" />
+        </svg>
+      </div>
+      <strong>Pushkar Biswas</strong>
+      <div class="boot-track"><i></i></div>
+    </div>
+    <script>
+      (() => {
+        const boot = document.currentScript.previousElementSibling;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        if (motion.matches || location.hash || document.hidden) return;
+        try {
+          const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+          if (!reload && sessionStorage.getItem('portfolio-intro')) return;
+          sessionStorage.setItem('portfolio-intro', '1');
+        } catch {}
+        boot.hidden = false;
+        document.body.classList.add('introducing');
+        const controller = new AbortController();
+        const dismiss = (event) => {
+          if (event?.type !== 'animationend') document.body.classList.remove('introducing');
+          controller.abort();
+          boot.remove();
+        };
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'pagehide']) {
+          window.addEventListener(event, dismiss, { passive: true, signal: controller.signal });
+        }
+        motion.addEventListener('change', dismiss, { signal: controller.signal });
+        boot.addEventListener('animationend', e => {
+          if (e.target === boot) dismiss(e);
+        });
+        setTimeout(() => { if (boot.isConnected) dismiss(); }, 1600);
+      })();
+    </script>
     <main id="main-content">
       <section class="intro">
         <div class="shell intro-grid">
