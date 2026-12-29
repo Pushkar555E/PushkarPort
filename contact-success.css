@@ -1,0 +1,58 @@
+#formSuccess {
+  scroll-margin-block: 1rem;
+}
+#formSuccess.sent {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  padding: .8rem .5rem 1.15rem;
+  border-radius: var(--radius);
+  color: var(--text-bright);
+  border-color: var(--border-h);
+  background: radial-gradient(ellipse at 50% 28%, #438bff2e, transparent 72%), var(--tint);
+}
+.sent strong {
+  font: 700 clamp(1.15rem, 4vw, 1.4rem)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+.sent svg {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  color: var(--g-blue);
+}
+.sent svg > * { transform-origin: 100px 50px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sent-tick {
+    stroke-dasharray: 1;
+    animation: draw-tick .4s .74s ease-out both;
+  }
+}
+@keyframes draw-tick {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.flight {
+  offset-path: path("M14 70C56 85 58 27 96 49S148 70 186 17");
+  offset-distance: 100%;
+  offset-anchor: center;
+  transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight { animation: fly 1.15s cubic-bezier(.32,.05,.3,1) both; }
+  .signal { animation: stamp .52s .42s both; }
+  .bits { animation: stamp .65s .56s both; }
+}
+@keyframes fly {
+  from { offset-distance: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  to { offset-distance: 100%; }
+}
+@keyframes stamp {
+  0% { transform: scale(.15); opacity: 0; }
+  68% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@supports not (offset-path: path("M0 0L1 1")) {
+  .flight { transform: translate(181px, 19px) rotate(-45deg); }
+}
