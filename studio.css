@@ -158,7 +158,6 @@ body .studio {
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
-  #identity span,
   .studio .credential,
   .studio .tile {
     transition: none !important;
@@ -486,56 +485,6 @@ body .studio {
   }
 }
 
-#identity {
-  position: relative;
-  display: block;
-  min-height: 235px;
-  width: 100%;
-  max-width: 415px;
-  margin: auto;
-  cursor: pointer;
-  perspective: 950px;
-  background: none;
-  border: none;
-  color: #fff;
-}
-#identity span {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-  text-align: left;
-  font: 500 15px/1.5 var(--font-body);
-  padding: clamp(18px, 3vw, 32px);
-  backface-visibility: hidden;
-  background:
-    repeating-linear-gradient(120deg, transparent 0 16px, #92bcff14 17px 18px),
-    radial-gradient(circle at 94% 0, #407ffd, transparent 65%), #11235a;
-  border: 1px solid #81b1ff;
-  border-radius: 20px;
-  transition: transform 0.65s var(--ease-out);
-  box-shadow: 0 20px 46px #04133726;
-}
-#identity small {
-  color: #c4e1ff;
-  font-size: 13px;
-}
-#identity b {
-  font: 700 clamp(24px, 3vw, 34px) / 1 var(--font-display);
-  letter-spacing: -0.04em;
-}
-#identity span + span {
-  transform: rotateY(-180deg);
-}
-#identity[aria-pressed='true'] span:first-child {
-  transform: rotateY(180deg);
-}
-#identity[aria-pressed='true'] span + span {
-  transform: rotateY(0);
-}
 .studio .credential {
   background: linear-gradient(
     125deg,

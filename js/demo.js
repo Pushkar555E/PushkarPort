@@ -1,7 +1,4 @@
 export function setupDemo() {
-  const card = document.getElementById('identity');
-  card.onclick = () =>
-    card.setAttribute('aria-pressed', String(card.getAttribute('aria-pressed') !== 'true'));
   const run = document.getElementById('run');
   const result = document.getElementById('result');
   run.onclick = async () => {

@@ -41,6 +41,7 @@
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/layout.css" />
     <link rel="stylesheet" href="/design.css" />
+    <link rel="stylesheet" href="/developer-id.css" />
   </head>
   <body>
     <main class="shell studio" id="main-content">
@@ -55,17 +56,92 @@
             ><a class="chip-link" href="#assistant">Ask about me</a>
           </div>
         </div>
-        <button id="identity" title="Flip developer card" aria-pressed="false">
-          <span
-            ><small>DEVELOPER ID &nbsp; / &nbsp; PB</small><b>Pushkar Biswas</b>Full-stack
-            developer<small>West Bengal · India &nbsp; ↻</small></span
+        <div class="board">
+          <button
+            type="button"
+            id="identity"
+            class="board-face"
+            aria-expanded="false"
+            aria-controls="board-contact"
           >
-          <span
-            ><small>GET IN TOUCH</small><b>Let’s build.</b>pushkarbusiness05@gmail.com<small
-              >Tap to flip back ↻</small
-            ></span
-          >
-        </button>
+            <svg class="processor" viewBox="0 0 200 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="silicon" x2=".8" y2="1">
+                  <stop stop-color="#7cfcff" />
+                  <stop offset=".5" stop-color="#4086ff" />
+                  <stop offset="1" stop-color="#906dff" />
+                </linearGradient>
+                <g id="tracks" fill="none">
+                  <path d="M10 10H48L78 40V79M100 0V79M116 79V51L141 26H188M12 185H36L61 160H78" />
+                  <path d="M15 81H32L50 99H62M0 111H61M9 131H61M5 210H18L85 143" />
+                </g>
+                <path id="pins" d="M70 81V71M82 81V71M94 81V71M106 81V71M118 81V71M130 81V71" />
+              </defs>
+              <g stroke="#74bbff" stroke-width="1.2" opacity=".48">
+                <use href="#tracks" />
+                <use href="#tracks" transform="rotate(180 100 120)" />
+              </g>
+              <g class="packets" stroke="#8efbff" stroke-width="2" stroke-linecap="round">
+                <use href="#tracks" />
+                <use href="#tracks" transform="rotate(180 100 120)" />
+              </g>
+              <g fill="#9aecff">
+                <circle cx="48" cy="10" r="3" />
+                <circle cx="152" cy="230" r="3" />
+                <circle cx="141" cy="26" r="3" />
+                <circle cx="59" cy="214" r="3" />
+                <circle cx="15" cy="81" r="3" />
+                <circle cx="185" cy="159" r="3" />
+              </g>
+              <g stroke="url(#silicon)" stroke-width="5">
+                <use href="#pins" />
+                <use href="#pins" transform="rotate(90 100 120)" />
+                <use href="#pins" transform="rotate(180 100 120)" />
+                <use href="#pins" transform="rotate(270 100 120)" />
+              </g>
+              <rect
+                x="59"
+                y="79"
+                width="82"
+                height="82"
+                rx="10"
+                fill="#0b1840"
+                stroke="url(#silicon)"
+                stroke-width="3"
+              />
+              <rect x="66" y="86" width="68" height="68" rx="6" fill="#102b67" stroke="#78d8ff85" />
+              <circle cx="73" cy="93" r="2" fill="#bcffff" />
+              <path
+                class="core"
+                d="M76 138 94 102H108L90 138ZM99 138 117 102H125L107 138Z"
+                fill="url(#silicon)"
+              />
+            </svg>
+            <span class="board-header"><i aria-hidden="true"></i>Developer ID</span>
+            <span class="board-name"
+              ><b>Pushkar Biswas</b><span id="board-role">Full-stack developer</span></span
+            >
+            <span class="board-dock"
+              ><span>West Bengal · India</span><span class="board-key">Contact ↗</span></span
+            >
+          </button>
+          <div class="board-face" id="board-contact" inert aria-hidden="true">
+            <span class="board-header"><span aria-hidden="true">❯_</span> Contact</span>
+            <div class="board-name">
+              <b>Let’s build.</b>
+              <a id="board-mail" href="mailto:pushkarbusiness05@gmail.com"
+                >pushkarbusiness05@gmail.com</a
+              >
+            </div>
+            <div class="board-dock">
+              <button id="board-back" type="button">← Back</button>
+              <button class="board-key" id="board-copy" type="button" aria-live="polite">
+                Copy email
+              </button>
+              <a class="board-key" href="/pages/contact.html">Message ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
       <div class="split">
         <section class="module" id="demo">
