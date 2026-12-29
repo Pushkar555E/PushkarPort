@@ -1,4 +1,5 @@
 import profile from './profile.js';
+import { setupIdShare } from './id-share.js';
 import badges from './credentials.json';
 import { setupDemo } from './demo.js';
 import { setupDeveloperID } from './developer-id.js';
@@ -14,6 +15,7 @@ function link(title, href) {
   return a;
 }
 setupDemo();
+setupIdShare();
 setupDeveloperID(profile);
 let size = 6;
 function renderBadges() {
