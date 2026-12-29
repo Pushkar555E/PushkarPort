@@ -52,11 +52,16 @@ $('terminalBtn').onclick = () => {
 $('console').onsubmit = (e) => {
   e.preventDefault();
   const cmd = $('command').value.toLowerCase().trim();
+  if (cmd === 'goal') {
+    setDream(true);
+    $('console').querySelector('output').textContent = 'Goal: software engineer at Google';
+    return;
+  }
   if (['projects', 'skills', 'contact', 'about', 'blog', 'journey'].includes(cmd))
     location.assign('/pages/' + cmd + '.html');
   else
     $('console').querySelector('output').textContent =
-      'Commands: projects, skills, contact, blog, journey, about';
+      'Commands: projects, skills, contact, blog, journey, about, goal';
 };
 $('command').onkeydown = (e) => {
   if (e.key === 'Escape') {
@@ -112,3 +117,58 @@ activity.ontoggle = async () => {
     delete activity.dataset.state;
   }
 };
+
+// Build a pixel-art code mark from four streams of particles.
+const dream = $('dream');
+const intro = $('intro-copy');
+const original = intro.textContent;
+const plotBox = document.querySelector('.plot');
+const pixels = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+pixels.setAttribute('viewBox', '0 0 360 108');
+pixels.setAttribute('aria-hidden', 'true');
+pixels.classList.add('pixel-mark');
+const streams = ['#528fff', '#ff6255', '#ffca28', '#42cf87'];
+const glyphs = [
+  '     BB        RR       GG     ',
+  '    BB        RR         GG    ',
+  '   BB         RR          GG   ',
+  '  BB         RR            GG  ',
+  ' BB          YY             GG ',
+  '  BB        YY             GG  ',
+  '   BB       YY            GG   ',
+  '    BB     YY            GG    ',
+  '     BB    YY           GG     ',
+];
+glyphs.forEach((row, y) => {
+  [...row].forEach((letter, x) => {
+    if (letter === ' ') return;
+    const pixel = document.createElementNS(pixels.namespaceURI, 'rect');
+    const channel = 'BRYG'.indexOf(letter);
+    pixel.setAttribute('x', 60 + x * 8);
+    pixel.setAttribute('y', 18 + y * 8);
+    pixel.setAttribute('width', 7);
+    pixel.setAttribute('height', 7);
+    pixel.setAttribute('rx', 1.8);
+    pixel.setAttribute('fill', streams[channel]);
+    pixel.style.setProperty('--dx', (channel < 2 ? -1 : 1) * (90 + x * 2) + 'px');
+    pixel.style.setProperty('--dy', Math.sin(x * 3 + y) * 54 + 'px');
+    pixel.style.setProperty('--lag', (x * 12 + y * 18) + 'ms');
+    pixels.append(pixel);
+  });
+});
+plotBox.append(pixels);
+function setDream(on) {
+  dream.setAttribute('aria-pressed', String(on));
+  document.querySelector('.intro').classList.toggle('dreaming', on);
+  intro.textContent = on
+    ? 'My goal is to join Google as a software engineer and build tools that millions of people can use every day.'
+    : original;
+  document.querySelector('.app-label span').textContent = on ? '❯  goal.ts' : '◉  Sample preview';
+  $('range').hidden = on;
+  plotBox.firstElementChild.style.visibility = on ? 'hidden' : '';
+  plotBox.querySelector('svg').setAttribute('aria-hidden', String(on));
+}
+dream.onclick = () => setDream(dream.getAttribute('aria-pressed') !== 'true');
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && dream.getAttribute('aria-pressed') === 'true') setDream(false);
+});

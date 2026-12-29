@@ -85,10 +85,16 @@
       <section class="intro">
         <div class="shell intro-grid">
           <div class="pitch">
-            <a class="availability" href="/pages/contact.html"><i></i>Open to internships</a>
+            <div class="intent">
+              <a class="availability" href="/pages/contact.html"><i></i>Open to internships</a>
+              <button id="dream" aria-pressed="false" aria-controls="intro-copy">
+                <span aria-hidden="true" class="dream-dots"><i></i><i></i><i></i><i></i></span>
+                Dream role
+              </button>
+            </div>
             <h1>Pushkar <span>Biswas.</span></h1>
             <p class="role">Full-stack developer</p>
-            <p class="summary">
+            <p class="summary" id="intro-copy" aria-live="polite">
               I build TypeScript web apps and cloud-backed tools that help people plan careers, track spending
               and explore data.
             </p>
@@ -181,7 +187,7 @@
                 ><span id="stage">✓ Deployed</span>
               </div>
               <form id="console" hidden>
-                <label for="command">Try projects, skills, contact or help</label
+                <label for="command">Try projects, skills, goal or help</label
                 ><input id="command" placeholder="help" autocomplete="off" /><output
                   aria-live="polite"
                 ></output>
