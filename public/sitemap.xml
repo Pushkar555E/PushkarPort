@@ -42,4 +42,15 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://pushkar-port.vercel.app/pages/lab.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/recruiter.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-career.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-finance.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-growth.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-portfolio.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-tube.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-weather.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-movie.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-sike.html</loc></url>
+  <url><loc>https://pushkar-port.vercel.app/pages/case-speed.html</loc></url>
 </urlset>

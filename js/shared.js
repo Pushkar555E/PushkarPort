@@ -1,3 +1,4 @@
+import { mountTools } from './tools.js';
 export const PROFILE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/pushkar-biswas-4246b42b2',
   github: 'https://github.com/Pushkar555E',
@@ -6,6 +7,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
 const sections = [
   ['home', 'Home'],
+  ['lab', 'Build lab'],
   ['projects', 'Projects'],
   ['journey', 'Experience'],
   ['about', 'About'],
@@ -44,6 +46,7 @@ export function injectNav(active) {
       </div>
     </div>`;
   document.body.prepend(header);
+  mountTools(header);
   const menu = header.querySelector('.menu-trigger');
   function expand(value) {
     header.classList.toggle('expanded', value);
@@ -73,7 +76,7 @@ export function injectNav(active) {
     root.style.setProperty('--origin', e.clientX + 'px ' + e.clientY + 'px');
     const transition = document.startViewTransition(toggle);
     transition.ready.catch(() => {});
-    transition.finished.finally(() => root.style.removeProperty('--origin'));
+    transition.finished.catch(() => {}).finally(() => root.style.removeProperty('--origin'));
   };
 }
 export function injectFooter() {
@@ -441,7 +444,7 @@ export function initProjectQuickView() {
     const linksWrap = card.querySelector('.work-bento-links, .project-links');
     const demoUrl = card.querySelector('a.plink-primary')?.href || '';
     const repoUrl =
-      [...card.querySelectorAll('a')].find((a) => a !== card.querySelector('a.plink-primary'))?.href || '';
+      card.querySelector('a[href^="https://github.com/"]')?.href || '';
     const domMeta =
       card.querySelector('.work-bento-meta')?.textContent?.replace(/\s+/g, ' ')?.trim() || 'PROJECT';
     const domTags = [...card.querySelectorAll('.ptag')].map((t) => t.textContent.trim());
@@ -474,8 +477,8 @@ export function initProjectQuickView() {
       quickBtn = document.createElement('button');
       quickBtn.type = 'button';
       quickBtn.className = 'plink plink-ghost plink-quick';
-      quickBtn.textContent = 'Case study';
-      quickBtn.setAttribute('aria-label', `Case study for ${title}`);
+      quickBtn.textContent = 'Quick view';
+      quickBtn.setAttribute('aria-label', `Quick view for ${title}`);
       linksWrap.appendChild(quickBtn);
       quickBtn.addEventListener('click', (e) => {
         e.stopPropagation();

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Developer portfolio | Pushkar Biswas</title>
+    <meta
+      name="description"
+      content="A portfolio needs to support a quick hiring decision and a deeper technical review."
+    />
+    <link rel="canonical" href="https://pushkar-port.vercel.app/pages/case-portfolio.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Developer portfolio · Pushkar Biswas" />
+    <meta
+      property="og:description"
+      content="A portfolio needs to support a quick hiring decision and a deeper technical review."
+    />
+    <meta property="og:url" content="https://pushkar-port.vercel.app/pages/case-portfolio.html" />
+    <meta property="og:image" content="https://pushkar-port.vercel.app/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Developer portfolio",
+        "description": "A portfolio needs to support a quick hiring decision and a deeper technical review.",
+        "url": "https://pushkar-port.vercel.app/pages/case-portfolio.html",
+        "author": {
+          "@type": "Person",
+          "name": "Pushkar Biswas",
+          "url": "https://pushkar-port.vercel.app"
+        }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('pushkar-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+      <span class="overline">Project 04 / 9 · Vite · ES modules</span>
+      <h1>Developer portfolio</h1>
+      <div class="split">
+        <div>
+          <section class="module">
+            <h2>The problem</h2>
+            <p>A portfolio needs to support a quick hiring decision and a deeper technical review.</p>
+          </section>
+          <section class="module">
+            <h2>Design decision</h2>
+            <p>
+              I separated page content from shared interactions. The command palette runs locally and the
+              contact form sends only after validation. Each case study has its own indexable URL.
+            </p>
+          </section>
+          <div class="rail">
+            <a class="chip-link" href="/">Open project ↗</a
+            ><a class="chip-link" href="https://github.com/Pushkar555E/PushkarPort">Source code ↗</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            class="case-art"
+            src="/project-images/portfolio.jpg"
+            alt="Developer portfolio project preview"
+          />
+          <figcaption>Vite · ES modules</figcaption>
+        </figure>
+      </div>
+      <section class="module">
+        <h2>How it works</h2>
+        <ol class="pipeline">
+          <li style="--step: 0">Static pages</li>
+          <li style="--step: 1">Vite build</li>
+          <li style="--step: 2">Vercel</li>
+          <li style="--step: 3">Formspree</li>
+        </ol>
+        <p>Press Ctrl + K, find Finance Tracker and open its case study using only the keyboard.</p>
+      </section>
+      <div class="rail">
+        <a class="chip-link" href="/pages/projects.html">← All projects</a
+        ><a class="chip-link" href="/pages/case-tube.html">Next · Tube →</a>
+      </div>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+  </body>
+</html>

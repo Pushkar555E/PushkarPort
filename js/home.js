@@ -1,4 +1,10 @@
-import './model.js';
+const lazy = new IntersectionObserver(entries => {
+  if (entries.some(entry => entry.isIntersecting)) {
+    lazy.disconnect();
+    import('./model.js');
+  }
+}, { rootMargin: '600px' });
+lazy.observe(document.querySelector('.model-stage'));
 import { injectNav, injectFooter, injectScrollProgress, initReveal } from './shared.js';
 injectNav('home');
 injectFooter();
@@ -53,16 +59,17 @@ $('terminalBtn').onclick = () => {
 $('console').onsubmit = (e) => {
   e.preventDefault();
   const cmd = $('command').value.toLowerCase().trim();
-  if (cmd === 'goal') {
+  if (cmd === 'resume') return location.assign('/Pushkar-Biswas.html');
+  if (cmd === 'goal' || cmd === 'google') {
     setDream(true);
     $('console').querySelector('output').textContent = 'Goal: software engineer at Google';
     return;
   }
-  if (['projects', 'skills', 'contact', 'about', 'blog', 'journey'].includes(cmd))
+  if (['projects', 'skills', 'contact', 'about', 'blog', 'journey', 'lab', 'recruiter'].includes(cmd))
     location.assign('/pages/' + cmd + '.html');
   else
     $('console').querySelector('output').textContent =
-      'Commands: projects, skills, contact, blog, journey, about, goal';
+      'Commands: projects, skills, contact, blog, journey, about, resume, lab, recruiter, google';
 };
 $('command').onkeydown = (e) => {
   if (e.key === 'Escape') {
@@ -272,3 +279,5 @@ heroStage.onpointerleave = () => {
   heroStage.style.removeProperty('--tilt-x');
   heroStage.style.removeProperty('--tilt-y');
 };
+
+if (location.hash === '#github') activity.open = true;

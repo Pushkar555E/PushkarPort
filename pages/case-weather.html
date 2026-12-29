@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Prototype | Pushkar Biswas</title>
+    <meta
+      name="description"
+      content="A city lookup can fail or take time while the forecast is still loading."
+    />
+    <link rel="canonical" href="https://pushkar-port.vercel.app/pages/case-weather.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Weather Prototype · Pushkar Biswas" />
+    <meta
+      property="og:description"
+      content="A city lookup can fail or take time while the forecast is still loading."
+    />
+    <meta property="og:url" content="https://pushkar-port.vercel.app/pages/case-weather.html" />
+    <meta property="og:image" content="https://pushkar-port.vercel.app/project-images/weather.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Weather Prototype",
+        "description": "A city lookup can fail or take time while the forecast is still loading.",
+        "url": "https://pushkar-port.vercel.app/pages/case-weather.html",
+        "author": {
+          "@type": "Person",
+          "name": "Pushkar Biswas",
+          "url": "https://pushkar-port.vercel.app"
+        }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('pushkar-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+      <span class="overline">Project 06 / 9 · JavaScript · REST API</span>
+      <h1>Weather Prototype</h1>
+      <div class="split">
+        <div>
+          <section class="module">
+            <h2>The problem</h2>
+            <p>A city lookup can fail or take time while the forecast is still loading.</p>
+          </section>
+          <section class="module">
+            <h2>Design decision</h2>
+            <p>
+              I separated city lookup from rendering and handled loading and invalid searches
+              independently. Current conditions and the five-day forecast use the same location.
+            </p>
+          </section>
+          <div class="rail">
+            <a class="chip-link" href="https://weather-prototye.vercel.app/">Open project ↗</a
+            ><a class="chip-link" href="https://github.com/Pushkar555E/weather-prototye"
+              >Source code ↗</a
+            >
+          </div>
+        </div>
+        <figure>
+          <img
+            class="case-art"
+            src="/project-images/weather.jpg"
+            alt="Weather Prototype project preview"
+          />
+          <figcaption>JavaScript · REST API</figcaption>
+        </figure>
+      </div>
+      <section class="module">
+        <h2>How it works</h2>
+        <ol class="pipeline">
+          <li style="--step: 0">City search</li>
+          <li style="--step: 1">API request</li>
+          <li style="--step: 2">Conditions</li>
+          <li style="--step: 3">Forecast</li>
+        </ol>
+        <p>Search for a city and then try an invalid name. Compare the results and error states.</p>
+      </section>
+      <div class="rail">
+        <a class="chip-link" href="/pages/projects.html">← All projects</a
+        ><a class="chip-link" href="/pages/case-movie.html">Next · Movie App →</a>
+      </div>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+  </body>
+</html>

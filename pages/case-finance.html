@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finance Tracker | Pushkar Biswas</title>
+    <meta
+      name="description"
+      content="A running balance is hard to interpret without knowing which categories drive spending."
+    />
+    <link rel="canonical" href="https://pushkar-port.vercel.app/pages/case-finance.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Finance Tracker · Pushkar Biswas" />
+    <meta
+      property="og:description"
+      content="A running balance is hard to interpret without knowing which categories drive spending."
+    />
+    <meta property="og:url" content="https://pushkar-port.vercel.app/pages/case-finance.html" />
+    <meta property="og:image" content="https://pushkar-port.vercel.app/project-images/finance.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Finance Tracker",
+        "description": "A running balance is hard to interpret without knowing which categories drive spending.",
+        "url": "https://pushkar-port.vercel.app/pages/case-finance.html",
+        "author": {
+          "@type": "Person",
+          "name": "Pushkar Biswas",
+          "url": "https://pushkar-port.vercel.app"
+        }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('pushkar-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+      <span class="overline">Project 02 / 9 · JavaScript · Client state</span>
+      <h1>Finance Tracker</h1>
+      <div class="split">
+        <div>
+          <section class="module">
+            <h2>The problem</h2>
+            <p>
+              A running balance is hard to interpret without knowing which categories drive spending.
+            </p>
+          </section>
+          <section class="module">
+            <h2>Design decision</h2>
+            <p>
+              I separated ledger updates from chart rendering. The dashboard calculates summaries from
+              the current entries instead of storing a second set of balances that could drift.
+            </p>
+          </section>
+          <div class="rail">
+            <a class="chip-link" href="https://finance-amber-two.vercel.app/">Open project ↗</a
+            ><a class="chip-link" href="https://github.com/Pushkar555E/ft">Source code ↗</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            class="case-art"
+            src="/project-images/finance.jpg"
+            alt="Finance Tracker project preview"
+          />
+          <figcaption>JavaScript · Client state</figcaption>
+        </figure>
+      </div>
+      <section class="module">
+        <h2>How it works</h2>
+        <ol class="pipeline">
+          <li style="--step: 0">Entries</li>
+          <li style="--step: 1">Ledger</li>
+          <li style="--step: 2">Category totals</li>
+          <li style="--step: 3">Dashboard</li>
+        </ol>
+        <p>
+          Add income and two expenses. Switch categories and compare the filtered totals with the full
+          ledger.
+        </p>
+      </section>
+      <div class="rail">
+        <a class="chip-link" href="/pages/projects.html">← All projects</a
+        ><a class="chip-link" href="/pages/case-growth.html">Next · Growth Marketing Project →</a>
+      </div>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+  </body>
+</html>
