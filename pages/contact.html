@@ -213,8 +213,22 @@
                   ></textarea>
                 </div>
                 <div id="formSuccess" class="form-success" role="status"></div>
-                <button type="submit" id="contact-submit" class="btn btn-primary btn-full">
-                  Send message
+                <button type="submit" id="contact-submit" class="btn btn-primary btn-full" aria-live="polite">
+                  <span class="send-label">Send message</span>
+                  <span class="sending">
+                    <svg viewBox="0 0 48 32" aria-hidden="true">
+                      <g class="vapor" stroke="#c6eaff" stroke-width="2" stroke-linecap="round">
+                        <path d="M1 11h14M1 21h14"/>
+                        <path d="M0 16h19" stroke-dashoffset="5"/>
+                      </g>
+                      <g class="jet">
+                        <path fill="white" d="M17 5 44 16 17 27 22 16Z"/>
+                        <path fill="#aed8ff" d="M22 16H44L17 27Z"/>
+                        <path fill="#5b91ed" d="M22 16H41L21 19Z"/>
+                      </g>
+                    </svg>
+                    Sending…
+                  </span>
                 </button>
                 <a id="networkLink" class="btn btn-ghost btn-full" target="_blank" rel="noopener"
                   >Open LinkedIn ↗</a

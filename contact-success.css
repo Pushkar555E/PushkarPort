@@ -1,3 +1,45 @@
+#contact-submit {
+  position: relative;
+  overflow: hidden;
+}
+#contact-submit:disabled {
+  cursor: progress;
+  transform: none;
+  background: var(--solid);
+}
+#contact-submit .sending {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+}
+#contact-submit:disabled .sending { display: flex; }
+#contact-submit:disabled .send-label { visibility: hidden; }
+.sending svg { width: 44px; height: 32px; }
+@media (prefers-reduced-motion: no-preference) {
+  .sending { animation: send-in .18s ease-out both; }
+  .sending .vapor {
+    stroke-dasharray: 7 14;
+    animation: contrails .55s linear infinite;
+  }
+  .sending .jet {
+    transform-origin: 30px 16px;
+    animation: cruise 1.25s ease-in-out infinite alternate;
+  }
+}
+@keyframes send-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes contrails {
+  to { stroke-dashoffset: 21; }
+}
+@keyframes cruise {
+  from { transform: translate(-2px, 2px) rotate(5deg); }
+  to { transform: translate(2px, -2px) rotate(-8deg); }
+}
+
 #formSuccess {
   scroll-margin-block: 1rem;
 }
