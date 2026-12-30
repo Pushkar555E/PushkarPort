@@ -1,0 +1,94 @@
+#aspira-preview .agenda {
+  width: min(92%, 470px);
+  margin: 12px auto;
+  padding: 14px clamp(10px, 4cqi, 22px);
+  background: linear-gradient(155deg, #fff 25%, #f5f2ff);
+  border: 1px solid #fff;
+  border-radius: 19px;
+  box-shadow: 0 12px 30px #2a117d38;
+  font: 600 14px/1.25 var(--font-body);
+  color: #231e3f;
+  cursor: default;
+}
+.agenda-brand, .agenda-message, .agenda-pick {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.agenda-brand {font: 750 21px var(--font-display);letter-spacing: -.045em}
+.agenda-brand span {
+  margin-left: auto;
+  color: #605875;
+  font: 600 12px var(--font-body);
+  letter-spacing: normal;
+}
+.agenda-grid {position: relative;margin: 12px 0 5px}
+.agenda-grid div {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #635b79;
+  border-top: 1px dashed #d9d5e9;
+}
+.agenda-grid span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  height: 32px;
+  top: 4px;
+  font-size: clamp(12px,3.3cqi,14px);
+  border-radius: 9px;
+}
+.agenda-grid .meetup {
+  left: 40px;
+  right: 34%;
+  background: #e3eafa;
+  color: #294478;
+}
+.agenda-grid .practice {
+  width: 32%;
+  right: 0;
+  color: white;
+  background: linear-gradient(120deg,#8246ef,#5425bf);
+  box-shadow: 0 4px 9px #5328af30;
+}
+.agenda-message {color: #934108;min-height: 26px;font-size: 13px}
+.agenda-message::before {
+  content: '!';
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: #ffebcb;
+  border-radius: 50%;
+}
+.resolved .agenda-message {color: #08664e}
+.resolved .agenda-message::before {content: '✓';background: #cef7e8}
+.agenda-pick {margin-top: 8px; font-size:13px}
+.agenda-pick strong {margin-right:auto}
+.agenda-pick button {
+  border-radius: 11px;
+  background: #ece6ff;
+  color:#46279c;
+  border: 0;
+  min-width:44px;
+  min-height:44px;
+  padding: 0 clamp(4px,2.3cqi,14px);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.agenda-pick button[aria-pressed=true] {background:#5628c9;color:white}
+.agenda-pick button:focus-visible {outline: 2px solid #5024b8;outline-offset: 2px}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=minimal]) .agenda-brand svg {animation:fold-in .48s ease-out}
+  html:not([data-motion=minimal]) .agenda-grid .meetup {animation:agenda-in .38s ease-out}
+  html:not([data-motion=minimal]) .agenda-grid .practice {animation:agenda-in .38s .09s ease-out backwards}
+  @keyframes fold-in {from {opacity:.4;transform:rotate(-20deg) scale(.75)}}
+  @keyframes agenda-in {from {opacity:0;translate:0 6px}}
+  html:not([data-motion=minimal]) .agenda-grid .practice {
+    transition: transform .4s cubic-bezier(.22,.88,.3,1.13);
+  }
+  html:not([data-motion=minimal]) .agenda-pick button {transition:background-color .2s,color .2s}
+}

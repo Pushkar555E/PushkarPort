@@ -386,6 +386,15 @@ dialog[open],
   background: var(--panel);
   overflow: hidden;
 }
+#aspira-preview {
+  min-height: 320px;
+  min-height: max(320px, 64.1cqi);
+  display: grid;
+  align-items: center;
+  padding: 0;
+  background: radial-gradient(ellipse at 12% 0%, #c3b4ff, transparent 65%), linear-gradient(125deg,#8655e4,#4726a7);
+}
+.study:has(#aspira-preview) { container-type: inline-size }
 .preview img,
 .project-visual img {
   width: 100%;

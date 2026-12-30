@@ -10,8 +10,13 @@ lazy.observe(document.querySelector('.model-stage'));
 const previews = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
-    target.src = target.dataset.preview;
     previews.unobserve(target);
+    const placeholder = target.closest('#aspira-preview');
+    if (placeholder) {
+      import('./aspira-preview.js')
+        .then(({ mount }) => mount(placeholder))
+        .catch(() => { target.src = target.dataset.preview; });
+    } else target.src = target.dataset.preview;
   }
 }, { rootMargin: '350px 0px' });
 document.querySelectorAll('img[data-preview]').forEach(image => previews.observe(image));

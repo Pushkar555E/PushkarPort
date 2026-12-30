@@ -18,8 +18,12 @@ test('mobile homepage shows content immediately and restores preferences', async
   await page.screenshot({path:'reports/startup.png'});
   const previews = page.locator('img[data-preview]');
   await expect(previews).toHaveCount(2);
+  expect(await page.evaluate(() => performance.getEntriesByType('resource')
+    .some(entry => /aspira-preview|aspira\.jpg/.test(entry.name)))).toBe(false);
   await expect(previews.last()).toHaveAttribute('src', /^data:/);
-  for (const preview of await previews.all()) {
+  await page.locator('#aspira-preview').scrollIntoViewIfNeeded();
+  await expect(page.locator('.agenda')).toBeVisible();
+  for (const preview of await page.locator('img[data-preview]').all()) {
     await preview.scrollIntoViewIfNeeded();
     await expect(preview).toHaveAttribute('src', /^\/project-images\//);
     await preview.evaluate(image => image.decode());
