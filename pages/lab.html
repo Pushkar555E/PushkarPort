@@ -49,8 +49,9 @@
         <div>
           <span class="overline">Pushkar / Interactive portfolio</span>
           <h1>Build lab</h1>
-          <p>Run a JavaScript experiment, inspect my latest repositories or browse my cloud training.</p>
+          <p>Race three API requests, run JavaScript or explore my cloud training.</p>
           <div class="rail">
+            <a class="chip-link" href="#race">Request race</a>
             <a class="chip-link" href="#demo">Code playground</a
             ><a class="chip-link" href="#credentials">Google Skills wall</a
             ><a class="chip-link" href="#assistant">Ask about me</a>
@@ -167,6 +168,27 @@
           </dialog>
         </div>
       </div>
+      <section class="module experiment" id="race" aria-labelledby="race-title">
+        <div>
+          <span class="overline">Build lab · Performance</span>
+          <h2 id="race-title">Race the requests</h2>
+          <p>How quickly could a dashboard load? Change the simulated response times for three independent requests.</p>
+          <div class="tuning">
+            <label>Profile<output>200 ms</output><input type="range" aria-label="Profile response time in milliseconds" min="50" max="1000" step="50" value="200" /></label>
+            <label>Projects<output>400 ms</output><input type="range" aria-label="Projects response time in milliseconds" min="50" max="1000" step="50" value="400" /></label>
+            <label>Activity<output>300 ms</output><input type="range" aria-label="Activity response time in milliseconds" min="50" max="1000" step="50" value="300" /></label>
+          </div>
+          <button class="chip-link" id="replay">Run race ↗</button>
+          <button class="chip-link" id="restore">Reset</button>
+        </div>
+        <div class="instrument">
+          <div class="readout"><strong id="gain"></strong> saved</div>
+          <div class="keys"><span>Profile</span><span>Projects</span><span>Activity</span></div>
+          <div id="race-tracks" aria-hidden="true"></div>
+          <output id="timing" aria-live="polite"></output>
+          <small>This model assumes no bandwidth contention or setup overhead.</small>
+        </div>
+      </section>
       <div class="split">
         <section class="module" id="demo">
           <h2>Code playground</h2>
