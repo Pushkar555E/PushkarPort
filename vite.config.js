@@ -14,6 +14,7 @@ export default defineConfig({
         future: resolve(__dirname, 'pages/workspace.html'),
         'lab': resolve(__dirname, 'pages/lab.html'),
         'recruiter': resolve(__dirname, 'pages/recruiter.html'),
+        'case-aspira': resolve(__dirname, 'pages/case-aspira.html'),
         'case-career': resolve(__dirname, 'pages/case-career.html'),
         'case-finance': resolve(__dirname, 'pages/case-finance.html'),
         'case-growth': resolve(__dirname, 'pages/case-growth.html'),

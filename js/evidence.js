@@ -2,7 +2,7 @@ import '../evidence.css';
 import profile from './profile.js';
 
 const groups = [
-  ['typescript', 'TypeScript', ['career', 'tube']],
+  ['typescript', 'TypeScript', ['career', 'tube', 'aspira']],
   ['apis', 'Web APIs', ['weather', 'movie', 'speed']],
   ['ui', 'UI design', ['growth', 'sike']],
   ['apps', 'App structure', ['finance', 'portfolio']],

@@ -214,6 +214,15 @@ export function initSpecularBorders() {
 }
 
 const PROJECT_DETAILS = {
+  Aspira: {
+    accent: 'var(--g-red)',
+    meta: 'FEATURED · LOCAL-FIRST PLANNER',
+    flow: ['Find overlap', 'Keep fixed event', 'Preview move', 'Confirm'],
+    goal: 'Resolve a scheduling conflict without losing a study session or moving a fixed event.',
+    architecture: 'A React and TypeScript planner with local workspace storage in IndexedDB.',
+    highlights: ['Review a proposed time before saving it.', 'Undo the most recent change in a workspace, even after reloading.', 'Export a backup to move tasks between devices.'],
+    tags: ['React', 'TypeScript', 'IndexedDB'],
+  },
   'Career AI': {
     accent: 'var(--g-blue)',
     meta: '01 · TYPESCRIPT / AI · 2026',
@@ -455,7 +464,7 @@ export function initProjectQuickView() {
     const payload = {
       title,
       summary,
-      imgSrc: img?.getAttribute('src') || '',
+      imgSrc: img?.dataset.preview || img?.getAttribute('src') || '',
       imgAlt: img?.getAttribute('alt') || `${title} preview`,
       demoUrl,
       repoUrl,

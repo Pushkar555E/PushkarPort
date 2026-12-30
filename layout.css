@@ -517,6 +517,33 @@ body .project-filters {
 body .projects-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+#aspira {
+  scroll-margin-top: 18px;
+  border-top: 3px solid #976cfa;
+}
+#aspira .project-visual {
+  background: linear-gradient(140deg, #392375, #967af1);
+}
+#aspira .micro { color:var(--g-red); margin-bottom:6px }
+#aspira .plink, #walkthrough button { min-height:46px }
+#cancel-move[hidden] { display:none }
+.aspira-schedule {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.aspira-schedule > div {
+  display:grid;
+  gap:8px;
+  background:linear-gradient(135deg,var(--tint),transparent),var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+}
+.aspira-schedule span { color:var(--text-muted);font-size:.9rem }
+.aspira-schedule time { color:var(--g-blue);font:600 1.4rem var(--font-mono) }
+#study-time { color:var(--g-red) }
 body .container {
   width: min(1180px, 88%);
   padding-inline: 0;

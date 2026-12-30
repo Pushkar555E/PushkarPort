@@ -35,7 +35,7 @@ for (const width of [320,390,768,1280]) {
       expect(await panel.locator('button,a').evaluateAll(nodes =>
         nodes.every(node=>node.getBoundingClientRect().height >= 44))).toBe(true);
     }
-    expect(destinations.size).toBe(9);
+    expect(destinations.size).toBe(10);
     const current = await panel.locator('h3').innerText();
     await activate(panel.locator('#proof-copy'));
     await expect(panel.locator('#proof-copy')).toHaveText('Copied ✓');

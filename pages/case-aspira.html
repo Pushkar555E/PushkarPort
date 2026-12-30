@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aspira | Pushkar Biswas</title>
+    <meta
+      name="description"
+      content="How I built a local-first React planner that lets students resolve schedule conflicts, preview changes and undo a move after reloading."
+    />
+    <link rel="canonical" href="https://pushkar-port.vercel.app/pages/case-aspira.html" />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content="Aspira · Pushkar Biswas" />
+    <meta
+      property="og:description"
+      content="How I built a local-first React planner that lets students resolve schedule conflicts, preview changes and undo a move after reloading."
+    />
+    <meta property="og:url" content="https://pushkar-port.vercel.app/pages/case-aspira.html" />
+    <meta property="og:image" content="https://pushkar-port.vercel.app/project-images/aspira.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Aspira",
+        "description": "How I built a local-first React planner that lets students resolve schedule conflicts, preview changes and undo a move after reloading.",
+        "url": "https://pushkar-port.vercel.app/pages/case-aspira.html",
+        "author": {
+          "@type": "Person",
+          "name": "Pushkar Biswas",
+          "url": "https://pushkar-port.vercel.app"
+        }
+      }
+    </script>
+    <script>
+      try {
+        const mode = localStorage.getItem('pushkar-theme');
+        if (['light', 'dark'].includes(mode)) document.documentElement.dataset.theme = mode;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/layout.css" />
+    <link rel="stylesheet" href="/design.css" />
+  </head>
+  <body>
+    <main class="shell studio" id="main-content">
+
+      <span class="overline">Project 10 / 10 · React · TypeScript · IndexedDB</span>
+      <h1>Aspira</h1>
+      <div class="split">
+        <div>
+          <h2>Two plans for 6 PM</h2>
+          <p>Friday’s agenda has a clash. A student wants to practice queues and attend the Kolkata Cloud Meetup. Both start at 6 PM, but only the study session can move.</p>
+          <p>I built Aspira to show the student what would change before saving anything. The meetup stays fixed, and the student decides whether the new study time works.</p>
+          <div class="rail">
+            <a class="chip-link" href="https://aspira-eta.vercel.app/">Open Aspira ↗</a>
+            <a class="chip-link" href="#walkthrough">Try the example ↓</a>
+          </div>
+        </div>
+        <figure>
+          <a href="/project-images/aspira.jpg" aria-label="Open full-size Aspira preview">
+            <img class="case-art" width="1280" height="820" src="/project-images/aspira.jpg" alt="Aspira’s demo agenda flags two Friday events at 6 PM" />
+          </a>
+          <figcaption>Demo workspace · Tap to enlarge</figcaption>
+        </figure>
+      </div>
+      <section class="module" id="walkthrough">
+        <h2>Resolve the overlap</h2>
+        <p>Try the schedule change here. This example leaves your real calendar untouched.</p>
+        <div class="aspira-schedule">
+          <div><span>Fixed event</span><strong>Kolkata Cloud Meetup</strong><time>6:00 PM</time></div>
+          <div><span>Flexible task</span><strong>Queues practice</strong><time id="study-time">6:00 PM</time></div>
+        </div>
+        <div class="rail">
+          <button class="chip-link" id="try-move">Preview new time</button>
+          <button class="chip-link" id="cancel-move" hidden>Cancel</button>
+        </div>
+        <p role="status" id="move-status">Both start at 6 PM. The meetup is locked.</p>
+      </section>
+      <section class="module">
+        <h2>Why preview and save are separate</h2>
+        <p>A free slot can still be a bad time to study. I kept the proposed move separate from the saved schedule so the student can reject it without having to repair the original plan. In Aspira, the last edit in each workspace can be undone even after a reload.</p>
+      </section>
+      <section class="module">
+        <h2>What stays on the device</h2>
+        <p>React renders the agenda from the active workspace. The TypeScript app uses IndexedDB to keep tasks in the browser, so the standalone planner works offline without an account. The demo has its own workspace, separate from personal tasks.</p>
+        <p>The trade-off is portability. A different browser or device starts with its own data. The Backup tool lets students export a JSON file and restore it in the matching workspace.</p>
+      </section>
+      <div class="rail">
+        <a class="chip-link" href="/pages/projects.html#aspira">← All projects</a>
+        <a class="chip-link" href="/pages/case-career.html">Next · Career AI →</a>
+      </div>
+    </main>
+    <script type="module" src="/js/studio.js"></script>
+    <script type="module" src="/js/aspira.js"></script>
+  </body>
+</html>

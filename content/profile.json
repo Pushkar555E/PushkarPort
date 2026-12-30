@@ -13,6 +13,11 @@
   "bio": "I build web applications that turn complex choices into clear next steps, from comparing careers to understanding spending.",
   "work": [
     {
+      "title": "Aspira",
+      "url": "/pages/case-aspira.html",
+      "stack": "React · TypeScript · IndexedDB"
+    },
+    {
       "title": "Career AI",
       "url": "/pages/case-career.html",
       "stack": "TypeScript · Vercel"
@@ -21,17 +26,16 @@
       "title": "Finance Tracker",
       "url": "/pages/case-finance.html",
       "stack": "JavaScript · Client state"
-    },
-    {
-      "title": "Weather Prototype",
-      "url": "/pages/case-weather.html",
-      "stack": "JavaScript · REST API"
     }
   ],
   "availability": "Open to internships",
   "resume": "/Pushkar-Biswas.html",
   "pdf": "/Pushkar-Biswas.pdf",
   "projects": [
+    [
+      "Aspira",
+      "/pages/case-aspira.html"
+    ],
     [
       "Career AI",
       "/pages/case-career.html"
@@ -78,6 +82,7 @@
     "Weather Prototype": "JavaScript · REST API · I separated city lookup from rendering and handled loading and invalid searches independently. Current conditions and the five-day forecast use the same location.",
     "Movie App": "JavaScript · Fetch API · I kept the query separate from the poster template. Successful results use a responsive grid while empty results and request failures have their own messages.",
     "Sike": "CSS Grid · JavaScript · I used CSS Grid for the main composition and small DOM transitions for individual controls. This keeps layout decisions in CSS.",
-    "Nextgen Speed Test": "JavaScript · Performance API · I separated round-trip timing from transfer speed. Browser timings include network and server conditions, so each result describes one sample."
+    "Nextgen Speed Test": "JavaScript · Performance API · I separated round-trip timing from transfer speed. Browser timings include network and server conditions, so each result describes one sample.",
+    "Aspira": "React · TypeScript · IndexedDB · I separated the suggested schedule from the saved plan. A student can check a proposed move, keep fixed events in place and undo the last edit after reloading."
   }
 }
